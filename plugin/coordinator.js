@@ -18,6 +18,7 @@ export class SyncCoordinator {
     this.current = null;
     this.last = null;
     this.lastAttemptAt = 0;
+    this.lastSuccessAt = 0;
     this.startedCount = 0;
     this.disposed = false;
     this.idleResolvers = [];
@@ -33,9 +34,21 @@ export class SyncCoordinator {
     const now = this.now();
     if (focus) {
       if (this.running) return { accepted: false, outcome: 'coalesced', reason, detail: 'sync-running' };
-      const elapsed = now - this.lastAttemptAt;
+      // Cooldown is anchored to the last successful run only. A failed attempt must not
+      // silence recovery triggers such as network-online or returning to a DSH window.
+      const elapsed = now - this.lastSuccessAt;
       if (elapsed < this.focusCooldownMs) {
         return { accepted: false, outcome: 'cooldown', reason, retryAfterMs: this.focusCooldownMs - elapsed };
+      }
+    }
+    if (reason === 'startup') {
+      if (this.running) {
+        return { accepted: false, outcome: 'coalesced', reason, detail: 'covered-by-active-sync' };
+      }
+      // A focus/network run may have finished before the delayed startup timer fires.
+      // A successful sync already satisfies the initial check for this plugin activation.
+      if (this.startedCount > 0 && this.last && this.last.ok) {
+        return { accepted: false, outcome: 'coalesced', reason, detail: 'already-synced-since-activation' };
       }
     }
     if (this.running) {
@@ -65,6 +78,7 @@ export class SyncCoordinator {
       }
       const endedAtMs = this.now();
       const ok = Boolean(outcome && outcome.ok === true);
+      if (ok) this.lastSuccessAt = endedAtMs;
       this.last = {
         reason,
         ok,
@@ -109,6 +123,7 @@ export class SyncCoordinator {
       pending: this.pending,
       startedCount: this.startedCount,
       lastAttemptAt: this.lastAttemptAt || null,
+      lastSuccessAt: this.lastSuccessAt || null,
       focusCooldownMs: this.focusCooldownMs,
       last: this.last,
     };
@@ -116,4 +131,3 @@ export class SyncCoordinator {
 }
 
 export default SyncCoordinator;
-

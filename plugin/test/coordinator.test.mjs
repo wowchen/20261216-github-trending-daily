@@ -76,6 +76,41 @@ test('a focus event after startup is suppressed during the cooldown', async () =
   await h.coordinator.whenIdle();
 });
 
+test('a failed run does not engage the focus/network cooldown: recovery triggers work immediately', async () => {
+  const h = deferredCoordinator({ focusCooldownMs: 180_000 });
+  h.coordinator.trigger('startup');
+  h.calls[0].resolve({ ok: false, exitCode: 1 });
+  await h.coordinator.whenIdle();
+  assert.equal(h.coordinator.status().last.ok, false);
+  h.advance(20_000);
+  const online = h.coordinator.trigger('network-online');
+  assert.equal(online.outcome, 'started', 'restored connectivity can retry right away');
+  h.calls[1].resolve({ ok: true, exitCode: 0 });
+  await h.coordinator.whenIdle();
+  assert.equal(h.coordinator.status().lastSuccessAt, h.now());
+  // Once a run has succeeded, normal focus cooldown applies again.
+  assert.equal(h.coordinator.trigger('window-active').outcome, 'cooldown');
+});
+
+test('delay-race: startup arriving while a focus-triggered sync runs is coalesced, not queued', async () => {
+  const h = deferredCoordinator({ focusCooldownMs: 180_000 });
+  assert.equal(h.coordinator.trigger('window-active').outcome, 'started');
+  const startup = h.coordinator.trigger('startup');
+  assert.equal(startup.accepted, false);
+  assert.equal(startup.outcome, 'coalesced');
+  assert.equal(startup.detail, 'covered-by-active-sync');
+  h.calls[0].resolve({ ok: true, exitCode: 0 });
+  await h.coordinator.whenIdle();
+  assert.deepEqual(h.calls.map((call) => call.reason), ['window-active'], 'only one sync for one activation');
+  assert.equal(h.coordinator.status().startedCount, 1);
+  assert.equal(h.coordinator.trigger('window-active').outcome, 'cooldown');
+  const lateStartup = h.coordinator.trigger('startup');
+  assert.equal(lateStartup.accepted, false);
+  assert.equal(lateStartup.outcome, 'coalesced');
+  assert.equal(lateStartup.detail, 'already-synced-since-activation');
+  assert.equal(h.calls.length, 1, 'even a startup timer that fires after the early run does not duplicate it');
+});
+
 test('runner rejection is contained and later triggers still work', async () => {
   const errors = [];
   const h = deferredCoordinator({ logger: { error: (...args) => errors.push(args) } });

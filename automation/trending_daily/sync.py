@@ -347,6 +347,7 @@ def _sync_once(
 
     # 2. Peer already published today: fast-forward and stop without touching upstream sites.
     if git.file_at(remote_sha, daily_rel) is not None:
+        log.info("远端 main 已有今日数据 date=%s main=%s；本机快进拉取，不访问 GitHub Trending 或归档", today, remote_sha[:12])
         result.update(
             ok=True,
             status="pulled-existing",
@@ -382,6 +383,7 @@ def _sync_once(
         return result
     if claim["state"] == "waiting":
         holder = claim.get("holder") or "另一台设备"
+        log.info("今日采集权由 %s 持有且租约仍有效 date=%s；本次返回 waiting，不重复抓取", holder, today)
         result.update(
             ok=True,
             status="waiting",
