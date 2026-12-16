@@ -1,0 +1,15 @@
+# Automation runtime state (never shared through Git)
+.cache/
+.state/
+.logs/
+__pycache__/
+*.py[cod]
+*.pid
+
+# Local tooling and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+node_modules/
+

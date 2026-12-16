@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查看一个 GitHub 开源项目在每日热榜上的完整轨迹：首次与最近上榜、累计上榜次数、Star 观测变化与每一次登榜记录。">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>项目档案 · 热榜日报</title>
+  <script>(function(){try{var s=localStorage.getItem('trending-daily-theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=s||(d?'dark':'light');}catch(e){}})();</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-page="repo">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="热榜日报首页">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="36" height="36"><path d="M14 43.5 26 31l8.5 7L49 20" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 19h12v12" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text"><strong>热榜日报</strong><small>GITHUB TRENDING DAILY</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="index.html#today">今日热榜</a>
+        <a href="day.html">每日详情</a>
+        <a href="index.html#all-projects" aria-current="page">工程图谱</a>
+        <a href="changes.html">增量记录</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+        <svg class="theme-icon sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M7 17l-1.5 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="theme-icon moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M20.4 14.2A8.7 8.7 0 0 1 9.8 3.6a8.8 8.8 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="container inner-main">
+    <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><a href="index.html#all-projects">工程图谱</a><span aria-hidden="true">/</span><span id="crumb-repo">—</span></nav>
+    <div id="page-loading" class="page-loading"><span class="loader" aria-hidden="true"></span><p>正在追踪这个项目的上榜轨迹…</p></div>
+    <div id="page-error" class="error-panel" hidden>
+      <span class="error-icon" aria-hidden="true">!</span>
+      <h1 id="page-error-title">没有找到这个项目</h1>
+      <p id="page-error-text">它可能从未出现在已收录的热榜里，或者链接里的项目名不完整。</p>
+      <a class="btn btn-primary" href="index.html#all-projects">去工程图谱找找</a>
+    </div>
+
+    <div id="repo-content" hidden>
+      <section class="repo-hero card">
+        <div class="repo-identity">
+          <p class="eyebrow">PROJECT TRACE · 项目档案</p>
+          <h1 class="repo-title"><span id="repo-owner">—</span><span class="repo-slash">/</span><strong id="repo-name">—</strong></h1>
+          <p class="repo-desc" id="repo-desc">—</p>
+          <div class="repo-tags"><span id="repo-lang" class="lang-pill"></span><span id="repo-source-badge" class="badge"></span><a class="btn btn-dark btn-small" id="repo-external" href="#" target="_blank" rel="noopener noreferrer">在 GitHub 打开 <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="repo-star-focus">
+          <p class="agg-label">最近观测 Star</p>
+          <p class="repo-big-star" id="repo-stars-latest">—</p>
+          <p class="repo-star-date">观测于 <strong id="repo-stars-date">—</strong> 的上榜记录</p>
+          <p class="repo-star-caveat">这是最近一次上榜时的 Star，并非实时 Star。</p>
+        </div>
+      </section>
+
+      <section class="repo-metrics" aria-label="项目关键指标">
+        <article class="metric-card"><p class="metric-label">首次上榜</p><p class="metric-value" id="repo-first">—</p><p class="metric-sub">我们收录的最早观测</p></article>
+        <article class="metric-card"><p class="metric-label">最近上榜</p><p class="metric-value" id="repo-last">—</p><p class="metric-sub" id="repo-last-sub">—</p></article>
+        <article class="metric-card"><p class="metric-label">累计上榜</p><p class="metric-value" id="repo-appearances">—</p><p class="metric-sub">每日原始榜单记录数</p></article>
+        <article class="metric-card"><p class="metric-label">较首次观测</p><p class="metric-value" id="repo-delta-first">—</p><p class="metric-sub" id="repo-delta-first-sub">—</p></article>
+        <article class="metric-card"><p class="metric-label">较上次观测</p><p class="metric-value" id="repo-delta-prev">—</p><p class="metric-sub" id="repo-delta-prev-sub">—</p></article>
+        <article class="metric-card"><p class="metric-label">历史最高单日新增</p><p class="metric-value" id="repo-best-today">—</p><p class="metric-sub" id="repo-best-today-sub">—</p></article>
+      </section>
+
+      <div class="repo-grid">
+        <section class="card line-chart-card">
+          <header class="card-head"><div><h3>Star 观测轨迹</h3><p>只连接实际上榜的观测点；两次上榜之间没有观测数据，因此不推断中间的实时变化。</p></div><span class="chart-legend"><i aria-hidden="true"></i>观测 Star</span></header>
+          <div id="repo-chart" class="line-chart-wrap"></div>
+          <p class="chart-footnote" id="repo-chart-note"></p>
+        </section>
+        <aside class="card compare-card">
+          <header class="card-head"><h3>三次关键观测</h3><p>把最新数值放回它的历史里</p></header>
+          <div id="repo-compare" class="compare-bars"></div>
+          <div class="compare-extra"><div><span>最佳榜单位次</span><strong id="repo-best-rank">—</strong></div><div><span>累计「涨星日」</span><strong id="repo-boost-days">—</strong></div></div>
+          <p class="compare-note" id="repo-compare-note">—</p>
+        </aside>
+      </div>
+
+      <section class="card history-card" aria-labelledby="history-title">
+        <header class="card-head"><div><h3 id="history-title">每一次上榜</h3><p>原始记录全部保留。相邻两次观测可能相隔数天，「较上次」为跨期变化。</p></div><span class="badge badge-neutral" id="history-count">—</span></header>
+        <div class="table-shell plain">
+          <table class="history-table">
+            <thead><tr><th scope="col">观测日期</th><th scope="col">来源</th><th scope="col" class="num">榜单顺位</th><th scope="col" class="num">观测 Star</th><th scope="col" class="num">当日新增</th><th scope="col" class="num">较上次观测</th><th scope="col" class="num">较首次观测</th></tr></thead>
+            <tbody id="repo-history-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom"><a href="index.html#all-projects">← 返回工程图谱</a><span>数据来自每一次上榜时的真实观测。</span></div>
+  </footer>
+</body>
+</html>
+

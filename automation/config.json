@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "timezone": "Asia/Shanghai",
+  "timezoneOffsetMinutes": 480,
+  "deviceId": "",
+  "direct": {
+    "url": "https://github.com/trending?since=daily",
+    "timeoutSeconds": 30,
+    "retries": 2,
+    "retryDelaySeconds": 2,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0 Safari/537.36 GitHubTrendingDaily/1.0"
+  },
+  "archive": {
+    "repository": "furkankoykiran/awesome-trending-repos",
+    "url": "https://github.com/furkankoykiran/awesome-trending-repos.git",
+    "branch": "main",
+    "snapshotDir": ".data/snapshots",
+    "cacheDir": ".cache/upstream/awesome-trending-repos",
+    "maxSnapshotBytes": 5242880,
+    "fetchTimeoutSeconds": 120
+  },
+  "git": {
+    "remote": "origin",
+    "branch": "main"
+  },
+  "claims": {
+    "prefix": "claims/",
+    "leaseSeconds": 300,
+    "pollIntervalSeconds": 3,
+    "waitSeconds": 45
+  },
+  "local": {
+    "lockStaleSeconds": 1800
+  }
+}
+

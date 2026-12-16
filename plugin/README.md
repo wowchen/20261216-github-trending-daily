@@ -1,0 +1,43 @@
+# GitHub 每日热榜自动同步
+
+这是 `20261216-github-trending-daily` 工程自带的本地 DSH 插件（Host + Client）。它把工程里的双机同步脚本接到 DSH 的生命周期上：**不创建定时任务、不新建会话、不调用模型**。
+
+## 触发时机
+
+| 触发 | 实现位置 | 说明 |
+|---|---|---|
+| 打开 DSH / 插件激活 | Host `setTimeout` | 启动约 0.9 秒后在后台检查一次 |
+| 系统睡眠后唤醒 | Host 周期检测 | 比较墙钟与 `process.hrtime` 单调时钟；墙钟多走 15 秒以上视为休眠恢复。客户端恢复可见时再兜一层 |
+| DSH 窗口重新激活 | Client 监听 `focus` / `visibilitychange` | 经 DSH 已认证的 `ctx.connection.rpc` 通知 Host；使用宿主端口，不硬编码 localhost |
+| 网络恢复 | Client 监听 `online` | 同样进入单任务队列 |
+
+所有触发进入同一个 `SyncCoordinator`：同一时刻只跑一个后台子进程。焦点/可见性/网络触发在运行中会被合并，且共享 **3 分钟冷却**；启动、系统唤醒可以立即触发，运行期间到达的只保留一个待执行原因。插件卸载或 DSH 退出时清理定时器、移除监听、终止子进程并移除 RPC。
+
+## 后台做什么
+
+Host 启动 `automation/run.py sync --trigger <reason> --json`，以 `.state/plugin-status.json` 写入最近一次运行摘要。脚本按「先看远端 main 有没有今天的数据」执行双机协作：已有就快进拉取、不访问 GitHub；没有就通过 Git 认领分支竞争当天采集权，从 GitHub Trending 直采当天、补齐历史缺口、从全部日数据重算统计并推送。完整口径见工程根目录的 README。
+
+## 配置（可选）
+
+默认自动定位插件所在仓库根目录和 Python，通常无需修改。需要覆盖时，在 `cordis.patch.yml` 中给 `github-trending-daily` 行加 `config`：
+
+```yaml
+- id: github-trending-daily
+  config:
+    repoPath: /absolute/or/relative/path/to/repo
+    python: /usr/bin/python3
+    focusCooldownMs: 180000
+    wakeCheckIntervalMs: 30000
+    wakeDriftThresholdMs: 15000
+    startupDelayMs: 900
+    runTimeoutMs: 900000
+```
+
+## 本地验证
+
+- 查看状态：`<repo>/.state/plugin-status.json`，或通过插件 RPC `status`。
+- 查看同步日志：`<repo>/.logs/automation.log`。
+- 手动执行同一入口：`python3 automation/run.py sync --trigger manual --json`。
+- 测试：`python3 -m unittest discover -s automation/tests -t .` 与 `node --test plugin/test/coordinator.test.mjs`。
+
+依赖：DSH `0.3.0-rc.3` 的 `connection.rpc`、`webServer` 与 Client 模块加载器；系统 Git、Python 3.9+（只用标准库）；首次运行需本机已配置可推送的 Git 凭据。插件不读取、不保存任何令牌。

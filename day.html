@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查看任意一天的 GitHub Trending 中文榜单详情：完整上榜项目、当日新增 Star、语言分布与数据来源。">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>每日榜单详情 · 热榜日报</title>
+  <script>(function(){try{var s=localStorage.getItem('trending-daily-theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=s||(d?'dark':'light');}catch(e){}})();</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-page="day">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="热榜日报首页">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="36" height="36"><path d="M14 43.5 26 31l8.5 7L49 20" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 19h12v12" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text"><strong>热榜日报</strong><small>GITHUB TRENDING DAILY</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="index.html#today">今日热榜</a>
+        <a href="day.html" aria-current="page">每日详情</a>
+        <a href="index.html#all-projects">工程图谱</a>
+        <a href="changes.html">增量记录</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+        <svg class="theme-icon sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M7 17l-1.5 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="theme-icon moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M20.4 14.2A8.7 8.7 0 0 1 9.8 3.6a8.8 8.8 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="container inner-main">
+    <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>每日榜单</span><span aria-hidden="true">/</span><span id="crumb-date">—</span></nav>
+    <div id="page-loading" class="page-loading"><span class="loader" aria-hidden="true"></span><p>正在翻开这一天的榜单…</p></div>
+    <div id="page-error" class="error-panel" hidden>
+      <span class="error-icon" aria-hidden="true">!</span>
+      <h1 id="page-error-title">没有找到这份榜单</h1>
+      <p id="page-error-text">可能是链接里的日期有误，或这一天的数据尚未收录。</p>
+      <a class="btn btn-primary" href="index.html">返回首页</a>
+    </div>
+
+    <div id="day-content" hidden>
+      <section class="page-hero day-hero">
+        <div>
+          <p class="eyebrow">DAILY SNAPSHOT · 每日榜单</p>
+          <h1 id="day-title">—</h1>
+          <p class="page-lead" id="day-lead">—</p>
+          <div class="badge-row" id="day-badges"></div>
+        </div>
+        <div class="date-nav" aria-label="切换日期">
+          <div class="date-nav-row">
+            <a class="icon-btn" id="day-prev" href="#" aria-label="前一天" title="前一天">←</a>
+            <label class="select-wrap date-select-wrap"><span class="sr-only">选择榜单日期</span><select id="day-select" aria-label="选择榜单日期"></select></label>
+            <a class="icon-btn" id="day-next" href="#" aria-label="后一天" title="后一天">→</a>
+          </div>
+          <span class="date-nav-hint" id="day-position">—</span>
+        </div>
+      </section>
+
+      <section class="mini-stats-grid" aria-label="当日核心数据">
+        <article class="mini-stat"><span class="mini-stat-icon icon-orange" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 18V9m5 9V5m6 13v-7m5 7V3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><div><p class="stat-label">上榜项目</p><p class="mini-stat-value" id="day-stat-count">—</p></div></article>
+        <article class="mini-stat"><span class="mini-stat-icon icon-amber" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div><p class="stat-label">当日新增 Star 合计</p><p class="mini-stat-value" id="day-stat-today">—</p></div></article>
+        <article class="mini-stat"><span class="mini-stat-icon icon-green" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div><p class="stat-label">当日观测总 Star</p><p class="mini-stat-value" id="day-stat-stars">—</p></div></article>
+        <article class="mini-stat"><span class="mini-stat-icon icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.8 12h16.4M12 3.5c2.2 2.3 3.3 5.2 3.3 8.5s-1.1 6.2-3.3 8.5c-2.2-2.3-3.3-5.2-3.3-8.5S9.8 5.8 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><div><p class="stat-label">覆盖编程语言</p><p class="mini-stat-value" id="day-stat-langs">—</p></div></article>
+      </section>
+
+      <div class="day-layout">
+        <section class="day-main" aria-labelledby="day-list-title">
+          <div class="section-head compact-head"><div><p class="eyebrow">THE FULL LIST</p><h2 id="day-list-title">完整榜单</h2><p class="section-desc" id="day-change-summary">—</p></div><a class="btn btn-soft btn-small" id="day-changes-link" href="changes.html">查看当日增量 →</a></div>
+          <div class="toolbar" role="search">
+            <label class="search-box"><span class="sr-only">搜索当天榜单</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="daily-search" type="search" placeholder="搜索当天的项目、作者或简介…" autocomplete="off" spellcheck="false"></label>
+            <label class="select-wrap"><span class="sr-only">按语言筛选</span><select id="daily-lang" aria-label="按语言筛选"></select></label>
+            <label class="select-wrap"><span class="sr-only">排序方式</span><select id="daily-sort" aria-label="排序方式"><option value="today">当日新增 Star 最多</option><option value="stars">总 Star 最多</option><option value="forks">Fork 最多</option><option value="order">来源展示顺序</option></select></label>
+          </div>
+          <div class="result-meta"><span id="daily-count" class="result-count">—</span><span>点击项目名进入它的历史轨迹</span></div>
+          <div id="daily-list" class="trend-list" aria-live="polite"></div>
+        </section>
+        <aside class="day-aside">
+          <section class="card chart-card">
+            <header class="card-head"><h3>当日语言分布</h3><p>按上榜项目数量</p></header>
+            <div id="language-donut" class="donut-wrap"></div>
+            <div id="language-legend" class="legend"></div>
+          </section>
+          <section class="card provenance-card">
+            <header class="card-head"><h3>数据档案</h3><p>这一天从哪里来</p></header>
+            <dl class="provenance-list" id="day-provenance"></dl>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom"><a href="index.html">← 返回热榜日报首页</a><span>每天，看见开源世界正在流行什么。</span></div>
+  </footer>
+</body>
+</html>
+

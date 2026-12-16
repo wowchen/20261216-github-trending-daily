@@ -1,0 +1,4 @@
+- insert:
+    - id: github-trending-daily
+      name: '@local/dsh-github-trending-daily'
+

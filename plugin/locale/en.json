@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "GitHub Trending Daily",
+    "description": "Broadcasts live GitHub Trending daily syncs on DSH startup, system wake and window reactivation. Backfills history, maintains deduplicated project stats and the local Chinese dashboard. Background only; it never starts a chat or calls a model."
+  }
+}
+
