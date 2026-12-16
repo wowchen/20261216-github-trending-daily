@@ -553,16 +553,32 @@ code {
 
 .spotlight-repo {
   display: block;
-  font-size: clamp(1.55rem, 2.35vw, 2.15rem);
-  font-weight: 760;
-  line-height: 1.22;
+  line-height: 1.15;
   color: #fffaf0;
-  overflow-wrap: anywhere;
   transition: color 0.16s ease;
 }
 
 .spotlight-repo:hover {
   color: #ffc4ae;
+}
+
+.spotlight-repo .spot-owner {
+  display: block;
+  margin-bottom: 6px;
+  color: #f1c9b1;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.spotlight-repo .spot-name {
+  display: block;
+  font-size: clamp(1.8rem, 2.9vw, 2.55rem);
+  font-weight: 780;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
 }
 
 .spotlight-desc {
@@ -1498,9 +1514,18 @@ code {
   align-items: stretch;
 }
 
-.trend-card,
+.insights-grid > * {
+  min-width: 0;
+}
+
+.trend-panel,
 .change-preview {
   padding: 26px;
+}
+
+.trend-panel {
+  min-width: 0;
+  overflow: hidden;
 }
 
 .change-preview {
@@ -1513,6 +1538,8 @@ code {
 }
 
 .chart-scroll {
+  width: 100%;
+  max-width: 100%;
   margin-top: 16px;
   overflow-x: auto;
   overflow-y: hidden;
@@ -2188,7 +2215,11 @@ code {
   overflow-wrap: anywhere;
 }
 
-.repo-title > span:first-child {
+.repo-owner-wrap {
+  white-space: nowrap;
+}
+
+.repo-owner-wrap #repo-owner {
   color: var(--ink-soft);
   font-weight: 600;
 }
@@ -3069,6 +3100,10 @@ code {
     line-height: 1.82;
   }
 
+  .meta-sep {
+    display: none;
+  }
+
   .spotlight {
     padding: 24px 23px 22px;
     border-radius: 24px;
@@ -3224,12 +3259,11 @@ code {
     margin-left: 30px;
   }
 
-  .trend-card,
+  .trend-panel,
   .change-preview,
   .line-chart-card,
   .compare-card,
   .history-card,
-  .trend-card,
   .chart-card,
   .insight-card {
     padding: 20px 18px;
@@ -3261,6 +3295,11 @@ code {
   .repo-hero {
     padding: 24px 20px;
     border-radius: 20px;
+  }
+
+  .repo-title strong {
+    display: block;
+    margin-top: 2px;
   }
 
   .repo-metrics {

@@ -337,7 +337,7 @@
       <defs><linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity="0.92"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0.38"/></linearGradient></defs>
       ${grid}${bars}${xLabels}
     </svg>`;
-    const note = $('.trend-card .chart-footnote');
+    const note = $('.trend-panel .chart-footnote');
     if (note) note.textContent = `近 ${dates.length} 天（${formatShort(dates[0].date)}—${formatShort(dates[dates.length - 1].date)}）榜单新增合计 ${formatNumber(total)} Star，单日峰值 ${formatNumber(peak)}。柱子只反映当天上榜项目的短期热度，不等同于全部历史工程的 Star 净增量。`;
   }
 
@@ -452,15 +452,16 @@
     if (badgeSlot) badgeSlot.innerHTML = sourceBadge(day.source);
 
     if (top) {
-      setText('#spotlight-repo', `${top.owner}/${top.name}`);
+      const spotlight = $('#spotlight-repo');
+      if (spotlight) spotlight.innerHTML = `<span class="spot-owner">${esc(top.owner)}/</span><span class="spot-name">${esc(top.name)}</span>`;
       const topLink = $('#spotlight-repo');
       if (topLink) topLink.setAttribute('href', repoLink(top.key, top.owner, top.name));
       setText('#spotlight-desc', top.description || '这个项目暂时没有填写简介。');
       setText('#spotlight-growth', formatSigned(top.starsToday));
       setText('#spotlight-stars', `总 Star ${formatNumber(top.stars)}`);
       setText('#spotlight-lang', top.language || '语言未标注');
-      setText('#stat-top-gain', `${top.owner}/${top.name}`);
-      setText('#stat-top-gain-sub', `今日 +${formatNumber(top.starsToday)} Star · 总 Star ${formatNumber(top.stars)}`);
+      setText('#stat-top-gain', top.name);
+      setText('#stat-top-gain-sub', `${top.owner} · 今日 +${formatNumber(top.starsToday)} Star · 总 Star ${formatNumber(top.stars)}`);
     }
     setText('#stat-count', formatNumber(repos.length));
     setText('#stat-today-stars', formatNumber(totalToday));
@@ -580,13 +581,37 @@
     const bottom = padT + plotH;
     const linePath = points.map((point, index) => `${index === 0 ? 'M' : 'L'}${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(' ');
     const areaPath = N > 1 ? `M${points[0].x.toFixed(2)} ${bottom} ` + points.map((point) => `L${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(' ') + ` L${points[N - 1].x.toFixed(2)} ${bottom} Z` : '';
-    const labelIndexes = new Set();
-    if (N <= 5) observations.forEach((_, index) => labelIndexes.add(index));
-    else [0, 0.25, 0.5, 0.75, 1].forEach((ratio) => labelIndexes.add(Math.round((N - 1) * ratio)));
-    const xLabels = Array.from(labelIndexes).sort((a, b) => a - b).map((index) => {
+    // Pick labels by elapsed time, not observation index: frequently observed projects
+    // bunch many points near the end, which made index-based year/month labels overlap.
+    let labelIndexes;
+    if (N <= 5) {
+      labelIndexes = observations.map((_, index) => index);
+    } else {
+      const lastIndex = N - 1;
+      const candidates = [0.25, 0.5, 0.75].map((ratio) => {
+        const target = tMin + (tMax - tMin) * ratio;
+        let best = 0, bestDistance = Infinity;
+        times.forEach((time, index) => {
+          const distance = Math.abs(time - target);
+          if (distance < bestDistance) { bestDistance = distance; best = index; }
+        });
+        return best;
+      });
+      labelIndexes = [0];
+      const lastX = xFor(lastIndex);
+      candidates.forEach((index) => {
+        if (index <= 0 || index >= lastIndex) return;
+        const x = xFor(index);
+        if (x - xFor(labelIndexes[labelIndexes.length - 1]) < 78) return;
+        if (lastX - x < 78) return;
+        labelIndexes.push(index);
+      });
+      labelIndexes.push(lastIndex);
+    }
+    const xLabels = labelIndexes.map((index) => {
       const d = parseDay(observations[index].date);
       const anchor = N === 1 ? 'middle' : index === 0 ? 'start' : index === N - 1 ? 'end' : 'middle';
-      return `<text class="svg-axis-text" x="${xFor(index).toFixed(2)}" y="${H - 15}" text-anchor="${anchor}">${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}</text>`;
+      return `<text class="svg-axis-text" x="${xFor(index).toFixed(2)}" y="${H - 15}" text-anchor="${anchor}">${d.getMonth() + 1}/${d.getDate()}</text>`;
     }).join('');
     const dots = points.map((point, index) => `<circle class="line-chart-dot${index === N - 1 ? ' latest' : ''}" cx="${point.x.toFixed(2)}" cy="${point.y.toFixed(2)}" r="${index === N - 1 ? 5.6 : N > 80 ? 2.5 : N > 40 ? 3.3 : 4.2}"/>`).join('');
     wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(project.owner + '/' + project.name + ' 的 Star 观测轨迹，共 ' + N + ' 次上榜观测')}">
@@ -823,6 +848,13 @@
       else if (page === 'day') await initDay();
       else if (page === 'repo') await initRepo();
       else if (page === 'changes') await initChanges();
+      if (page === 'home' && location.hash) {
+        // Static pages render data asynchronously; re-apply cross-page fragment links after layout exists.
+        requestAnimationFrame(() => {
+          const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+        });
+      }
     } catch (error) {
       const loading = $('#page-loading');
       const content = $('#day-content, #repo-content, #changes-content');
