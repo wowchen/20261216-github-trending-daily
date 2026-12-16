@@ -52,7 +52,7 @@ Write-Host "[4/6] origin: $remote"
 
 if (-not $SkipFetch) {
   Write-Host 'Fetching origin/main. If Git Credential Manager prompts, sign in with the GitHub account that can push to this repository.'
-  git fetch --prune origin main
+  git fetch --prune origin
   if ($LASTEXITCODE -ne 0) { throw 'git fetch failed. Configure GitHub credentials for this Windows account (Git Credential Manager), then retry.' }
   $currentBranch = git rev-parse --abbrev-ref HEAD
   if ($currentBranch -ne 'main') { Write-Warning "Current branch is $currentBranch; switch to main with: git switch main" }

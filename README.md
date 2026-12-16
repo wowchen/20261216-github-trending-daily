@@ -191,8 +191,8 @@ python3 automation/run.py doctor --json                  # 环境体检
 # Python 单元 + 本地临时 Git 远端集成测试（不会碰真实 GitHub）
 python3 -m unittest discover -s automation/tests -t . -v
 
-# 插件单任务/合并/冷却/异常/注销测试（Node 18+）
-node --test plugin/test/coordinator.test.mjs
+# 插件单任务/合并/冷却/异常/注销 + Client 监听模拟测试（Node 22+）
+node --test plugin/test/*.test.mjs
 
 # 真实数据一致性
 python3 automation/run.py verify --json
@@ -206,6 +206,8 @@ Python 测试覆盖：
 - 事后补历史中间缺口导致的全量重算：`firstSeen`、`appearances`、`starsAtPrevious`、后续日期的变化自动修正且无重复项目。
 - 幂等写派生文件与清理过期增量文件。
 - 临时真实 Git 远端上的双机场景：首次全量、同日再次触发不重复请求且 HEAD 不变、第二台机器直接拉取且零直采、线程模拟两台同时（一台等待另一台发布后拉取）、活跃认领被尊重、过期认领原子接管、推送冲突远端优先、直采失败释放认领后重试、跨天更新与缺席保持、后来补历史缺口重算。
+
+Node 测试共 10 项：Host 调度器的单任务/合并/焦点冷却/异常隔离/注销，以及 Client 监听器在模拟 DSH 上下文中的 focus / visibilitychange / online / pageshow 映射、650 ms 去抖、RPC 失败容错和资源清理。真实桌面窗口的自动焦点切换在当前会话中未获 macOS Computer Use 授权，因此“已安装并启动同步”的直接证据来自插件运行状态，“窗口切回后实际触发”的验证来自等价上下文测试，而非对真实 DSH 窗口的强制操作。
 
 ## 排错
 
