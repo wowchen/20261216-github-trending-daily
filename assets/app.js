@@ -120,6 +120,27 @@
     $$(selector).forEach((el) => { el.textContent = text; });
   }
 
+  /* ---------------------------------------------------------- introductions */
+
+  function introZh(intros, key) {
+    const entry = intros && key ? intros[key] : null;
+    return entry && typeof entry.zh === "string" ? entry.zh.trim() : "";
+  }
+
+  function originalIntro(en) {
+    return `<span class="intro-original-label">英文原简介</span>${esc(en)}`;
+  }
+
+  function renderTrendIntro(repo, intros) {
+    const zh = introZh(intros, repo.key);
+    const en = repo.description || "";
+    if (zh) {
+      return `<p class="trend-desc trend-desc-zh">${esc(zh)}</p>` + (en ? `<p class="trend-desc trend-desc-en" lang="en">${originalIntro(en)}</p>` : "");
+    }
+    if (en) return `<p class="trend-desc" lang="en">${esc(en)}</p>`;
+    return '<p class="trend-desc no-desc">这个项目暂时没有填写简介。</p>';
+  }
+
   async function fetchJSON(path) {
     const response = await fetch(path, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`${path} · HTTP ${response.status}`);
@@ -171,9 +192,7 @@
       const rank = (opts.hotRanks && opts.hotRanks.get(repo.key)) || repo.order;
       const rankClass = rank <= 3 ? ` rank-${rank}` : '';
       const isNew = opts.newKeys && opts.newKeys.has(repo.key);
-      const desc = repo.description
-        ? `<p class="trend-desc">${esc(repo.description)}</p>`
-        : '<p class="trend-desc no-desc">这个项目暂时没有填写简介。</p>';
+      const desc = renderTrendIntro(repo, opts.intros);
       const growthClass = repo.starsToday > 0 ? '' : ' zero';
       return `<article class="trend-card${rankClass}">
         <div class="trend-rank" aria-label="热度第 ${rank} 位">${String(rank).padStart(2, '0')}</div>
@@ -231,7 +250,7 @@
       const filtered = repos.filter((repo) => {
         if (state.lang !== 'all' && (repo.language || '未标注') !== state.lang) return false;
         if (!query) return true;
-        return `${repo.owner}/${repo.name} ${repo.description || ''} ${repo.language || ''}`.toLowerCase().includes(query);
+        return `${repo.owner}/${repo.name} ${repo.description || ''} ${introZh(config.intros, repo.key)} ${repo.language || ''}`.toLowerCase().includes(query);
       }).sort((a, b) => (compare[state.sort] || compare.today)(a, b) || a.key.localeCompare(b.key));
       const filteredNow = query || state.lang !== 'all';
       if (count) count.textContent = filteredNow ? `筛选出 ${filtered.length} 个项目 · 当日共 ${repos.length} 个` : `共 ${repos.length} 个上榜项目 · 按热度排序`;
@@ -239,7 +258,7 @@
         list.innerHTML = emptyState('没有匹配的项目', '换一个关键词，或放宽语言筛选再看看。', '清除筛选条件', 'data-reset-daily');
         return;
       }
-      list.innerHTML = renderTrendRows(filtered, { hotRanks, newKeys: config.newKeys });
+      list.innerHTML = renderTrendRows(filtered, { hotRanks, newKeys: config.newKeys, intros: config.intros });
     }
 
     search.addEventListener('input', () => { state.query = search.value; render(); });
@@ -358,7 +377,7 @@
     });
   }
 
-  function setupProjectsTable(projects) {
+  function setupProjectsTable(projects, intros) {
     const search = $('#projects-search');
     const langSelect = $('#projects-lang');
     const sortSelect = $('#projects-sort');
@@ -390,7 +409,7 @@
       const filtered = projects.filter((project) => {
         if (state.lang !== 'all' && (project.language || '未标注') !== state.lang) return false;
         if (!query) return true;
-        return `${project.key} ${project.description || ''} ${project.language || ''}`.toLowerCase().includes(query);
+        return `${project.key} ${project.description || ''} ${introZh(intros, project.key)} ${project.language || ''}`.toLowerCase().includes(query);
       }).sort((a, b) => (sorters[state.sort] || sorters.starsLatest)(a, b) || a.key.localeCompare(b.key));
       const visible = filtered.slice(0, state.shown);
       if (!filtered.length) {
@@ -401,8 +420,13 @@
           const deltaClass = delta == null || delta === 0 ? 'delta-none' : delta > 0 ? 'delta-pos' : 'delta-neg';
           const deltaTitle = delta == null ? '这是该项目的首次观测，没有历史增量' : `相比 ${project.starsPreviousDate} 的观测`;
           const description = project.description || '暂无简介';
+          const zh = introZh(intros, project.key);
+          const en = project.description || '';
+          const descHtml = zh
+            ? `<span class="table-desc table-desc-zh" title="${esc(zh)}">${esc(zh)}</span>` + (en ? `<span class="table-desc table-desc-en" lang="en" title="${esc(en)}">${originalIntro(en)}</span>` : '')
+            : `<span class="table-desc" title="${esc(description)}">${esc(description)}</span>`;
           return `<tr>
-            <td><a class="table-repo" href="${repoLink(project.key, project.owner, project.name)}" title="${esc(project.owner + '/' + project.name)}"><span class="owner">${esc(project.owner)}/</span>${esc(project.name)}</a><span class="table-desc" title="${esc(description)}">${esc(description)}</span></td>
+            <td><a class="table-repo" href="${repoLink(project.key, project.owner, project.name)}" title="${esc(project.owner + '/' + project.name)}"><span class="owner">${esc(project.owner)}/</span>${esc(project.name)}</a>${descHtml}</td>
             <td>${langPill(project.language, true)}</td>
             <td class="num"><span class="num-strong">${formatNumber(project.starsLatest)}</span></td>
             <td class="num"><span class="count-pill">${project.appearances} 次</span></td>
@@ -432,11 +456,13 @@
   async function initHome() {
     const manifest = await fetchJSON('data/manifest.json');
     const latestDate = manifest.lastDate;
-    const [day, projectsDoc, changes] = await Promise.all([
+    const [day, projectsDoc, changes, introsDoc] = await Promise.all([
       fetchJSON(`data/daily/${latestDate}.json`),
       fetchJSON('data/projects/latest.json'),
       fetchJSON(`data/projects/changes/${latestDate}.json`),
+      fetchJSON('data/projects/intros.json').catch(() => ({ projects: {} })),
     ]);
+    const intros = (introsDoc && introsDoc.projects) || {};
     const repos = day.repos;
     const top = repos.slice().sort((a, b) => b.starsToday - a.starsToday || b.stars - a.stars || a.key.localeCompare(b.key))[0];
     const totalToday = repos.reduce((sum, repo) => sum + repo.starsToday, 0);
@@ -456,7 +482,14 @@
       if (spotlight) spotlight.innerHTML = `<span class="spot-owner">${esc(top.owner)}/</span><span class="spot-name">${esc(top.name)}</span>`;
       const topLink = $('#spotlight-repo');
       if (topLink) topLink.setAttribute('href', repoLink(top.key, top.owner, top.name));
-      setText('#spotlight-desc', top.description || '这个项目暂时没有填写简介。');
+      const topZh = introZh(intros, top.key);
+      const topEn = top.description || '';
+      const spotlightEn = $('#spotlight-desc-en');
+      setText('#spotlight-desc', topZh || topEn || '这个项目暂时没有填写简介。');
+      if (spotlightEn) {
+        spotlightEn.hidden = !(topZh && topEn);
+        spotlightEn.innerHTML = topZh && topEn ? originalIntro(topEn) : '';
+      }
       setText('#spotlight-growth', formatSigned(top.starsToday));
       setText('#spotlight-stars', `总 Star ${formatNumber(top.stars)}`);
       setText('#spotlight-lang', top.language || '语言未标注');
@@ -468,7 +501,7 @@
     setText('#stat-total-projects', formatNumber(manifest.totalProjects));
     setText('#stat-total-projects-sub', `${manifest.totalObservations} 条上榜观测 · 覆盖 ${manifest.totalDays} 天`);
 
-    setupDailyList({ repos, newKeys });
+    setupDailyList({ repos, newKeys, intros });
     renderLanguageDonut($('#language-donut'), $('#language-legend'), repos);
     setText('#insight-new', `${changes.summary.newProjects} 个`);
     setText('#insight-updated', `${changes.summary.updatedProjects} 个`);
@@ -484,7 +517,7 @@
     setText('#agg-updated-sub', `这些更新项目相对各自上次观测，合计 ${formatSigned(agg.latestUpdatedNetDelta)} Star`);
     renderTrendChart($('#trend-chart'), manifest.dates);
     renderChangePreview($('#changes-preview'), changes, latestDate);
-    setupProjectsTable(projectsDoc.projects);
+    setupProjectsTable(projectsDoc.projects, intros);
   }
 
   /* ---------------------------------------------------------------- day */
@@ -496,7 +529,8 @@
       const dates = manifest.dates.map((item) => item.date);
       const date = requested || manifest.lastDate;
       if (!dates.includes(date)) throw new Error(`没有找到 ${date} 的收录记录。可能链接里的日期有误，或这一天尚未采集。`);
-      return Promise.all([manifest, fetchJSON(`data/daily/${date}.json`), fetchJSON(`data/projects/changes/${date}.json`)]).then(([manifestData, day, changes]) => {
+      return Promise.all([manifest, fetchJSON(`data/daily/${date}.json`), fetchJSON(`data/projects/changes/${date}.json`), fetchJSON('data/projects/intros.json').catch(() => ({ projects: {} }))]).then(([manifestData, day, changes, introsDoc]) => {
+        const intros = (introsDoc && introsDoc.projects) || {};
         $('#page-loading').hidden = true;
         $('#day-content').hidden = false;
         if (!requested) {
@@ -534,7 +568,7 @@
           ? `相对 ${formatDateCN(changes.comparedWith)}：新发现 ${changes.summary.newProjects} 个工程，${changes.summary.updatedProjects} 个再次上榜并更新，${changes.summary.unchangedProjects} 个未上榜项目保持原观测值。`
           : `这是目前最早的一份观测：${changes.summary.newProjects} 个工程均为首次记录。`);
         $('#day-changes-link').href = `changes.html?date=${date}`;
-        setupDailyList({ repos, newKeys: new Set(changes.newProjects.map((item) => item.key)) });
+        setupDailyList({ repos, newKeys: new Set(changes.newProjects.map((item) => item.key)), intros });
         renderLanguageDonut($('#language-donut'), $('#language-legend'), repos);
         const archiveLink = day.provenance && day.provenance.archiveCommit
           ? `<a href="https://github.com/furkankoykiran/awesome-trending-repos/commit/${esc(day.provenance.archiveCommit)}" target="_blank" rel="noopener noreferrer">${esc(day.provenance.archiveCommit.slice(0, 10))} ↗</a>`
@@ -710,7 +744,8 @@
     const params = new URLSearchParams(location.search);
     const raw = (params.get('repo') || '').trim();
     if (!raw) throw new Error('链接里没有指定项目。可以从首页的今日热榜或工程图谱中点击任意项目进入。');
-    return Promise.all([fetchJSON('data/manifest.json'), fetchJSON('data/projects/latest.json'), fetchJSON('data/projects/series.json')]).then(([manifest, latest, series]) => {
+    return Promise.all([fetchJSON('data/manifest.json'), fetchJSON('data/projects/latest.json'), fetchJSON('data/projects/series.json'), fetchJSON('data/projects/intros.json').catch(() => ({ projects: {} }))]).then(([manifest, latest, series, introsDoc]) => {
+      const intros = (introsDoc && introsDoc.projects) || {};
       const key = raw.toLowerCase();
       const project = latest.projects.find((item) => item.key === key);
       const observations = series.projects[key];
@@ -722,8 +757,21 @@
       setText('#repo-name', project.name);
       document.title = `${project.owner}/${project.name} · 项目档案 · 热榜日报`;
       const descEl = $('#repo-desc');
-      if (project.description) descEl.textContent = project.description;
-      else { descEl.textContent = '这个项目暂时没有填写简介。'; descEl.classList.add('no-desc'); }
+      const zhEl = $('#repo-desc-zh');
+      const zh = introZh(intros, project.key);
+      if (zhEl) {
+        zhEl.hidden = !zh;
+        zhEl.textContent = zh;
+      }
+      if (project.description) {
+        descEl.innerHTML = originalIntro(project.description);
+        descEl.classList.remove('no-desc');
+      } else if (zh) {
+        descEl.hidden = true;
+      } else {
+        descEl.textContent = '这个项目暂时没有填写简介。';
+        descEl.classList.add('no-desc');
+      }
       $('#repo-lang').innerHTML = `<i style="--lang-color:${langColor(project.language)}" aria-hidden="true"></i>${esc(project.language || '未标注')}`;
       $('#repo-source-badge').className = `badge badge-neutral`;
       $('#repo-source-badge').textContent = `最近来源：${sourceMeta(project.latestSource).label}`;
@@ -767,7 +815,8 @@
       const dates = manifest.dates.map((item) => item.date);
       const date = requested || manifest.lastDate;
       if (!dates.includes(date)) throw new Error(`没有找到 ${date} 的增量记录。它可能尚未收录；可以切换到其他日期查看。`);
-      return Promise.all([fetchJSON(`data/projects/changes/${date}.json`), fetchJSON(`data/daily/${date}.json`)]).then(([changes, day]) => {
+      return Promise.all([fetchJSON(`data/projects/changes/${date}.json`), fetchJSON(`data/daily/${date}.json`), fetchJSON('data/projects/intros.json').catch(() => ({ projects: {} }))]).then(([changes, day, introsDoc]) => {
+        const intros = (introsDoc && introsDoc.projects) || {};
         $('#page-loading').hidden = true;
         $('#changes-content').hidden = false;
         if (!requested) {
@@ -806,25 +855,36 @@
         if (!changes.newProjects.length) {
           newList.innerHTML = `<div class="empty-state"><strong>今天没有全新的工程</strong>当天上榜的每一个项目，都曾在更早的榜单里留下过记录。这通常说明热榜更多是老朋友重新回到聚光灯下。</div>`;
         } else {
-          newList.innerHTML = changes.newProjects.map((item) => `<article class="change-card">
+          newList.innerHTML = changes.newProjects.map((item) => {
+            const zh = introZh(intros, item.key);
+            const en = item.description || '';
+            const zhHtml = zh ? `<p class="change-card-desc change-card-desc-zh">${esc(zh)}</p>` : '';
+            const enHtml = en ? `<p class="change-card-desc change-card-desc-en${zh ? '' : ' no-desc'}" lang="en">${zh ? originalIntro(en) : esc(en)}</p>` : '';
+            return `<article class="change-card">
             <div class="change-card-top"><a class="repo-link" href="${repoLink(item.key, item.owner, item.name)}">${repoNameSpan(item.owner, item.name)}</a>${langPill(item.language, true)}</div>
-            <p class="change-card-desc${item.description ? '' : ' no-desc'}">${esc(item.description || '这个项目暂时没有填写简介。')}</p>
+            ${zhHtml}${enHtml || (zh ? '' : '<p class="change-card-desc no-desc">这个项目暂时没有填写简介。</p>')}
             <div class="change-card-stats">
               <div><span>最近观测 Star</span><strong>${formatNumber(item.starsLatest)}</strong></div>
               <div><span>当日新增 Star</span><strong class="gain">${item.starsToday > 0 ? '+' + formatNumber(item.starsToday) : '0'}</strong></div>
               <div><span>来源顺位</span><strong>#${item.order}</strong></div>
               <div><span>首次上榜</span><strong>${formatShort(date)}</strong></div>
             </div>
-          </article>`).join('');
+          </article>`;
+          }).join('');
         }
         const updatedList = $('#updated-list');
         if (!changes.updatedProjects.length) {
           updatedList.innerHTML = `<div class="empty-state"><strong>暂无“再次上榜”的项目</strong>${changes.comparedWith ? '这一天的上榜项目都是首次出现，没有可以和历史比较的旧项目。' : '这是第一份观测记录，下一次更新后这里就会出现老项目相对上次观测的 Star 变化。'}</div>`;
         } else {
-          updatedList.innerHTML = changes.updatedProjects.map((item) => `<article class="updated-card">
+          updatedList.innerHTML = changes.updatedProjects.map((item) => {
+            const zh = introZh(intros, item.key);
+            const en = item.description || '';
+            const zhHtml = zh ? `<p class="updated-desc updated-desc-zh">${esc(zh)}</p>` : '';
+            const enHtml = en ? `<p class="updated-desc updated-desc-en${zh ? '' : ' no-desc'}" lang="en">${zh ? originalIntro(en) : esc(en)}</p>` : '';
+            return `<article class="updated-card">
             <div class="updated-main">
               <div class="updated-title-row"><a class="repo-link" href="${repoLink(item.key, item.owner, item.name)}">${repoNameSpan(item.owner, item.name)}</a>${langPill(item.language, true)}<span class="today-chip">今日新增 ${formatSigned(item.starsToday)}</span></div>
-              <p class="updated-desc">${esc(item.description || '这个项目暂时没有填写简介。')}</p>
+              ${zhHtml}${enHtml || (zh ? '' : '<p class="updated-desc no-desc">这个项目暂时没有填写简介。</p>')}
             </div>
             <div class="updated-path">
               <div class="path-node"><span>上次观测 · ${formatShort(item.starsPreviousDate)}</span><strong>${formatNumber(item.starsAtPrevious)} Star</strong></div>
@@ -832,7 +892,8 @@
               <div class="path-node latest"><span>本次观测 · ${formatShort(date)}</span><strong>${formatNumber(item.starsLatest)} Star</strong></div>
             </div>
             <div class="updated-delta"><strong class="${item.deltaSincePrevious < 0 ? 'negative' : ''}">${formatSigned(item.deltaSincePrevious)}</strong><small>${item.elapsedDays > 1 ? `相隔 ${item.elapsedDays} 天，跨期变化` : '相对上次观测'} · 第 ${item.appearances} 次上榜</small></div>
-          </article>`).join('');
+          </article>`;
+          }).join('');
         }
       });
     });

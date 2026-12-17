@@ -18,6 +18,7 @@ from .aggregate import compute_derived, load_all_dailies, write_derived
 from .archive import ArchiveSource
 from .direct import build_direct_selection, fetch_direct_repos
 from .gitrepo import GitCommandError, GitError, GitRepo, is_rejection
+from .intros import INTROS_REL, auto_fill_intros
 from .models import (
     SOURCE_DIRECT,
     build_daily_document,
@@ -164,6 +165,7 @@ def _base_result(trigger: str, device: str, now_dt: datetime) -> Dict[str, Any]:
         "totals": {},
         "errors": [],
         "warnings": [],
+        "intros": {"enabled": False, "generated": 0, "remaining": 0},
     }
 
 
@@ -238,6 +240,20 @@ def _acquire_claim(
     first = True
     while first or time.monotonic() < deadline:
         first = False
+        # A peer may have published and deleted its claim between our poll and now.
+        # Always re-check remote main before trying to create/claim the day branch.
+        try:
+            remote_sha = git.fetch_main()
+            if git.file_at(remote_sha, daily_rel) is not None:
+                _fast_forward_to_remote(git)
+                log.info("远端 main 已有今日数据，直接快进并采用 date=%s", today)
+                return {"state": "pulled", "holder": holder or "remote-main"}
+        except GitError as exc:
+            log.warning("检查远端 main 失败，稍后重试：%s", _describe_exception(exc))
+            if time.monotonic() >= deadline:
+                break
+            time.sleep(min(poll_seconds, 1.0))
+            continue
         base_sha = git.rev_parse("HEAD")
         if not base_sha:
             raise GitError("cannot create claim without a base commit")
@@ -316,6 +332,63 @@ def _release_claim(git: GitRepo, config: Dict[str, Any], today: str, expected_oi
         log.warning("清理认领分支异常：%s", _describe_exception(exc))
 
 
+def _auto_enrich_intros(repo_root: Path, projects: List[Dict[str, Any]], result: Dict[str, Any], log: logging.Logger) -> bool:
+    """Optionally fill missing Chinese intros (local-only config); never blocks the sync."""
+    try:
+        summary = auto_fill_intros(repo_root, projects or [], logger=log)
+    except Exception as exc:
+        message = _describe_exception(exc)
+        result["warnings"].append("自动补全中文介绍失败（不影响榜单同步）：" + message)
+        log.warning("自动补全中文介绍失败：%s", message)
+        return False
+    result["intros"] = {
+        "enabled": bool(summary.get("enabled")),
+        "generated": int(summary.get("generated") or 0),
+        "remaining": int(summary.get("remaining") or 0),
+    }
+    failed = summary.get("failed") or []
+    if failed:
+        first = failed[0].get("error") if isinstance(failed[0], dict) else str(failed[0])
+        result["warnings"].append("有 %d 个项目的中文介绍生成失败：%s" % (len(failed), first))
+    return bool(summary.get("generated"))
+
+
+def _publish_intro_enrichment(repo_root: Path, git: GitRepo, result: Dict[str, Any], log: logging.Logger) -> None:
+    """After pulling a peer snapshot, fill missing intros and publish them as a separate data commit."""
+    latest_path = repo_root / "data" / "projects" / "latest.json"
+    if not latest_path.is_file():
+        return
+    try:
+        latest = read_json(latest_path)
+        projects = latest.get("projects") or []
+    except Exception as exc:
+        result["warnings"].append("读取工程表失败，跳过中文介绍补全：" + _describe_exception(exc))
+        return
+    if not _auto_enrich_intros(repo_root, projects, result, log):
+        return
+    new_commit = None
+    try:
+        new_commit = git.commit_paths([INTROS_REL], "data: add Chinese introductions for trending projects\n")
+        if new_commit:
+            result["commits"].append(new_commit)
+        pushed = git.push_main()
+        if pushed.returncode == 0:
+            log.info("中文介绍已发布 commit=%s", (new_commit or "")[:12])
+            return
+        log.warning("中文介绍推送未成功，重新拉取远端判定：%s", (pushed.stderr or pushed.stdout).strip())
+        remote_sha = git.fetch_main()
+        if new_commit and not git.is_ancestor(new_commit, remote_sha):
+            git.reset_hard(_remote_ref(git.remote, git.branch))
+            result["commits"] = [item for item in result["commits"] if item != new_commit]
+            result["warnings"].append("中文介绍提交与远端更新冲突，已回滚本次介绍文件，下次触发会重新补全")
+        elif new_commit:
+            log.info("远端已包含中文介绍提交 %s", new_commit[:12])
+    except Exception as exc:
+        message = _describe_exception(exc)
+        result["warnings"].append("发布中文介绍失败（不影响榜单数据）：" + message)
+        log.warning("发布中文介绍失败：%s", message)
+
+
 def _sync_once(
     repo_root: Path,
     git: GitRepo,
@@ -363,6 +436,7 @@ def _sync_once(
             }
         except Exception:
             pass
+        _publish_intro_enrichment(repo_root, git, result, log)
         return result
 
     # 3. Compete fairly for today's collection claim.
@@ -493,6 +567,9 @@ def _publish_new_data(
         dailies = load_all_dailies(repo_root)
         derived = compute_derived(dailies)
         changed_files = write_derived(repo_root, derived)
+        if _auto_enrich_intros(repo_root, derived["files"]["data/projects/latest.json"]["projects"], result, log):
+            if INTROS_REL not in changed_files:
+                changed_files.append(INTROS_REL)
     except Exception as exc:
         result["errors"].append({"stage": "aggregate", "message": _describe_exception(exc)})
         result["status"] = "error"

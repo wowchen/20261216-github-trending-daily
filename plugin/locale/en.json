@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "GitHub Trending Daily",
-    "description": "Checks and syncs the daily GitHub Trending snapshot in the background on DSH startup, system wake and window reactivation. If today's snapshot is already on the remote, it only pulls it; otherwise one machine collects today's list, backfills history, and rebuilds deduplicated project statistics and the local Chinese dashboard. It never starts a chat or calls a model."
+    "description": "Checks and syncs the daily GitHub Trending snapshot in the background on DSH startup, system wake and window reactivation. If today's snapshot is already on the remote, it only pulls it; otherwise one machine collects today's list, backfills history, and rebuilds deduplicated project statistics and the local Chinese dashboard. It never starts a chat; models are called only when local Chinese-intro auto-enrichment is explicitly enabled for missing projects."
   }
 }

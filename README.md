@@ -2,7 +2,7 @@
 
 > 每天，看见开源世界正在流行什么。
 
-一个「打开 DSH 就自动工作」的 GitHub 热榜档案项目：当天榜单从 GitHub Trending 直采，缺失的历史日期由 [furkankoykiran/awesome-trending-repos](https://github.com/furkankoykiran/awesome-trending-repos) 补齐；把全部日期汇总、按项目去重，持续追踪每个工程最近一次被观测到的 Star 与历史变化，并用零依赖中文静态站呈现。
+一个「打开 DSH 就自动工作」的 GitHub 热榜档案项目：当天榜单从 GitHub Trending 直采，缺失的历史日期由 [furkankoykiran/awesome-trending-repos](https://github.com/furkankoykiran/awesome-trending-repos) 补齐；把全部日期汇总、按项目去重，持续追踪每个工程最近一次被观测到的 Star 与历史变化，并用零依赖中文静态站呈现。网页默认深色主题；每个项目在原始英文简介之外，还配有结合 README 整理的白话中文介绍，不熟悉编程也能快速看懂。
 
 - **在线站点**：<https://wowchen.github.io/20261216-github-trending-daily/>
 - **代码与数据仓库**：<https://github.com/wowchen/20261216-github-trending-daily>
@@ -17,7 +17,25 @@
 | [项目档案 repo.html](repo.html) | 某个工程的上榜次数、首次/最近观测、相对上次与首次的 Star 变化、只连接真实观测点的历史折线图和全部上榜记录 |
 | [增量记录 changes.html](changes.html) | 每个覆盖日期相对上一可得日期：哪些工程第一次出现、哪些再次上榜并更新、更新了多少 |
 
-站点使用纯 HTML / CSS / JavaScript，无 CDN、无外部字体、无前端构建、无追踪脚本；亮/暗主题可手动切换，手机与桌面均适配。项目简介保留上游原文，界面、注释、提示与统计口径均为中文。
+站点使用纯 HTML / CSS / JavaScript，无 CDN、无外部字体、无前端构建、无追踪脚本；**默认深色主题**，仍可手动切换浅色/深色并记住选择，手机与桌面均适配。每个项目同时展示中文介绍与原始英文简介：中文介绍结合上游原文与 GitHub README 整理成面向零基础读者的大白话，英文原文完整保留。界面、注释、提示与统计口径均为中文。
+
+## 中文介绍：让小白也能看懂
+
+全站所有展示具体项目简介的地方——[首页](index.html) 的今日热榜/今日领涨/工程图谱、[每日详情](day.html)、[项目档案](repo.html)、[增量记录](changes.html)——都会先显示一段白话中文介绍，再以“英文原简介”标出原始英文描述。搜索框也支持用中文介绍里的关键词查找项目。
+
+- 中文介绍保存在 [data/projects/intros.json](data/projects/intros.json)，以 `owner/name` 小写为键；每条记录保留所用 README 的路径、链接、SHA-256 与生成模型/时间，便于追溯。
+- 中文介绍是辅助阅读层，**不修改不可变的每日快照，也不改变任何统计口径**。原始英文简介仍完整保存在每日快照与聚合表中。
+- 生成入口是 [automation/run.py](automation/run.py) 的 `intros` 命令，只补全缺失条目；`--refresh` 重建全部，`--limit N` 限制数量，`--keys owner/name,owner2/name2` 只处理指定项目，`--api-key-file` 从文件读密钥。模型接口需兼容 OpenAI Chat Completions（例如火山方舟）：
+
+```powershell
+$env:INTRO_BASE_URL = "https://ark.cn-beijing.volces.com/api/coding/v3"
+$env:INTRO_MODEL = "deepseek-v4-1-flash-economy-261017"
+$env:INTRO_API_KEY = "<你的密钥，不要写进仓库>"
+python automation\run.py intros --workers 6 --json
+```
+
+- **自动补全**：在本机创建一个不提交的 `.state/intro-config.json`（`enabled: true`、`baseUrl`、`model`、`apiKey` 或 `apiKeyEnv` 指向的环境变量名）。之后的自动同步若发现缺中文介绍的项目，会在发布/拉取后最多补 `maxPerRun` 条并提交 `data/projects/intros.json`。未启用或模型不可用时，榜单同步不受影响，网页仍展示英文原简介。
+- README 获取优先使用 GitHub API，可设置 `GITHUB_TOKEN` 提高限额；仓库没有 README 或已不可访问时只依据原始英文简介生成，并记录为没有可用 README。`verify` 会检查已收录工程的介绍覆盖率和格式。
 
 ## 数据口径（先看这一节）
 
@@ -122,7 +140,7 @@ powershell -ExecutionPolicy Bypass -File .\automation\setup_windows.ps1
 4. 打开 Windows 上的 DSH：**Plugins → Add plugin**，选择 `<仓库路径>\plugin` 这个本地目录，确认插件 `@local/dsh-github-trending-daily` 已启用。重启一次 DSH 后插件随 DSH 启动自动同步。
 5. 若 Windows 的 DSH 启动环境找不到 Python，可在插件配置里设置 `python: C:\Path\To\python.exe`（见 [插件说明](plugin/README.md)）。无需安装 Node 依赖来运行同步或网站。
 
-> 本环境只有 macOS；Windows 脚本与文档已静态审阅，但本机无法代替真实 Windows + DSH 运行验证。实际部署时以 `setup_windows.ps1` 输出、`verify` 结果和 DSH 插件状态为准。
+> **Windows 实测**：本工程已在 Windows + DSH `desktop` profile 上完成部署验证：本地插件 `@local/dsh-github-trending-daily` 已安装启用，启动同步成功，状态写入 `.state/plugin-status.json`；`python automation\run.py doctor --json` 与 `verify --json` 通过。Windows 上无需 WSL，也不需要 Node 依赖来运行同步或网站。部署后可用 `python automation\run.py status --json` 查看最近一次插件同步结果；Git 身份、凭据与路径以本机实际配置为准。
 
 ## 本地查看网站
 
@@ -138,14 +156,15 @@ GitHub Pages 从 `main` 分支根目录直接发布，无需构建。Pages 部�
 
 ## 命令行
 
-所有入口是 [automation/run.py](automation/run.py)，Python 3.9+，只用标准库。
+所有入口是 [automation/run.py](automation/run.py)，Python 3.9+，只依赖标准库（`intros` 调用外部模型 HTTP 接口时也只使用标准库）。
 
 ```bash
 python3 automation/run.py sync --trigger manual --json   # 双机同步主流程（插件也调用它）
 python3 automation/run.py aggregate --json               # 从全部日数据重建派生表（不联网、不提交）
-python3 automation/run.py verify --json                  # 严格验证：日文件、无重复、日期连续、全部派生文件与重算一致
+python3 automation/run.py verify --json                  # 严格验证：日文件、派生表、中文介绍覆盖率与格式
+python3 automation/run.py intros --json                  # 结合 README 为缺少介绍的项目补全白话中文介绍（需模型密钥）
 python3 automation/run.py status --json                  # 数据与插件最近状态
-python3 automation/run.py doctor --json                  # 环境体检
+python3 automation/run.py doctor --json                  # 环境体检（含中文介绍覆盖）
 ```
 
 `sync` 的 `--trigger` 只用于日志/溯源（如 `startup`、`system-wake`、`window-active`、`manual`），不会创建调度器。离线聚合不需要网络。`verify` 期望从最早到最近日期连续；若归档某天确实缺失，会明确报告缺失日期，不会偷偷补假数据。
@@ -163,14 +182,15 @@ python3 automation/run.py doctor --json                  # 环境体检
 │   ├── daily/YYYY-MM-DD.json          # 不可变事实：每天一份
 │   ├── projects/
 │   │   ├── latest.json                # 当前去重总表：一个工程一行
+│   │   ├── intros.json                # 白话中文介绍登记表（含 README 来源指纹）
 │   │   ├── series.json                # 每个工程按日期升序的观测序列
 │   │   └── changes/YYYY-MM-DD.json    # 各日确定性增量
 │   └── manifest.json                  # 日期索引、站点统计、近30日趋势数据
 ├── automation/
 │   ├── run.py
 │   ├── config.json         # 时区、直采地址、归档地址、认领租约、轮询参数
-│   ├── trending_daily/     # models / direct / archive / aggregate / gitrepo / sync
-│   ├── tests/              # 23 个 Python 单元+集成测试
+│   ├── trending_daily/     # models / direct / archive / aggregate / gitrepo / sync / intros
+│   ├── tests/              # 40 个 Python 单元+集成测试（含中文介绍生成）
 │   └── setup_windows.ps1
 ├── plugin/                 # DSH Host + Client 本地插件，含 Node coordinator 测试
 ├── .gitattributes          # LF；Windows 脚本用 CRLF
@@ -179,7 +199,7 @@ python3 automation/run.py doctor --json                  # 环境体检
 └── README.md
 ```
 
-单个日文件同时记录顶层的 `source / fetchedAt / archivedAt / collectedBy / selection / provenance / contentHash`。直采文件注明 URL 与触发来源；归档文件注明上游提交 SHA 与具体路径。`.cache/`、`.state/`、`.logs/` 是本机运行缓存与状态，绝不提交。
+单个日文件同时记录顶层的 `source / fetchedAt / archivedAt / collectedBy / selection / provenance / contentHash`。直采文件注明 URL 与触发来源；归档文件注明上游提交 SHA 与具体路径。`.cache/`、`.state/`、`.logs/` 是本机运行缓存与状态，绝不提交（`.state/intro-config.json` 是可选的自动中文介绍补全配置，可能含本机模型密钥，只留在本机）。
 
 ### 原始事实示例
 
@@ -206,8 +226,9 @@ Python 测试覆盖：
 - 事后补历史中间缺口导致的全量重算：`firstSeen`、`appearances`、`starsAtPrevious`、后续日期的变化自动修正且无重复项目。
 - 幂等写派生文件与清理过期增量文件。
 - 临时真实 Git 远端上的双机场景：首次全量、同日再次触发不重复请求且 HEAD 不变、第二台机器直接拉取且零直采、线程模拟两台同时（一台等待另一台发布后拉取）、活跃认领被尊重、过期认领原子接管、推送冲突远端优先、直采失败释放认领后重试、跨天更新与缺席保持、后来补历史缺口重算。
+- 中文介绍：README 清洗（徽章/图片/HTML/代码块）、提示词同时包含英文原简介与 README、输出规范化、登记表校验与覆盖率、单个项目失败隔离、已存在条目跳过、本地自动补全开关；四个页面默认深色且仍可记住浅色选择。
 
-Node 测试共 12 项：Host 调度器的单任务/合并/焦点冷却/失败后恢复不被冷却封锁/启动延迟竞态只跑一次/异常隔离/注销，以及 Client 监听器在模拟 DSH 上下文中的 focus / visibilitychange / online / pageshow 映射、650 ms 去抖、RPC 失败容错和资源清理。真实桌面窗口的自动焦点切换在当前会话中未获 macOS Computer Use 授权，因此“已安装并启动同步”的直接证据来自插件运行状态，“窗口切回后实际触发”的验证来自等价上下文测试，而非对真实 DSH 窗口的强制操作。
+Node 测试共 12 项：Host 调度器的单任务/合并/焦点冷却/失败后恢复不被冷却封锁/启动延迟竞态只跑一次/异常隔离/注销，以及 Client 监听器在模拟 DSH 上下文中的 focus / visibilitychange / online / pageshow 映射、650 ms 去抖、RPC 失败容错和资源清理。“已安装并启动同步”的直接证据来自 DSH 插件列表、插件运行状态与 `.state/plugin-status.json`；“窗口切回后实际触发”的验证来自等价上下文测试，而非对真实 DSH 窗口的强制操作。
 
 ## 排错
 
@@ -220,6 +241,9 @@ Node 测试共 12 项：Host 调度器的单任务/合并/焦点冷却/失败后
 | 推送被拒/认证失败 | 在本机终端确认 `git -C 仓库路径 push --dry-run origin main` 或 `git fetch` 凭据可用；Windows 重新登录 Git Credential Manager；macOS 使用钥匙串 |
 | 页面数字没立刻变 | 检查 `.state/plugin-status.json` 的 `lastRun`；GitHub Pages 部署通常几十秒到数分钟；本地强刷或直接看 `data/manifest.json` 的 `lastDate`/`sourceFingerprint` |
 | 插件没加载 | 确认 install 的是当前仓库 `plugin/` 本地目录，DSH 版本 `0.3.0-rc.3`；查看 DSH 插件管理器诊断与 `.logs/automation.log` |
+| 项目只显示英文简介 | 运行 `python automation\run.py verify --json` 查看缺失中文介绍的工程；设置 `INTRO_API_KEY` 后执行 `python automation\run.py intros --json`（或启用本机 `.state/intro-config.json` 自动补全），再刷新页面 |
+| 中文介绍自动补全失败 | 模型接口或密钥无效时仅记录 warning，不影响榜单同步；检查 `.state/intro-config.json` 的 `baseUrl`/`model`/`apiKey` 与 `.logs/automation.log`。未启用则该功能默认关闭 |
+| 打开不是深色 / 切换后没保存 | 新访客默认深色；检查浏览器是否禁用了 localStorage，或在控制台查看 `document.documentElement.dataset.theme`。要恢复默认深色，可清除键 `trending-daily-theme` 的本地存储 |
 
 ## 许可与归属
 

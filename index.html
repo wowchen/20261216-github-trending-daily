@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="GitHub 每日热榜：每天从 GitHub Trending 直采当天榜单，以历史归档补齐缺口，去重整合全部上榜工程，用中文图表呈现 Star 变化与热度趋势。">
-  <meta name="theme-color" content="#f5f1e8">
+  <meta name="description" content="GitHub 每日热榜：每天从 GitHub Trending 直采当天榜单，以历史归档补齐缺口，去重整合全部上榜工程；默认深色主题，为每个项目提供结合 README 的白话中文介绍并保留英文原简介。">
+  <meta name="theme-color" content="#0c1410">
   <title>热榜日报 · GitHub 每日热榜与开源工程观察</title>
-  <script>(function(){try{var s=localStorage.getItem('trending-daily-theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=s||(d?'dark':'light');}catch(e){}})();</script>
+  <script>(function(){var t='dark';try{if(localStorage.getItem('trending-daily-theme')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;})();</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/app.js" defer></script>
@@ -53,6 +53,7 @@
           <p class="spotlight-kicker">单日新增 Star 最多</p>
           <a class="spotlight-repo" id="spotlight-repo" href="#today">正在读取今日榜单…</a>
           <p class="spotlight-desc" id="spotlight-desc"></p>
+          <p class="spotlight-original" id="spotlight-desc-en" lang="en"></p>
           <div class="spotlight-growth"><span id="spotlight-growth">—</span><small>今日新增 Star</small></div>
           <div class="spotlight-foot"><span id="spotlight-stars">总 Star —</span><span id="spotlight-lang"></span></div>
         </div>
@@ -83,7 +84,7 @@
         <div>
           <p class="eyebrow">TODAY'S TRENDING</p>
           <h2 id="today-title">今日热榜</h2>
-          <p class="section-desc">此刻 GitHub 上最受关注的项目。默认按今日新增 Star 排序，点进任意项目可以查看它每一次上榜的完整轨迹。</p>
+          <p class="section-desc">此刻 GitHub 上最受关注的项目。默认按今日新增 Star 排序；每个项目先给出白话中文介绍，再保留原始英文简介。点进任意项目可以查看它每一次上榜的完整轨迹。</p>
         </div>
         <div id="today-source-badge" class="source-slot"></div>
       </header>
@@ -93,7 +94,7 @@
             <label class="search-box">
               <span class="sr-only">搜索今日榜单</span>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <input id="daily-search" type="search" placeholder="搜索项目名、作者或简介…" autocomplete="off" spellcheck="false">
+              <input id="daily-search" type="search" placeholder="搜索项目名、作者或中英文简介…" autocomplete="off" spellcheck="false">
             </label>
             <label class="select-wrap"><span class="sr-only">按编程语言筛选</span><select id="daily-lang" aria-label="按编程语言筛选"></select></label>
             <label class="select-wrap"><span class="sr-only">榜单排序方式</span><select id="daily-sort" aria-label="榜单排序方式"><option value="today">今日新增 Star 最多</option><option value="stars">总 Star 最多</option><option value="forks">Fork 最多</option><option value="order">来源展示顺序</option></select></label>

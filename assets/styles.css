@@ -583,14 +583,29 @@ code {
 
 .spotlight-desc {
   margin: 13px 0 22px;
-  min-height: 48px;
+  min-height: 0;
   color: var(--spotlight-muted);
   font-size: 13.2px;
   line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+
+ .spotlight-original {
+  margin: -8px 0 20px;
+  color: var(--spotlight-muted);
+  font-size: 11.8px;
+  line-height: 1.6;
+  opacity: 0.78;
+  overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+ .spotlight-original .intro-original-label {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--spotlight-muted);
 }
 
 .spotlight-growth {
@@ -1097,6 +1112,37 @@ code {
 .trend-desc.no-desc {
   color: var(--faint);
   font-style: italic;
+}
+
+ .trend-desc-zh {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  margin: 6px 0 4px;
+  color: var(--ink-soft);
+  font-size: 13.8px;
+  line-height: 1.72;
+}
+
+ .trend-desc-en {
+  margin: 0 0 9px;
+  color: var(--faint);
+  font-size: 11.8px;
+  line-height: 1.55;
+}
+
+ .intro-original-label {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--faint);
+  font-size: 10px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: 1px;
 }
 
 .trend-meta {
@@ -1789,6 +1835,27 @@ code {
   white-space: nowrap;
 }
 
+ .table-desc-zh {
+  max-width: 430px;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12.3px;
+  line-height: 1.55;
+  text-overflow: initial;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+ .table-desc-en {
+  max-width: 430px;
+  margin-top: 2px;
+  color: var(--faint);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .num-strong {
   color: var(--ink);
   font-weight: 750;
@@ -2247,6 +2314,25 @@ code {
 .repo-desc.no-desc {
   color: var(--faint);
   font-style: italic;
+}
+
+ .repo-desc-zh {
+  max-width: 720px;
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.9;
+  white-space: normal;
+}
+
+ .repo-desc-en {
+  max-width: 720px;
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: normal;
 }
 
 .repo-tags {
@@ -2730,6 +2816,24 @@ code {
   font-style: italic;
 }
 
+ .change-card-desc-zh {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  margin: 8px 0 5px;
+  color: var(--ink-soft);
+  font-size: 13.6px;
+  line-height: 1.72;
+}
+
+ .change-card-desc-en {
+  -webkit-line-clamp: 2;
+  margin: 0 0 16px;
+  color: var(--faint);
+  font-size: 11.8px;
+  line-height: 1.55;
+}
+
 .change-card-stats {
   display: flex;
   flex-wrap: wrap;
@@ -2801,6 +2905,21 @@ code {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+ .updated-desc-zh {
+  margin-top: 5px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: normal;
+}
+
+ .updated-desc-en {
+  margin-top: 1px;
+  color: var(--faint);
+  font-size: 11.4px;
+  line-height: 1.5;
 }
 
 .updated-path {

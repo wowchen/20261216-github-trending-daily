@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="查看一个 GitHub 开源项目在每日热榜上的完整轨迹：首次与最近上榜、累计上榜次数、Star 观测变化与每一次登榜记录。">
-  <meta name="theme-color" content="#f5f1e8">
+  <meta name="theme-color" content="#0c1410">
   <title>项目档案 · 热榜日报</title>
-  <script>(function(){try{var s=localStorage.getItem('trending-daily-theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=s||(d?'dark':'light');}catch(e){}})();</script>
+  <script>(function(){var t='dark';try{if(localStorage.getItem('trending-daily-theme')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;})();</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/app.js" defer></script>
@@ -47,7 +47,8 @@
         <div class="repo-identity">
           <p class="eyebrow">PROJECT TRACE · 项目档案</p>
           <h1 class="repo-title"><span class="repo-owner-wrap"><span id="repo-owner">—</span><span class="repo-slash">/</span></span><strong id="repo-name">—</strong></h1>
-          <p class="repo-desc" id="repo-desc">—</p>
+          <p class="repo-desc repo-desc-zh" id="repo-desc-zh">—</p>
+          <p class="repo-desc repo-desc-en" id="repo-desc" lang="en">—</p>
           <div class="repo-tags"><span id="repo-lang" class="lang-pill"></span><span id="repo-source-badge" class="badge"></span><a class="btn btn-dark btn-small" id="repo-external" href="#" target="_blank" rel="noopener noreferrer">在 GitHub 打开 <span aria-hidden="true">↗</span></a></div>
         </div>
         <div class="repo-star-focus">

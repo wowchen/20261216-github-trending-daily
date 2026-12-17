@@ -18,6 +18,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from trending_daily import __version__  # noqa: E402
 from trending_daily.aggregate import compute_derived, load_all_dailies, rebuild  # noqa: E402
+from trending_daily.intros import (  # noqa: E402
+    DEFAULT_BASE_URL,
+    DEFAULT_MODEL,
+    INTROS_REL,
+    generate_intros,
+    load_intro_registry,
+    missing_project_keys,
+    validate_intro_registry,
+)
 from trending_daily.sync import load_config, sync_repository  # noqa: E402
 from trending_daily.util import DataValidationError, iso_utc, local_today, read_json  # noqa: E402
 
@@ -141,24 +150,108 @@ def cmd_verify(args: argparse.Namespace, repo: Path) -> int:
                 if path.name not in expected_names:
                     errors.append(f"存在多余的变更文件：{path.name}")
         manifest = derived["files"]["data/manifest.json"]
+        latest_projects = derived["files"]["data/projects/latest.json"]["projects"]
+        intro_doc = None
+        missing_intros: List[str] = []
+        intro_path = repo / INTROS_REL
+        try:
+            if not intro_path.is_file():
+                errors.append("缺少中文介绍文件：" + INTROS_REL)
+            else:
+                intro_doc = load_intro_registry(repo)
+                intro_problems = validate_intro_registry(intro_doc)
+                errors.extend("中文介绍格式错误：" + item for item in intro_problems[:20])
+                missing_intros = missing_project_keys(intro_doc, latest_projects)
+                if missing_intros:
+                    errors.append("缺少中文介绍的工程（%d 个）：%s" % (len(missing_intros), ", ".join(missing_intros[:10])))
+        except Exception as exc:
+            errors.append("无法校验中文介绍：" + str(exc))
         payload = {
             "ok": not errors,
             "dailyFiles": len(dailies),
             "totalProjects": manifest["totalProjects"],
             "totalObservations": manifest["totalObservations"],
             "derivedFilesChecked": checked,
+            "introsTotal": len((intro_doc or {}).get("projects") or {}),
+            "introsMissing": missing_intros[:50],
             "missingCalendarDates": missing_dates,
             "errors": errors,
             "fingerprint": derived["fingerprint"],
         }
         human = (
-            f"验证通过：{len(dailies)} 个日文件 · {manifest['totalProjects']} 个去重工程 · {checked} 个派生文件与全量重算完全一致"
+            f"验证通过：{len(dailies)} 个日文件 · {manifest['totalProjects']} 个去重工程 · {checked} 个派生文件与全量重算完全一致 · {len((intro_doc or {}).get('projects') or {})} 条中文介绍"
             if not errors
             else "验证失败：\n" + "\n".join(f"- {error}" for error in errors)
         )
     except Exception as exc:
         payload = {"ok": False, "errors": [str(exc)]}
         human = f"验证失败：{exc}"
+    _emit(payload, args.json, human)
+    return 0 if payload["ok"] else 1
+
+
+def _load_local_intro_config(repo: Path) -> Dict[str, Any]:
+    path = repo / ".state" / "intro-config.json"
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        return raw if isinstance(raw, dict) else {}
+    except Exception:
+        return {}
+
+
+def _resolve_intro_cli_settings(args: argparse.Namespace, repo: Path) -> Dict[str, Any]:
+    settings = dict(_load_local_intro_config(repo))
+    settings["baseUrl"] = getattr(args, "base_url", None) or os.environ.get("INTRO_BASE_URL") or settings.get("baseUrl") or DEFAULT_BASE_URL
+    settings["model"] = getattr(args, "model", None) or os.environ.get("INTRO_MODEL") or settings.get("model") or DEFAULT_MODEL
+    api_key = ""
+    api_key_file = getattr(args, "api_key_file", None)
+    if api_key_file:
+        api_key = Path(api_key_file).expanduser().read_text(encoding="utf-8").strip()
+    env_name = getattr(args, "api_key_env", None) or settings.get("apiKeyEnv") or "INTRO_API_KEY"
+    if not api_key:
+        api_key = os.environ.get(env_name) or os.environ.get("INTRO_API_KEY") or ""
+    if not api_key:
+        api_key = str(settings.get("apiKey") or "")
+    if api_key:
+        settings["apiKey"] = api_key
+    settings["apiKeyEnv"] = env_name
+    github_token_env = getattr(args, "github_token_env", None) or "GITHUB_TOKEN"
+    settings["githubToken"] = os.environ.get(github_token_env) or os.environ.get("GH_TOKEN") or settings.get("githubToken") or ""
+    return settings
+
+
+def cmd_intros(args: argparse.Namespace, repo: Path) -> int:
+    logger = _setup_logging(repo, quiet=args.quiet)
+    try:
+        settings = _resolve_intro_cli_settings(args, repo)
+        keys = [item.strip() for item in (args.keys or "").split(",") if item.strip()] or None
+        workers = int(args.workers or settings.get("workers") or 4)
+        summary = generate_intros(
+            repo,
+            settings=settings,
+            workers=workers,
+            limit=args.limit,
+            refresh=bool(args.refresh),
+            keys=keys,
+            logger=logger,
+        )
+    except Exception as exc:
+        payload = {"ok": False, "error": str(exc), "generated": 0, "failed": []}
+        _emit(payload, args.json, "中文介绍生成失败：" + str(exc))
+        return 1
+    payload = {
+        "ok": bool(summary.get("ok")),
+        "requested": summary.get("requested", 0),
+        "generated": summary.get("generated", 0),
+        "failed": summary.get("failed", []),
+        "remaining": summary.get("remaining", 0),
+        "total": summary.get("total", 0),
+    }
+    human = "中文介绍：新生成 %d 条，失败 %d 条，仍缺 %d 条，登记总数 %d 条" % (
+        payload["generated"], len(payload["failed"]), payload["remaining"], payload["total"]
+    )
+    if payload["failed"]:
+        human += "\n" + "\n".join("- %s: %s" % (item.get("key"), item.get("error")) for item in payload["failed"][:10])
     _emit(payload, args.json, human)
     return 0 if payload["ok"] else 1
 
@@ -221,7 +314,7 @@ def cmd_doctor(args: argparse.Namespace, repo: Path) -> int:
     try:
         proc = subprocess.run(
             ["git", "-C", str(repo), "remote", "get-url", "origin"],
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=15,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", timeout=15,
         )
         remote_ok = proc.returncode == 0 and bool(proc.stdout.strip())
         url = proc.stdout.strip()
@@ -232,6 +325,20 @@ def cmd_doctor(args: argparse.Namespace, repo: Path) -> int:
     check("runner", (repo / "automation" / "run.py").is_file(), str(repo / "automation" / "run.py"))
     check("plugin", (repo / "plugin" / "index.js").is_file() and (repo / "plugin" / "client.js").is_file(), str(repo / "plugin"))
     check("site", (repo / "index.html").is_file() and (repo / "assets" / "app.js").is_file(), str(repo / "index.html"))
+    try:
+        intro_doc = load_intro_registry(repo)
+        intro_problems = validate_intro_registry(intro_doc)
+        latest_path = repo / "data" / "projects" / "latest.json"
+        latest_projects = read_json(latest_path).get("projects", []) if latest_path.is_file() else []
+        intro_missing = missing_project_keys(intro_doc, latest_projects)
+        intro_ok = (repo / INTROS_REL).is_file() and not intro_problems and not intro_missing
+        intro_detail = "%d 条中文介绍，缺失 %d 条" % (len(intro_doc.get("projects") or {}), len(intro_missing))
+        if intro_problems:
+            intro_detail += "；问题：" + "; ".join(intro_problems[:3])
+    except Exception as exc:
+        intro_ok = False
+        intro_detail = str(exc)
+    check("intros", intro_ok, intro_detail)
     ok = all(item["ok"] for item in checks)
     payload = {"ok": ok, "version": __version__, "platform": platform.platform(), "repo": str(repo), "checks": checks}
     lines = [("全部通过" if ok else "存在问题") + "："] + [
@@ -245,11 +352,20 @@ def main(argv: Optional[List[str]] = None) -> int:
     _utf8_stdio()
     default_repo = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(prog="run.py", description="GitHub 每日热榜 · 双机自动采集与整合")
-    parser.add_argument("command", nargs="?", default="sync", choices=["sync", "aggregate", "verify", "status", "doctor"])
+    parser.add_argument("command", nargs="?", default="sync", choices=["sync", "aggregate", "verify", "status", "doctor", "intros"])
     parser.add_argument("--repo", default=str(default_repo), help="工程根目录（默认自动定位）")
     parser.add_argument("--trigger", default="manual", help="触发来源：startup / system-wake / window-active / manual …")
     parser.add_argument("--json", action="store_true", help="输出机器可读 JSON")
     parser.add_argument("--quiet", action="store_true", help="stderr 仅输出警告与错误")
+    parser.add_argument("--limit", type=int, default=None, help="intros：本次最多生成多少条")
+    parser.add_argument("--refresh", action="store_true", help="intros：重新生成已有中文介绍")
+    parser.add_argument("--workers", type=int, default=None, help="intros：并发请求数")
+    parser.add_argument("--keys", default="", help="intros：只处理逗号分隔的 owner/name 列表")
+    parser.add_argument("--base-url", default=None, help="intros：OpenAI 兼容接口地址")
+    parser.add_argument("--model", default=None, help="intros：模型名称")
+    parser.add_argument("--api-key-env", default=None, help="intros：保存模型密钥的环境变量名")
+    parser.add_argument("--api-key-file", default=None, help="intros：从文件读取模型密钥（不写入仓库）")
+    parser.add_argument("--github-token-env", default=None, help="intros：读取 GitHub Token 的环境变量名")
     args = parser.parse_args(argv)
     repo = Path(args.repo).expanduser().resolve()
     if args.command == "sync":
@@ -262,6 +378,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         return cmd_status(args, repo)
     if args.command == "doctor":
         return cmd_doctor(args, repo)
+    if args.command == "intros":
+        return cmd_intros(args, repo)
     return 2
 
 

@@ -234,7 +234,7 @@ class FirstRunAndIdempotencyTests(SyncTestCase):
         self.assertEqual(windows_direct.calls, [])
         self.assertEqual(pulled["backfilled"], [])
         self.assertEqual(self._git(windows, "rev-parse", "HEAD").strip(), self._git(self.mac, "rev-parse", "HEAD").strip())
-        self.assertEqual(json.loads((windows / "data" / "daily" / f"{TODAY}.json").read_text())["repos"][0]["stars"], 110)
+        self.assertEqual(json.loads((windows / "data" / "daily" / f"{TODAY}.json").read_text(encoding="utf-8"))["repos"][0]["stars"], 110)
 
 
 class CoordinationTests(SyncTestCase):
@@ -349,7 +349,7 @@ class CoordinationTests(SyncTestCase):
         self.assertEqual(result["commits"], [])
         remote_today = json.loads(self.remote_file(f"data/daily/{TODAY}.json"))
         self.assertEqual([item["key"] for item in remote_today["repos"]], ["competitor/win"])
-        self.assertEqual(json.loads((self.mac / "data" / "daily" / f"{TODAY}.json").read_text())["repos"][0]["key"], "competitor/win")
+        self.assertEqual(json.loads((self.mac / "data" / "daily" / f"{TODAY}.json").read_text(encoding="utf-8"))["repos"][0]["key"], "competitor/win")
         self.assertEqual(self._git(self.mac, "rev-parse", "HEAD").strip(), self.remote_head())
         self.assertEqual(self._git(self.mac, "status", "--porcelain"), "")
         self.assertEqual(self.remote_claims(), [])
@@ -411,14 +411,14 @@ class NewDayAndLateBackfillTests(SyncTestCase):
         self.assertTrue(second["directFetched"])
         self.assertEqual(second["backfilled"], [])  # D1-D3 already frozen; archive does not overwrite
         self.assertEqual(second["totals"]["totalDays"], 5)
-        latest = json.loads((self.mac / "data" / "projects" / "latest.json").read_text())
+        latest = json.loads((self.mac / "data" / "projects" / "latest.json").read_text(encoding="utf-8"))
         projects = {item["key"]: item for item in latest["projects"]}
         self.assertEqual((projects["alpha/a"]["starsLatest"], projects["alpha/a"]["lastSeen"], projects["alpha/a"]["appearances"]), (120, D4, 5))
         self.assertEqual((projects["alpha/a"]["starsAtPrevious"], projects["alpha/a"]["deltaSincePrevious"]), (110, 10))
         self.assertEqual((projects["gamma/c"]["starsLatest"], projects["gamma/c"]["deltaSincePrevious"]), (48, 3))
         # Delta/D did not appear on Dec 18: its row keeps the Dec 17 observation untouched.
         self.assertEqual((projects["delta/d"]["starsLatest"], projects["delta/d"]["lastSeen"], projects["delta/d"]["appearances"]), (10, TODAY, 1))
-        change = json.loads((self.mac / "data" / "projects" / "changes" / f"{D4}.json").read_text())
+        change = json.loads((self.mac / "data" / "projects" / "changes" / f"{D4}.json").read_text(encoding="utf-8"))
         self.assertEqual(change["comparedWith"], TODAY)
         self.assertEqual(change["summary"]["newProjects"], 0)
         self.assertEqual(change["summary"]["updatedProjects"], 2)
@@ -439,7 +439,7 @@ class NewDayAndLateBackfillTests(SyncTestCase):
         first = self.run_sync(self.mac, cfg, direct, archive)
         self.assertTrue(first["ok"], first)
         self.assertEqual(first["backfilled"], [D2, D3])
-        a_before = next(p for p in json.loads((self.mac / "data/projects/latest.json").read_text())["projects"] if p["key"] == "alpha/a")
+        a_before = next(p for p in json.loads((self.mac / "data/projects/latest.json").read_text(encoding="utf-8"))["projects"] if p["key"] == "alpha/a")
         self.assertEqual((a_before["firstSeen"], a_before["appearances"]), (D2, 3))
         self.assertFalse((self.mac / "data/projects/changes" / f"{D1}.json").exists())
         # Archive later gains the missing earliest day. Next effective trigger fills it and recomputes all derived truth.
@@ -451,18 +451,18 @@ class NewDayAndLateBackfillTests(SyncTestCase):
         self.assertTrue(second["directFetched"])
         self.assertEqual(second["backfilled"], [D1])
         self.assertEqual(second["totals"]["totalDays"], 5)
-        latest = json.loads((self.mac / "data/projects/latest.json").read_text())
+        latest = json.loads((self.mac / "data/projects/latest.json").read_text(encoding="utf-8"))
         projects = {item["key"]: item for item in latest["projects"]}
         a = projects["alpha/a"]
         self.assertEqual((a["firstSeen"], a["lastSeen"], a["appearances"]), (D1, D4, 5))
         self.assertEqual((a["starsAtFirst"], a["starsLatest"], a["deltaSinceFirst"]), (80, 120, 40))
-        self.assertEqual([obs["date"] for obs in json.loads((self.mac / "data/projects/series.json").read_text())["projects"]["alpha/a"]], [D1, D2, D3, TODAY, D4])
+        self.assertEqual([obs["date"] for obs in json.loads((self.mac / "data/projects/series.json").read_text(encoding="utf-8"))["projects"]["alpha/a"]], [D1, D2, D3, TODAY, D4])
         # Zeta's only observation was on newly backfilled D1; it is a new project in that date's change table.
-        change_d1 = json.loads((self.mac / "data/projects/changes" / f"{D1}.json").read_text())
+        change_d1 = json.loads((self.mac / "data/projects/changes" / f"{D1}.json").read_text(encoding="utf-8"))
         self.assertEqual(change_d1["summary"]["newProjects"], 2)
         self.assertEqual({item["key"] for item in change_d1["newProjects"]}, {"alpha/a", "zeta/z"})
         # D2 change table is recomputed as compared with D1: A is now an update with delta +10, not a first appearance.
-        change_d2 = json.loads((self.mac / "data/projects/changes" / f"{D2}.json").read_text())
+        change_d2 = json.loads((self.mac / "data/projects/changes" / f"{D2}.json").read_text(encoding="utf-8"))
         self.assertEqual(change_d2["comparedWith"], D1)
         self.assertEqual(change_d2["summary"]["newProjects"], 1)  # Gamma/C really first appears on D2
         self.assertEqual([item["key"] for item in change_d2["newProjects"]], ["gamma/c"])
