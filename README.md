@@ -6,7 +6,7 @@
 
 - **在线站点**：<https://wowchen.github.io/20261216-github-trending-daily/>
 - **代码与数据仓库**：<https://github.com/wowchen/20261216-github-trending-daily>
-- **统计截至**：以[数据索引](data/manifest.json)的 `lastDate` 为准，页面会自动读取，无需手工改数字。
+- **统计截至**：以[页面视图元信息](data/views/meta.json)的 `lastDate`（由 `data/manifest.json` 全量重算）为准，页面会自动读取，无需手工改数字。
 
 ## 一分钟看懂
 
@@ -33,6 +33,18 @@
 - 每次 `aggregate`/`sync` 同时写出 `p/`、`d/` 静态页面、`feed.*`、`sitemap.xml`、`robots.txt` 与 `exports/` 导出；旧 `changes.html` 是生成的跳转别名。
 - `verify` 不仅重算校验派生表，也逐字节校验全部页面视图、静态页、Feed、站点地图与导出文件；所有文件均可由事实数据重算，不手工编辑。
 - 性能预算由 [automation/tests/test_views.py](automation/tests/test_views.py) 的 `PayloadBudgetTests` 与 README 下方的浏览器验证保证：首屏不加载全局 `intros.json`/`latest.json`/`series.json`/`manifest.json`。
+
+### 优化后线上实测（2026-12-17，经本机代理访问 GitHub Pages）
+
+| 页面 | 优化前资源传输（gzip wire） | 优化后资源传输（gzip wire） | 说明 |
+|---|---:|---:|---|
+| 首页首屏 | 516.8 KB | **36.4 KB** | 只请求 `app.js`、`styles.css`、`data/views/home.json`（6.2 KB wire）；约 14 倍下降 |
+| 首页滚动到工程图谱 | 516.8 KB | **68.8 KB** | 懒加载 `projects/page-001.json` + `projects-index.json` 后；完整文本语料仅在搜索/排序/加载更多时再取 |
+| 日期档案（原每日详情/增量） | 352.4 KB | **36.2 KB** | 两个旧页面合并为同一视图，只请求 `data/views/day/*.json`（6.0 KB wire） |
+| 项目档案 | 659.2 KB | **31.4 KB** | 只请求 `data/views/repo/*.json`（1.3 KB wire）；数据层从 630 KB 降至 1.3 KB |
+| 静态项目页 / 静态日期页 | — | **约 12 KB 资源 + HTML** | 不需要 `app.js`，无 JS 即可阅读；只加载公共样式表 |
+
+绝对耗时取决于网络（本地代理环境下的 FCP 约 1.6–3.5 秒）；上表字节数是确定性测量。
 
 ## 中文介绍：让小白也能看懂
 
