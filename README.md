@@ -239,6 +239,7 @@ Node 测试共 12 项：Host 调度器的单任务/合并/焦点冷却/失败后
 | `direct` 错误 | 打开 GitHub Trending 页面是否可访问、HTML 结构是否改版；脚本只在解析到有效仓库行且字段合法时写文件，不会写空/半截数据 |
 | `partial` | 直采失败但历史已发布。检查 `.logs/automation.log`，恢复网络后再次打开 DSH 或手动 `sync` |
 | 推送被拒/认证失败 | 在本机终端确认 `git -C 仓库路径 push --dry-run origin main` 或 `git fetch` 凭据可用；Windows 重新登录 Git Credential Manager；macOS 使用钥匙串 |
+| `git fetch`/`push` 超时、连接被重置 | Git for Windows 默认不读取系统代理。若本机需要代理才能访问 GitHub，可只为本仓库设置：`git config --local http.proxy http://127.0.0.1:<你的代理端口>`；本次 Windows 部署已按实际代理配置。用 `git config --local --get http.proxy` 查看 |
 | 页面数字没立刻变 | 检查 `.state/plugin-status.json` 的 `lastRun`；GitHub Pages 部署通常几十秒到数分钟；本地强刷或直接看 `data/manifest.json` 的 `lastDate`/`sourceFingerprint` |
 | 插件没加载 | 确认 install 的是当前仓库 `plugin/` 本地目录，DSH 版本 `0.3.0-rc.3`；查看 DSH 插件管理器诊断与 `.logs/automation.log` |
 | 项目只显示英文简介 | 运行 `python automation\run.py verify --json` 查看缺失中文介绍的工程；设置 `INTRO_API_KEY` 后执行 `python automation\run.py intros --json`（或启用本机 `.state/intro-config.json` 自动补全），再刷新页面 |
