@@ -1,0 +1,429 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "热榜日报 · GitHub Trending Daily",
+  "home_page_url": "https://wowchen.github.io/20261216-github-trending-daily/",
+  "feed_url": "https://wowchen.github.io/20261216-github-trending-daily/feed.json",
+  "description": "每天，看见开源世界正在流行什么。",
+  "items": [
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-17/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-17/",
+      "title": "2026年12月17日 · GitHub 热榜日报",
+      "summary": "上榜 12 个项目，当日新增 Star 合计 10,342；新发现 3 个，再次上榜并更新 9 个。领涨：bittersecurity/decepticon、heygen-com/hyperframes、mattpocock/skills。",
+      "date_published": "2026-12-17T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-16/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-16/",
+      "title": "2026年12月16日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 20,634；新发现 0 个，再次上榜并更新 25 个。领涨：heygen-com/hyperframes、twobirdsfly/hentai-park、bittersecurity/decepticon。",
+      "date_published": "2026-12-16T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-15/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-15/",
+      "title": "2026年12月15日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 21,500；新发现 3 个，再次上榜并更新 22 个。领涨：heygen-com/hyperframes、twobirdsfly/hentai-park、bittersecurity/decepticon。",
+      "date_published": "2026-12-15T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-14/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-14/",
+      "title": "2026年12月14日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 23,116；新发现 3 个，再次上榜并更新 22 个。领涨：twobirdsfly/hentai-park、heygen-com/hyperframes、ray-lea/argus。",
+      "date_published": "2026-12-14T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-13/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-13/",
+      "title": "2026年12月13日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 17,808；新发现 1 个，再次上榜并更新 24 个。领涨：heygen-com/hyperframes、twobirdsfly/hentai-park、ray-lea/argus。",
+      "date_published": "2026-12-13T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-12/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-12/",
+      "title": "2026年12月12日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 19,021；新发现 4 个，再次上榜并更新 21 个。领涨：twobirdsfly/hentai-park、baarai/artex、magnitudedev/magnitude。",
+      "date_published": "2026-12-12T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-11/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-11/",
+      "title": "2026年12月11日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 20,861；新发现 5 个，再次上榜并更新 20 个。领涨：stablyai/orca、langbot-app/langbot、magnitudedev/magnitude。",
+      "date_published": "2026-12-11T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-10/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-10/",
+      "title": "2026年12月10日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 18,411；新发现 3 个，再次上榜并更新 22 个。领涨：stablyai/orca、hindsightai/hindsight、magnitudedev/magnitude。",
+      "date_published": "2026-12-10T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-09/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-09/",
+      "title": "2026年12月9日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 16,842；新发现 1 个，再次上榜并更新 24 个。领涨：niko1221/strata、rindig/icm-architect、magnitudedev/magnitude。",
+      "date_published": "2026-12-09T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-08/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-08/",
+      "title": "2026年12月8日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 15,580；新发现 4 个，再次上榜并更新 21 个。领涨：niko1221/strata、thesysdev/openui、rindig/icm-architect。",
+      "date_published": "2026-12-08T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-07/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-07/",
+      "title": "2026年12月7日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 13,147；新发现 6 个，再次上榜并更新 19 个。领涨：rindig/icm-architect、niko1221/strata、thesysdev/openui。",
+      "date_published": "2026-12-07T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-06/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-06/",
+      "title": "2026年12月6日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 12,932；新发现 4 个，再次上榜并更新 21 个。领涨：stablyai/orca、mattpocock/skills、thesysdev/openui。",
+      "date_published": "2026-12-06T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-05/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-05/",
+      "title": "2026年12月5日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 9,941；新发现 1 个，再次上榜并更新 24 个。领涨：stablyai/orca、obra/superpowers、affaan-m/ecc。",
+      "date_published": "2026-12-05T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-04/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-04/",
+      "title": "2026年12月4日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 10,332；新发现 5 个，再次上榜并更新 20 个。领涨：stablyai/orca、obra/superpowers、mattpocock/skills。",
+      "date_published": "2026-12-04T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-03/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-03/",
+      "title": "2026年12月3日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 13,343；新发现 0 个，再次上榜并更新 25 个。领涨：elementalsouls/claude-bughunter、firecrawl/firecrawl、obra/superpowers。",
+      "date_published": "2026-12-03T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-02/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-02/",
+      "title": "2026年12月2日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 13,789；新发现 0 个，再次上榜并更新 25 个。领涨：elementalsouls/claude-bughunter、obra/superpowers、affaan-m/ecc。",
+      "date_published": "2026-12-02T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-01/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-01/",
+      "title": "2026年12月1日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 14,105；新发现 0 个，再次上榜并更新 25 个。领涨：elementalsouls/claude-bughunter、obra/superpowers、mattpocock/skills。",
+      "date_published": "2026-12-01T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-30/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-30/",
+      "title": "2026年11月30日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 13,380；新发现 0 个，再次上榜并更新 25 个。领涨：elementalsouls/claude-bughunter、obra/superpowers、xiaoyouchr/ghost-downloader-3。",
+      "date_published": "2026-11-30T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-29/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-29/",
+      "title": "2026年11月29日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 12,675；新发现 1 个，再次上榜并更新 24 个。领涨：elementalsouls/claude-bughunter、mjmirza/app-store-compliance、obra/superpowers。",
+      "date_published": "2026-11-29T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-28/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-28/",
+      "title": "2026年11月28日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 14,324；新发现 1 个，再次上榜并更新 24 个。领涨：elementalsouls/claude-bughunter、obra/superpowers、xiaoyouchr/ghost-downloader-3。",
+      "date_published": "2026-11-28T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-27/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-27/",
+      "title": "2026年11月27日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 14,457；新发现 1 个，再次上榜并更新 24 个。领涨：elementalsouls/claude-bughunter、firecrawl/firecrawl、cathrynlavery/diagram-design。",
+      "date_published": "2026-11-27T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-26/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-26/",
+      "title": "2026年11月26日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 15,725；新发现 0 个，再次上榜并更新 25 个。领涨：elementalsouls/claude-bughunter、cathrynlavery/diagram-design、firecrawl/firecrawl。",
+      "date_published": "2026-11-26T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-25/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-25/",
+      "title": "2026年11月25日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 16,075；新发现 1 个，再次上榜并更新 24 个。领涨：elementalsouls/claude-bughunter、xiaoyouchr/ghost-downloader-3、hkuds/cli-anything。",
+      "date_published": "2026-11-25T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-24/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-24/",
+      "title": "2026年11月24日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 16,463；新发现 0 个，再次上榜并更新 25 个。领涨：elementalsouls/claude-bughunter、xiaoyouchr/ghost-downloader-3、mattpocock/skills。",
+      "date_published": "2026-11-24T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-23/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-23/",
+      "title": "2026年11月23日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 15,720；新发现 0 个，再次上榜并更新 25 个。领涨：elementalsouls/claude-bughunter、xiaoyouchr/ghost-downloader-3、firecrawl/firecrawl。",
+      "date_published": "2026-11-23T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-22/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-22/",
+      "title": "2026年11月22日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 14,754；新发现 1 个，再次上榜并更新 24 个。领涨：elementalsouls/claude-bughunter、firecrawl/firecrawl、obra/superpowers。",
+      "date_published": "2026-11-22T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-21/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-21/",
+      "title": "2026年11月21日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 17,696；新发现 1 个，再次上榜并更新 24 个。领涨：elementalsouls/claude-bughunter、boykopovar/anyps5、firecrawl/firecrawl。",
+      "date_published": "2026-11-21T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-20/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-20/",
+      "title": "2026年11月20日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 16,694；新发现 3 个，再次上榜并更新 22 个。领涨：obra/superpowers、boykopovar/anyps5、elementalsouls/claude-bughunter。",
+      "date_published": "2026-11-20T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-19/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-19/",
+      "title": "2026年11月19日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 16,942；新发现 2 个，再次上榜并更新 23 个。领涨：google-research/paper-orchestra、pingdotgg/t3code、dream-num/univer。",
+      "date_published": "2026-11-19T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-18/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-18/",
+      "title": "2026年11月18日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 22,165；新发现 1 个，再次上榜并更新 24 个。领涨：obra/superpowers、dream-num/univer、ag-ui-protocol/ag-ui。",
+      "date_published": "2026-11-18T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-17/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-17/",
+      "title": "2026年11月17日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 16,814；新发现 3 个，再次上榜并更新 22 个。领涨：obra/superpowers、dream-num/univer、googlechrome/modern-web-guidance-src。",
+      "date_published": "2026-11-17T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-16/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-16/",
+      "title": "2026年11月16日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 11,276；新发现 7 个，再次上榜并更新 18 个。领涨：googlechrome/modern-web-guidance-src、dream-num/univer、backnotprop/plannotator。",
+      "date_published": "2026-11-16T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-15/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-15/",
+      "title": "2026年11月15日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 10,916；新发现 6 个，再次上榜并更新 19 个。领涨：googlechrome/modern-web-guidance-src、alibaba/open-code-review、mattpocock/skills。",
+      "date_published": "2026-11-15T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-14/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-14/",
+      "title": "2026年11月14日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 12,769；新发现 3 个，再次上榜并更新 22 个。领涨：googlechrome/modern-web-guidance-src、we-promise/sure、mattpocock/skills。",
+      "date_published": "2026-11-14T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-13/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-13/",
+      "title": "2026年11月13日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 12,616；新发现 6 个，再次上榜并更新 19 个。领涨：meta/astryx、zhulinsen/daily_stock_analysis、mattpocock/skills。",
+      "date_published": "2026-11-13T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-12/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-12/",
+      "title": "2026年11月12日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 15,968；新发现 0 个，再次上榜并更新 25 个。领涨：meta/astryx、sherlock-project/sherlock、mattpocock/skills。",
+      "date_published": "2026-11-12T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-11/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-11/",
+      "title": "2026年11月11日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 20,843；新发现 3 个，再次上榜并更新 22 个。领涨：meta/astryx、sherlock-project/sherlock、anthropics/skills。",
+      "date_published": "2026-11-11T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-10/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-10/",
+      "title": "2026年11月10日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 20,088；新发现 1 个，再次上榜并更新 24 个。领涨：sherlock-project/sherlock、meta/astryx、milind-soni/openmausbot。",
+      "date_published": "2026-11-10T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-09/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-09/",
+      "title": "2026年11月9日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 13,879；新发现 2 个，再次上榜并更新 23 个。领涨：sherlock-project/sherlock、milind-soni/openmausbot、cloudflare/security-audit-skill。",
+      "date_published": "2026-11-09T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-08/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-08/",
+      "title": "2026年11月8日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 18,815；新发现 2 个，再次上榜并更新 23 个。领涨：morluto/rea、cloudflare/security-audit-skill、milind-soni/openmausbot。",
+      "date_published": "2026-11-08T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-07/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-07/",
+      "title": "2026年11月7日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 18,201；新发现 4 个，再次上榜并更新 21 个。领涨：cloudflare/security-audit-skill、mattpocock/skills、nvidia/auto-ontology。",
+      "date_published": "2026-11-07T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-06/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-06/",
+      "title": "2026年11月6日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 20,481；新发现 4 个，再次上榜并更新 21 个。领涨：nvidia/auto-ontology、vercel-labs/agent-desktop、mattpocock/skills。",
+      "date_published": "2026-11-06T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-05/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-05/",
+      "title": "2026年11月5日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 19,907；新发现 7 个，再次上榜并更新 18 个。领涨：vercel-labs/agent-desktop、nvidia/auto-ontology、d4vinci/scrapling。",
+      "date_published": "2026-11-05T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-04/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-04/",
+      "title": "2026年11月4日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 21,168；新发现 3 个，再次上榜并更新 22 个。领涨：vercel-labs/agent-desktop、pingdotgg/t3code、d4vinci/scrapling。",
+      "date_published": "2026-11-04T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-03/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-03/",
+      "title": "2026年11月3日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 23,256；新发现 6 个，再次上榜并更新 19 个。领涨：pingdotgg/t3code、vercel-labs/agent-desktop、thedotmack/claude-mem。",
+      "date_published": "2026-11-03T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-02/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-02/",
+      "title": "2026年11月2日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 21,229；新发现 2 个，再次上榜并更新 23 个。领涨：pingdotgg/t3code、ifixai-ai/ifixai、thedotmack/claude-mem。",
+      "date_published": "2026-11-02T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-01/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-11-01/",
+      "title": "2026年11月1日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 19,720；新发现 1 个，再次上榜并更新 24 个。领涨：thedotmack/claude-mem、pbakaus/impeccable、milind-soni/openmausbot。",
+      "date_published": "2026-11-01T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-31/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-31/",
+      "title": "2026年10月31日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 19,843；新发现 4 个，再次上榜并更新 21 个。领涨：pbakaus/impeccable、hkuds/deeptutor、donchitos/claude-code-game-studios。",
+      "date_published": "2026-10-31T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-30/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-30/",
+      "title": "2026年10月30日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 21,885；新发现 2 个，再次上榜并更新 23 个。领涨：pbakaus/impeccable、hmjz100/linkswift、hkuds/deeptutor。",
+      "date_published": "2026-10-30T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-29/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-29/",
+      "title": "2026年10月29日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 22,037；新发现 0 个，再次上榜并更新 25 个。领涨：hkuds/deeptutor、debpalash/voicestudio、hmjz100/linkswift。",
+      "date_published": "2026-10-29T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-28/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-28/",
+      "title": "2026年10月28日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 27,460；新发现 1 个，再次上榜并更新 24 个。领涨：hmjz100/linkswift、debpalash/voicestudio、tauricresearch/tradingagents。",
+      "date_published": "2026-10-28T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-27/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-27/",
+      "title": "2026年10月27日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 19,380；新发现 3 个，再次上榜并更新 22 个。领涨：debpalash/voicestudio、cloudflare/security-audit-skill、pbakaus/impeccable。",
+      "date_published": "2026-10-27T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-26/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-26/",
+      "title": "2026年10月26日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 14,924；新发现 4 个，再次上榜并更新 21 个。领涨：cloudflare/security-audit-skill、debpalash/voicestudio、experientiallabs/experiential。",
+      "date_published": "2026-10-26T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-25/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-25/",
+      "title": "2026年10月25日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 13,888；新发现 6 个，再次上榜并更新 19 个。领涨：cloudflare/security-audit-skill、nvidia/openshell、dietrichgebert/ponytail。",
+      "date_published": "2026-10-25T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-24/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-24/",
+      "title": "2026年10月24日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 16,185；新发现 4 个，再次上榜并更新 21 个。领涨：cloudflare/security-audit-skill、dietrichgebert/ponytail、graphify-labs/graphify。",
+      "date_published": "2026-10-24T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-23/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-23/",
+      "title": "2026年10月23日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 18,649；新发现 1 个，再次上榜并更新 24 个。领涨：cloudflare/security-audit-skill、dietrichgebert/ponytail、stablyai/orca。",
+      "date_published": "2026-10-23T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-22/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-22/",
+      "title": "2026年10月22日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 20,575；新发现 2 个，再次上榜并更新 23 个。领涨：dietrichgebert/ponytail、cloudflare/security-audit-skill、stablyai/orca。",
+      "date_published": "2026-10-22T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-21/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-21/",
+      "title": "2026年10月21日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 24,429；新发现 2 个，再次上榜并更新 23 个。领涨：madslorentzen/ai-job-search、xerj-org/xerj、cloudflare/security-audit-skill。",
+      "date_published": "2026-10-21T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-20/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-20/",
+      "title": "2026年10月20日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 21,441；新发现 3 个，再次上榜并更新 22 个。领涨：madslorentzen/ai-job-search、stablyai/orca、anomalyco/opencode。",
+      "date_published": "2026-10-20T08:00:00+08:00"
+    },
+    {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-19/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-19/",
+      "title": "2026年10月19日 · GitHub 热榜日报",
+      "summary": "上榜 25 个项目，当日新增 Star 合计 19,015；新发现 1 个，再次上榜并更新 24 个。领涨：madslorentzen/ai-job-search、debpalash/voicestudio、anomalyco/opencode。",
+      "date_published": "2026-10-19T08:00:00+08:00"
+    }
+  ]
+}

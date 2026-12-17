@@ -198,6 +198,8 @@ class GenerateIntrosTests(unittest.TestCase):
             summary = intros.auto_fill_intros(self.root, self.projects)
         self.assertTrue(summary["enabled"])
         self.assertEqual(mocked.call_args.kwargs["limit"], 1)
+        self.assertTrue(mocked.call_args.kwargs["refresh_stale"])
+        self.assertEqual(mocked.call_args.kwargs["max_age_days"], 90)
 
     def test_missing_api_key_is_reported_per_project(self):
         with mock.patch.object(intros, "load_project_source", side_effect=self._fake_source), \
@@ -209,21 +211,74 @@ class GenerateIntrosTests(unittest.TestCase):
         self.assertIn("缺少模型 API Key", summary["failed"][0]["error"])
 
 
+class StaleIntroTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="trending-intro-stale-"))
+        self.root = self.tmp / "repo"
+        (self.root / ".state").mkdir(parents=True)
+        self.project = {"key": "demo/app", "owner": "demo", "name": "app", "description": "New description."}
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_description_change_marks_stale(self):
+        entry = {"zh": "这是一段足够长的中文介绍，用来验证描述变化。", "descriptionSha256": sha256_text("Old description."), "generatedAt": "2026-12-17T00:00:00.000Z"}
+        self.assertTrue(intros.intro_is_stale(entry, self.project, now="2026-12-17T01:00:00.000Z"))
+        entry["descriptionSha256"] = sha256_text("New description.")
+        self.assertFalse(intros.intro_is_stale(entry, self.project, now="2026-12-17T01:00:00.000Z"))
+
+    def test_age_marks_stale(self):
+        entry = {"zh": "这是一段足够长的中文介绍，用来验证超龄刷新。", "descriptionSha256": sha256_text("New description."), "generatedAt": "2026-01-01T00:00:00.000Z"}
+        self.assertTrue(intros.intro_is_stale(entry, self.project, now="2026-12-17T00:00:00.000Z", max_age_days=90))
+        self.assertFalse(intros.intro_is_stale(entry, self.project, now="2026-01-02T00:00:00.000Z", max_age_days=90))
+
+    def test_refresh_stale_selects_only_stale_entries(self):
+        latest = {"projects": [self.project, {"key": "demo/other", "owner": "demo", "name": "other", "description": "Same."}]}
+        (self.root / "data" / "projects").mkdir(parents=True)
+        (self.root / "data" / "projects" / "latest.json").write_text(json.dumps(latest), encoding="utf-8")
+        registry = intros.make_registry({
+            "demo/app": {"zh": "这是一段足够长的中文介绍，用来验证描述变化。", "descriptionSha256": sha256_text("Old description."), "generatedAt": "2026-12-17T00:00:00.000Z"},
+            "demo/other": {"zh": "这是一段足够长的中文介绍，用来验证不会重复生成。", "descriptionSha256": sha256_text("Same."), "generatedAt": "2026-12-17T00:00:00.000Z"},
+        })
+        (self.root / "data" / "projects" / "intros.json").write_text(json.dumps(registry, ensure_ascii=False), encoding="utf-8")
+        with mock.patch.object(intros, "load_project_source", return_value={"readme": {"text": "README", "path": "README.md", "url": "https://example.invalid", "bytes": 6}, "topics": []}) as src, \
+             mock.patch.object(intros, "call_chat_completion", return_value="这是一个根据更新后的项目描述重新生成的中文介绍。") as model:
+            summary = intros.generate_intros(self.root, settings={"model": "stub"}, workers=1, refresh_stale=True, max_age_days=90, cache_dir=self.tmp / "cache")
+        self.assertTrue(summary["ok"], summary)
+        self.assertEqual(summary["generated"], 1)
+        self.assertEqual(model.call_count, 1)
+        self.assertTrue(src.call_args.kwargs["refresh"])
+        doc = json.loads((self.root / "data" / "projects" / "intros.json").read_text(encoding="utf-8"))
+        self.assertIn("重新生成", doc["projects"]["demo/app"]["zh"])
+        self.assertIn("不会重复生成", doc["projects"]["demo/other"]["zh"])
+
+
 class SiteStaticTests(unittest.TestCase):
     def test_all_pages_default_to_dark_but_allow_saved_light_choice(self):
-        for name in ("index.html", "day.html", "repo.html", "changes.html"):
+        for name in ("index.html", "day.html", "repo.html"):
             text = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn('<html lang="zh-CN" data-theme="dark">', text, name)
             self.assertIn('<meta name="theme-color" content="#0c1410">', text, name)
             self.assertIn("localStorage.getItem('trending-daily-theme')==='light'", text, name)
             self.assertNotIn("prefers-color-scheme", text.split("</script>")[0], name)
+        alias = (ROOT / "changes.html").read_text(encoding="utf-8")
+        self.assertIn('name="robots" content="noindex"', alias)
+        self.assertIn('day.html#changes', alias)
 
-    def test_frontend_loads_intro_registry_and_renders_original_label(self):
+    def test_frontend_uses_page_views_and_lazy_projects(self):
         script = (ROOT / "assets" / "app.js").read_text(encoding="utf-8")
-        self.assertIn("data/projects/intros.json", script)
+        self.assertIn("data/views/home.json", script)
+        self.assertIn("data/views/day/latest.json", script)
+        self.assertIn("data/views/repo/", script)
+        self.assertIn("data/views/projects/page-001.json", script)
+        self.assertIn("data/views/projects-index.json", script)
+        self.assertIn("data/views/projects-text.json", script)
+        self.assertNotIn("data/projects/intros.json", script)
+        self.assertNotIn("data/projects/latest.json", script)
+        self.assertNotIn("data/projects/series.json", script)
+        self.assertNotIn("data/manifest.json", script)
         self.assertIn("英文原简介", script)
-        self.assertIn("introZh(config.intros, repo.key)", script)
-        self.assertIn("renderTrendIntro(repo, opts.intros)", script)
+        self.assertIn("function setupProjectsTable()", script)
 
 
 if __name__ == "__main__":

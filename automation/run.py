@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from trending_daily import __version__  # noqa: E402
 from trending_daily.aggregate import compute_derived, load_all_dailies, rebuild  # noqa: E402
+from trending_daily.publish import build_public_artifacts  # noqa: E402
 from trending_daily.intros import (  # noqa: E402
     DEFAULT_BASE_URL,
     DEFAULT_MODEL,
@@ -28,7 +29,8 @@ from trending_daily.intros import (  # noqa: E402
     validate_intro_registry,
 )
 from trending_daily.sync import load_config, sync_repository  # noqa: E402
-from trending_daily.util import DataValidationError, iso_utc, local_today, read_json  # noqa: E402
+from trending_daily.util import DataValidationError, compact_json, iso_utc, local_today, read_json  # noqa: E402
+from trending_daily.views import view_documents  # noqa: E402
 
 
 def _utf8_stdio() -> None:
@@ -92,6 +94,8 @@ def cmd_sync(args: argparse.Namespace, repo: Path) -> int:
 def cmd_aggregate(args: argparse.Namespace, repo: Path) -> int:
     try:
         derived, changed = rebuild(repo)
+        _, _, public_changed, _ = build_public_artifacts(repo, derived=derived, write=True)
+        changed = sorted(set(changed) | set(public_changed))
     except Exception as exc:
         _emit({"ok": False, "error": str(exc)}, args.json, f"重建失败：{exc}")
         return 1
@@ -104,11 +108,12 @@ def cmd_aggregate(args: argparse.Namespace, repo: Path) -> int:
         "totalDays": manifest["totalDays"],
         "totalProjects": manifest["totalProjects"],
         "totalObservations": manifest["totalObservations"],
+        "viewsAndSiteChanged": len(public_changed),
     }
     _emit(
         payload,
         args.json,
-        f"整合完成：{manifest['totalDays']} 天 · {manifest['totalObservations']} 条上榜观测 · {manifest['totalProjects']} 个去重工程 · 重写 {len(changed)} 个派生文件",
+        f"整合完成：{manifest['totalDays']} 天 · {manifest['totalObservations']} 条上榜观测 · {manifest['totalProjects']} 个去重工程 · 重写 {len(changed)} 个派生/视图/静态文件",
     )
     return 0
 
@@ -166,12 +171,49 @@ def cmd_verify(args: argparse.Namespace, repo: Path) -> int:
                     errors.append("缺少中文介绍的工程（%d 个）：%s" % (len(missing_intros), ", ".join(missing_intros[:10])))
         except Exception as exc:
             errors.append("无法校验中文介绍：" + str(exc))
+        views_checked = 0
+        site_checked = 0
+        try:
+            views, site_artifacts, _, _ = build_public_artifacts(
+                repo, dailies=dailies, derived=derived, intros_doc=intro_doc or {"projects": {}}, write=False
+            )
+            for relative, expected_doc in view_documents(views).items():
+                views_checked += 1
+                path = repo / relative
+                expected_text = compact_json(expected_doc)
+                if not path.is_file():
+                    errors.append("缺少页面视图：" + relative)
+                    continue
+                try:
+                    actual_text = path.read_text(encoding="utf-8")
+                except Exception as exc:
+                    errors.append(f"{relative} 无法读取：{exc}")
+                    continue
+                if actual_text != expected_text:
+                    errors.append("页面视图与全量重算不一致：" + relative)
+            for relative, expected_text in site_artifacts.items():
+                site_checked += 1
+                path = repo / relative
+                if not path.is_file():
+                    errors.append("缺少静态页面/导出文件：" + relative)
+                    continue
+                try:
+                    actual_text = path.read_text(encoding="utf-8")
+                except Exception as exc:
+                    errors.append(f"{relative} 无法读取：{exc}")
+                    continue
+                if actual_text != expected_text:
+                    errors.append("静态页面/导出文件与重算不一致：" + relative)
+        except Exception as exc:
+            errors.append("无法校验页面视图/静态页面：" + str(exc))
         payload = {
             "ok": not errors,
             "dailyFiles": len(dailies),
             "totalProjects": manifest["totalProjects"],
             "totalObservations": manifest["totalObservations"],
             "derivedFilesChecked": checked,
+            "viewsChecked": views_checked,
+            "siteFilesChecked": site_checked,
             "introsTotal": len((intro_doc or {}).get("projects") or {}),
             "introsMissing": missing_intros[:50],
             "missingCalendarDates": missing_dates,
@@ -179,7 +221,7 @@ def cmd_verify(args: argparse.Namespace, repo: Path) -> int:
             "fingerprint": derived["fingerprint"],
         }
         human = (
-            f"验证通过：{len(dailies)} 个日文件 · {manifest['totalProjects']} 个去重工程 · {checked} 个派生文件与全量重算完全一致 · {len((intro_doc or {}).get('projects') or {})} 条中文介绍"
+            f"验证通过：{len(dailies)} 个日文件 · {manifest['totalProjects']} 个去重工程 · {checked} 个派生文件、{views_checked} 个页面视图、{site_checked} 个静态页面/导出文件与重算一致 · {len((intro_doc or {}).get('projects') or {})} 条中文介绍"
             if not errors
             else "验证失败：\n" + "\n".join(f"- {error}" for error in errors)
         )
@@ -232,6 +274,8 @@ def cmd_intros(args: argparse.Namespace, repo: Path) -> int:
             workers=workers,
             limit=args.limit,
             refresh=bool(args.refresh),
+            refresh_stale=bool(getattr(args, "refresh_stale", False)),
+            max_age_days=args.max_age_days,
             keys=keys,
             logger=logger,
         )
@@ -339,6 +383,10 @@ def cmd_doctor(args: argparse.Namespace, repo: Path) -> int:
         intro_ok = False
         intro_detail = str(exc)
     check("intros", intro_ok, intro_detail)
+    views_ok = all((repo / rel).is_file() for rel in ("data/views/home.json", "sitemap.xml", "feed.xml", "feed.json", "exports/projects.csv")) and (repo / "p").is_dir() and (repo / "d").is_dir()
+    project_pages = sum(1 for _ in (repo / "p").glob("*/*/index.html")) if (repo / "p").is_dir() else 0
+    day_pages = sum(1 for _ in (repo / "d").glob("*/index.html")) if (repo / "d").is_dir() else 0
+    check("views", views_ok, f"页面视图 + {project_pages} 个项目静态页 + {day_pages} 个日期静态页 + 导出")
     ok = all(item["ok"] for item in checks)
     payload = {"ok": ok, "version": __version__, "platform": platform.platform(), "repo": str(repo), "checks": checks}
     lines = [("全部通过" if ok else "存在问题") + "："] + [
@@ -359,6 +407,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--quiet", action="store_true", help="stderr 仅输出警告与错误")
     parser.add_argument("--limit", type=int, default=None, help="intros：本次最多生成多少条")
     parser.add_argument("--refresh", action="store_true", help="intros：重新生成已有中文介绍")
+    parser.add_argument("--refresh-stale", action="store_true", help="intros：刷新描述已变化或超龄的中文介绍")
+    parser.add_argument("--max-age-days", type=int, default=None, help="intros：与 --refresh-stale 配合的年龄阈值（默认 90 天）")
     parser.add_argument("--workers", type=int, default=None, help="intros：并发请求数")
     parser.add_argument("--keys", default="", help="intros：只处理逗号分隔的 owner/name 列表")
     parser.add_argument("--base-url", default=None, help="intros：OpenAI 兼容接口地址")

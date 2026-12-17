@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wowchen.github.io/20261216-github-trending-daily/sitemap.xml

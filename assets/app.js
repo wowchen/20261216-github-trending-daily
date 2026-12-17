@@ -124,6 +124,7 @@
 
   function introZh(intros, key) {
     const entry = intros && key ? intros[key] : null;
+    if (typeof entry === "string") return entry.trim();
     return entry && typeof entry.zh === "string" ? entry.zh.trim() : "";
   }
 
@@ -373,115 +374,251 @@
     if (sub) sub.textContent = `对比 ${formatShort(changes.comparedWith || '空白起点')}：新增 ${changes.summary.newProjects} 个、更新 ${changes.summary.updatedProjects} 个工程`;
     ['#changes-link', '#latest-changes-link'].forEach((selector) => {
       const link = $(selector);
-      if (link) link.setAttribute('href', `changes.html?date=${encodeURIComponent(date)}`);
+      if (link) link.setAttribute('href', `day.html?date=${encodeURIComponent(date)}#changes`);
     });
   }
 
-  function setupProjectsTable(projects, intros) {
+  function setupProjectsTable() {
     const search = $('#projects-search');
     const langSelect = $('#projects-lang');
     const sortSelect = $('#projects-sort');
     const body = $('#projects-body');
     const more = $('#projects-more');
     const count = $('#projects-count');
-    if (!search || !langSelect || !sortSelect || !body || !more) return;
+    const section = $('#all-projects');
+    if (!search || !langSelect || !sortSelect || !body || !more || !count) return;
     const PAGE = 24;
-    const languageCounts = new Map();
-    projects.forEach((project) => {
-      const name = project.language || '未标注';
-      languageCounts.set(name, (languageCounts.get(name) || 0) + 1);
-    });
-    langSelect.innerHTML = '<option value="all">全部语言</option>' + Array.from(languageCounts.entries())
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .map(([name, n]) => `<option value="${esc(name)}">${esc(name)}（${n}）</option>`).join('');
-    const state = { query: '', lang: 'all', sort: 'starsLatest', shown: PAGE };
     const sorters = {
-      starsLatest: (a, b) => b.starsLatest - a.starsLatest || b.appearances - a.appearances,
-      appearances: (a, b) => b.appearances - a.appearances || b.starsLatest - a.starsLatest,
-      lastSeen: (a, b) => (b.lastSeen || '').localeCompare(a.lastSeen || '') || b.starsLatest - a.starsLatest,
-      delta: (a, b) => (b.deltaSincePrevious == null ? -Infinity : b.deltaSincePrevious) - (a.deltaSincePrevious == null ? -Infinity : a.deltaSincePrevious) || b.starsLatest - a.starsLatest,
-      bestStarsToday: (a, b) => b.bestStarsToday - a.bestStarsToday || b.starsLatest - a.starsLatest,
-      key: (a, b) => a.key.localeCompare(b.key),
+      starsLatest: function (a, b) { return b.starsLatest - a.starsLatest || b.appearances - a.appearances; },
+      appearances: function (a, b) { return b.appearances - a.appearances || b.starsLatest - a.starsLatest; },
+      lastSeen: function (a, b) { return (b.lastSeen || '').localeCompare(a.lastSeen || '') || b.starsLatest - a.starsLatest; },
+      delta: function (a, b) { return (b.deltaSincePrevious == null ? -Infinity : b.deltaSincePrevious) - (a.deltaSincePrevious == null ? -Infinity : a.deltaSincePrevious) || b.starsLatest - a.starsLatest; },
+      bestStarsToday: function (a, b) { return b.bestStarsToday - a.bestStarsToday || b.starsLatest - a.starsLatest; },
+      key: function (a, b) { return a.key.localeCompare(b.key); },
+    };
+    const state = {
+      query: '', lang: 'all', sort: 'starsLatest', shown: PAGE,
+      total: 0, index: null, text: null, projects: null, pageRows: null,
+      ready: false, fullReady: false, basePromise: null, fullPromise: null,
     };
 
-    function render() {
-      const query = state.query.trim().toLowerCase();
-      const filtered = projects.filter((project) => {
-        if (state.lang !== 'all' && (project.language || '未标注') !== state.lang) return false;
-        if (!query) return true;
-        return `${project.key} ${project.description || ''} ${introZh(intros, project.key)} ${project.language || ''}`.toLowerCase().includes(query);
-      }).sort((a, b) => (sorters[state.sort] || sorters.starsLatest)(a, b) || a.key.localeCompare(b.key));
-      const visible = filtered.slice(0, state.shown);
-      if (!filtered.length) {
-        body.innerHTML = `<tr><td colspan="7">${emptyState('没有匹配的工程', '试试更短的关键词，或把语言筛选改回“全部语言”。')}</td></tr>`;
-      } else {
-        body.innerHTML = visible.map((project) => {
-          const delta = project.deltaSincePrevious;
-          const deltaClass = delta == null || delta === 0 ? 'delta-none' : delta > 0 ? 'delta-pos' : 'delta-neg';
-          const deltaTitle = delta == null ? '这是该项目的首次观测，没有历史增量' : `相比 ${project.starsPreviousDate} 的观测`;
-          const description = project.description || '暂无简介';
-          const zh = introZh(intros, project.key);
-          const en = project.description || '';
-          const descHtml = zh
-            ? `<span class="table-desc table-desc-zh" title="${esc(zh)}">${esc(zh)}</span>` + (en ? `<span class="table-desc table-desc-en" lang="en" title="${esc(en)}">${originalIntro(en)}</span>` : '')
-            : `<span class="table-desc" title="${esc(description)}">${esc(description)}</span>`;
-          return `<tr>
-            <td><a class="table-repo" href="${repoLink(project.key, project.owner, project.name)}" title="${esc(project.owner + '/' + project.name)}"><span class="owner">${esc(project.owner)}/</span>${esc(project.name)}</a>${descHtml}</td>
-            <td>${langPill(project.language, true)}</td>
-            <td class="num"><span class="num-strong">${formatNumber(project.starsLatest)}</span></td>
-            <td class="num"><span class="count-pill">${project.appearances} 次</span></td>
-            <td class="date-cell">${formatShort(project.firstSeen)}</td>
-            <td class="date-cell">${formatShort(project.lastSeen)}</td>
-            <td class="num ${deltaClass}" title="${esc(deltaTitle)}">${delta == null ? '—' : formatSigned(delta)}</td>
-          </tr>`;
-        }).join('');
+    function toProject(row) {
+      if (Array.isArray(row)) {
+        return { key: row[0], owner: row[0].split('/')[0], name: row[0].split('/').slice(1).join('/'), language: row[1] || '', starsLatest: row[2], appearances: row[3], firstSeen: row[4], lastSeen: row[5], deltaSincePrevious: row[6], zh: row[7] || '', en: row[8] || '' };
       }
-      const filteredNow = query || state.lang !== 'all';
-      if (count) count.textContent = filteredNow ? `筛选出 ${filtered.length} 个工程 · 共 ${projects.length} 个，已显示 ${visible.length} 个` : `共 ${projects.length} 个独立工程 · 已显示 ${visible.length} 个`;
-      if (filtered.length > state.shown) {
-        more.hidden = false;
-        more.textContent = `显示更多工程（还有 ${filtered.length - state.shown} 个）`;
+      return {
+        key: row.key, owner: row.owner, name: row.name, language: row.language || '',
+        starsLatest: row.starsLatest, appearances: row.appearances, firstSeen: row.firstSeen, lastSeen: row.lastSeen,
+        deltaSincePrevious: row.deltaSincePrevious, zh: row.zh || '', en: row.en || '',
+      };
+    }
+
+    function populateLanguages(index) {
+      const counts = new Map();
+      (index.rows || []).forEach(function (row) {
+        const name = row[1] || '未标注';
+        counts.set(name, (counts.get(name) || 0) + 1);
+      });
+      langSelect.innerHTML = '<option value="all">全部语言</option>' + Array.from(counts.entries())
+        .sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); })
+        .map(function (entry) { return '<option value="' + esc(entry[0]) + '">' + esc(entry[0]) + '（' + entry[1] + '）</option>'; }).join('');
+      langSelect.value = state.lang;
+    }
+
+    function renderRow(project) {
+      const delta = project.deltaSincePrevious;
+      const deltaClass = delta == null || delta === 0 ? 'delta-none' : delta > 0 ? 'delta-pos' : 'delta-neg';
+      const deltaTitle = delta == null ? '这是该项目的首次观测，没有历史增量' : ('相比 ' + project.lastSeen + ' 的观测');
+      const zh = project.zh || '';
+      const en = project.en || '';
+      const description = en || '暂无简介';
+      let descHtml;
+      if (zh) {
+        descHtml = '<span class="table-desc table-desc-zh" title="' + esc(zh) + '">' + esc(zh) + '</span>' + (en ? '<span class="table-desc table-desc-en" lang="en" title="' + esc(en) + '">' + originalIntro(en) + '</span>' : '');
       } else {
-        more.hidden = true;
+        descHtml = '<span class="table-desc" title="' + esc(description) + '">' + esc(description) + '</span>';
+      }
+      const owner = project.owner || project.key.split('/')[0];
+      const name = project.name || project.key.split('/').slice(1).join('/');
+      return [
+        '<tr>',
+        '<td><a class="table-repo" href="' + repoLink(project.key, owner, name) + '" title="' + esc(owner + '/' + name) + '"><span class="owner">' + esc(owner) + '/</span>' + esc(name) + '</a>' + descHtml + '</td>',
+        '<td>' + langPill(project.language, true) + '</td>',
+        '<td class="num"><span class="num-strong">' + formatNumber(project.starsLatest) + '</span></td>',
+        '<td class="num"><span class="count-pill">' + project.appearances + ' 次</span></td>',
+        '<td class="date-cell">' + formatShort(project.firstSeen) + '</td>',
+        '<td class="date-cell">' + formatShort(project.lastSeen) + '</td>',
+        '<td class="num ' + deltaClass + '" title="' + esc(deltaTitle) + '">' + (delta == null ? '—' : formatSigned(delta)) + '</td>',
+        '</tr>',
+      ].join('');
+    }
+
+    function renderRows(rows, filteredCount, filteredNow) {
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="7">' + emptyState('没有匹配的工程', '试试更短的关键词，或把语言筛选改回“全部语言”。') + '</td></tr>';
+      } else {
+        body.innerHTML = rows.map(renderRow).join('');
+      }
+      if (filteredNow) {
+        count.textContent = '筛选出 ' + filteredCount + ' 个工程 · 共 ' + state.total + ' 个，已显示 ' + rows.length + ' 个';
+      } else {
+        count.textContent = '共 ' + state.total + ' 个独立工程 · 已显示 ' + rows.length + ' 个';
+      }
+      const remaining = Math.max(0, filteredCount - rows.length);
+      if (state.fullReady) {
+        if (remaining > 0 && !(filteredNow && rows.length === 0)) {
+          more.hidden = false;
+          more.textContent = '显示更多工程（还有 ' + remaining + ' 个）';
+        } else {
+          more.hidden = true;
+        }
+      } else {
+        more.hidden = state.total <= rows.length;
+        if (!more.hidden) more.textContent = '加载更多工程（共 ' + state.total + ' 个）';
       }
     }
 
-    search.addEventListener('input', () => { state.query = search.value; state.shown = PAGE; render(); });
-    langSelect.addEventListener('change', () => { state.lang = langSelect.value; state.shown = PAGE; render(); });
-    sortSelect.addEventListener('change', () => { state.sort = sortSelect.value; state.shown = PAGE; render(); });
-    more.addEventListener('click', () => { state.shown += PAGE; render(); });
-    render();
+    function render() {
+      if (!state.ready) return;
+      if (!state.fullReady) {
+        if (state.query.trim() || state.lang !== 'all' || state.sort !== 'starsLatest') {
+          ensureFull().then(render, function () {});
+          return;
+        }
+        renderRows(state.pageRows, state.total, false);
+        return;
+      }
+      const query = state.query.trim().toLowerCase();
+      const filtered = state.projects.filter(function (project) {
+        if (state.lang !== 'all' && (project.language || '未标注') !== state.lang) return false;
+        if (!query) return true;
+        return (project.key + ' ' + (project.en || '') + ' ' + (project.zh || '') + ' ' + (project.language || '')).toLowerCase().indexOf(query) !== -1;
+      }).sort(function (a, b) {
+        return (sorters[state.sort] || sorters.starsLatest)(a, b) || a.key.localeCompare(b.key);
+      });
+      const visible = filtered.slice(0, state.shown);
+      const filteredNow = Boolean(query || state.lang !== 'all');
+      renderRows(visible, filtered.length, filteredNow);
+    }
+
+    function showError(error) {
+      body.innerHTML = '<tr><td colspan="7">' + emptyState('工程索引加载失败', '请检查网络后刷新页面。', '重新加载', 'data-retry-projects') + '</td></tr>';
+      count.textContent = '工程索引加载失败';
+      more.hidden = true;
+      if (window.console && console.error) console.error('[热榜日报]', error);
+    }
+
+    function ensureBase() {
+      if (state.ready) return Promise.resolve();
+      if (state.basePromise) return state.basePromise;
+      state.basePromise = Promise.all([
+        fetchJSON('data/views/projects/page-001.json'),
+        fetchJSON('data/views/projects-index.json'),
+      ]).then(function (results) {
+        state.index = results[1];
+        state.total = state.index.total;
+        state.pageRows = (results[0].rows || []).map(toProject);
+        populateLanguages(state.index);
+        state.ready = true;
+        render();
+        return true;
+      }).catch(function (error) {
+        state.basePromise = null;
+        showError(error);
+        throw error;
+      });
+      return state.basePromise;
+    }
+
+    function ensureFull() {
+      if (state.fullReady) return Promise.resolve();
+      if (state.fullPromise) return state.fullPromise;
+      state.fullPromise = ensureBase().then(function () {
+        return fetchJSON('data/views/projects-text.json');
+      }).then(function (textDoc) {
+        state.text = textDoc.projects || {};
+        state.projects = (state.index.rows || []).map(function (row) {
+          const key = row[0];
+          const text = state.text[key] || ['', ''];
+          return {
+            key: key, owner: key.split('/')[0], name: key.split('/').slice(1).join('/'),
+            language: row[1] || '', starsLatest: row[2], appearances: row[3],
+            firstSeen: row[4], lastSeen: row[5], deltaSincePrevious: row[6],
+            zh: text[0] || '', en: text[1] || '',
+          };
+        });
+        state.fullReady = true;
+        return true;
+      });
+      return state.fullPromise;
+    }
+
+    let searchTimer = null;
+    search.addEventListener('input', function () {
+      state.query = search.value;
+      state.shown = PAGE;
+      if (state.fullReady) { render(); return; }
+      if (!state.query.trim()) { render(); return; }
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () { ensureFull().then(render, showError); }, 120);
+    });
+    langSelect.addEventListener('change', function () {
+      state.lang = langSelect.value; state.shown = PAGE;
+      if (state.fullReady) render(); else ensureFull().then(render, showError);
+    });
+    sortSelect.addEventListener('change', function () {
+      state.sort = sortSelect.value; state.shown = PAGE;
+      if (state.fullReady) render(); else ensureFull().then(render, showError);
+    });
+    more.addEventListener('click', function () {
+      state.shown += PAGE;
+      if (state.fullReady) render(); else ensureFull().then(render, showError);
+    });
+    body.addEventListener('click', function (event) {
+      if (!event.target.closest('[data-retry-projects]')) return;
+      state.basePromise = null;
+      ensureBase().catch(function () {});
+    });
+
+    function activate() { ensureBase().catch(function () {}); }
+    if ('IntersectionObserver' in window && section) {
+      const observer = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) {
+          observer.disconnect();
+          activate();
+        }
+      }, { rootMargin: '300px 0px' });
+      observer.observe(section);
+    } else {
+      activate();
+    }
   }
 
   async function initHome() {
-    const manifest = await fetchJSON('data/manifest.json');
-    const latestDate = manifest.lastDate;
-    const [day, projectsDoc, changes, introsDoc] = await Promise.all([
-      fetchJSON(`data/daily/${latestDate}.json`),
-      fetchJSON('data/projects/latest.json'),
-      fetchJSON(`data/projects/changes/${latestDate}.json`),
-      fetchJSON('data/projects/intros.json').catch(() => ({ projects: {} })),
-    ]);
-    const intros = (introsDoc && introsDoc.projects) || {};
-    const repos = day.repos;
-    const top = repos.slice().sort((a, b) => b.starsToday - a.starsToday || b.stars - a.stars || a.key.localeCompare(b.key))[0];
-    const totalToday = repos.reduce((sum, repo) => sum + repo.starsToday, 0);
-    const newKeys = new Set(changes.newProjects.map((item) => item.key));
-    const languageCount = new Set(repos.map((repo) => repo.language || '未标注')).size;
+    const view = await fetchJSON('data/views/home.json');
+    const meta = view.meta || {};
+    const day = view.day;
+    const changes = view.changes;
+    const intros = view.intros || {};
+    const latestDate = day.date || meta.lastDate;
+    const repos = day.repos || [];
+    const top = repos.slice().sort(function (a, b) { return b.starsToday - a.starsToday || b.stars - a.stars || a.key.localeCompare(b.key); })[0];
+    const totalToday = repos.reduce(function (sum, repo) { return sum + repo.starsToday; }, 0);
+    const newKeys = new Set((changes.newProjects || []).map(function (item) { return item.key; }));
+    const languageCount = new Set(repos.map(function (repo) { return repo.language || '未标注'; })).size;
 
     setTextAll('[data-hero-date]', formatDateCN(latestDate));
     setTextAll('[data-hero-date-short]', formatShort(latestDate));
-    setTextAll('[data-hero-range]', `${manifest.firstDate} 至今 · ${manifest.totalDays} 天`);
+    setTextAll('[data-hero-range]', (meta.firstDate || '') + ' 至今 · ' + (meta.totalDays || 0) + ' 天');
     setTextAll('[data-site-last-date]', formatDateCN(latestDate));
-    document.title = `${formatShort(latestDate)}热榜 · 热榜日报`;
+    document.title = formatShort(latestDate) + '热榜 · 热榜日报';
     const badgeSlot = $('#today-source-badge');
     if (badgeSlot) badgeSlot.innerHTML = sourceBadge(day.source);
 
     if (top) {
       const spotlight = $('#spotlight-repo');
-      if (spotlight) spotlight.innerHTML = `<span class="spot-owner">${esc(top.owner)}/</span><span class="spot-name">${esc(top.name)}</span>`;
-      const topLink = $('#spotlight-repo');
-      if (topLink) topLink.setAttribute('href', repoLink(top.key, top.owner, top.name));
+      if (spotlight) spotlight.innerHTML = '<span class="spot-owner">' + esc(top.owner) + '/</span><span class="spot-name">' + esc(top.name) + '</span>';
+      if (spotlight) spotlight.setAttribute('href', repoLink(top.key, top.owner, top.name));
       const topZh = introZh(intros, top.key);
       const topEn = top.description || '';
       const spotlightEn = $('#spotlight-desc-en');
@@ -491,98 +628,210 @@
         spotlightEn.innerHTML = topZh && topEn ? originalIntro(topEn) : '';
       }
       setText('#spotlight-growth', formatSigned(top.starsToday));
-      setText('#spotlight-stars', `总 Star ${formatNumber(top.stars)}`);
+      setText('#spotlight-stars', '总 Star ' + formatNumber(top.stars));
       setText('#spotlight-lang', top.language || '语言未标注');
-      setText('#stat-top-gain', top.name);
-      setText('#stat-top-gain-sub', `${top.owner} · 今日 +${formatNumber(top.starsToday)} Star · 总 Star ${formatNumber(top.stars)}`);
     }
     setText('#stat-count', formatNumber(repos.length));
     setText('#stat-today-stars', formatNumber(totalToday));
-    setText('#stat-total-projects', formatNumber(manifest.totalProjects));
-    setText('#stat-total-projects-sub', `${manifest.totalObservations} 条上榜观测 · 覆盖 ${manifest.totalDays} 天`);
+    setText('#stat-new-projects', changes.summary.newProjects + ' 个');
+    setText('#stat-total-projects', formatNumber(meta.totalProjects));
+    setText('#stat-total-projects-sub', (meta.totalObservations || 0) + ' 条上榜观测 · 覆盖 ' + (meta.totalDays || 0) + ' 天');
 
-    setupDailyList({ repos, newKeys, intros });
+    setupDailyList({ repos: repos, newKeys: newKeys, intros: intros });
     renderLanguageDonut($('#language-donut'), $('#language-legend'), repos);
-    setText('#insight-new', `${changes.summary.newProjects} 个`);
-    setText('#insight-updated', `${changes.summary.updatedProjects} 个`);
-    setText('#insight-langs', `${languageCount} 种`);
-    setText('#insight-avg', `+${formatNumber(Math.round(totalToday / Math.max(1, repos.length)))}`);
-
-    const agg = manifest.aggregate;
-    setText('#agg-projects', formatNumber(agg.totalProjects));
-    setText('#agg-projects-sub', `覆盖 ${manifest.totalDays} 天上榜记录 · ${manifest.totalObservations} 条原始观测 · 返回项目只算一次`);
-    setText('#agg-stars', formatNumber(agg.starsLatestTotal));
-    setText('#agg-new', `${agg.latestNewProjects} 个`);
-    setText('#agg-updated', `${agg.latestUpdatedProjects} 个`);
-    setText('#agg-updated-sub', `这些更新项目相对各自上次观测，合计 ${formatSigned(agg.latestUpdatedNetDelta)} Star`);
-    renderTrendChart($('#trend-chart'), manifest.dates);
+    setText('#insight-updated', changes.summary.updatedProjects + ' 个');
+    setText('#insight-langs', languageCount + ' 种');
+    setText('#insight-avg', '+' + formatNumber(Math.round(totalToday / Math.max(1, repos.length))));
+    setText('#insight-net', formatSigned(changes.summary.updatedNetDelta));
+    renderTrendChart($('#trend-chart'), (view.trend || []).map(function (item) {
+      return { date: item[0], starsTodayTotal: item[1], count: item[2] };
+    }));
     renderChangePreview($('#changes-preview'), changes, latestDate);
-    setupProjectsTable(projectsDoc.projects, intros);
+    setupProjectsTable();
   }
 
   /* ---------------------------------------------------------------- day */
 
-  function initDay() {
-    const params = new URLSearchParams(location.search);
-    return fetchJSON('data/manifest.json').then((manifest) => {
-      const requested = params.get('date');
-      const dates = manifest.dates.map((item) => item.date);
-      const date = requested || manifest.lastDate;
-      if (!dates.includes(date)) throw new Error(`没有找到 ${date} 的收录记录。可能链接里的日期有误，或这一天尚未采集。`);
-      return Promise.all([manifest, fetchJSON(`data/daily/${date}.json`), fetchJSON(`data/projects/changes/${date}.json`), fetchJSON('data/projects/intros.json').catch(() => ({ projects: {} }))]).then(([manifestData, day, changes, introsDoc]) => {
-        const intros = (introsDoc && introsDoc.projects) || {};
-        $('#page-loading').hidden = true;
-        $('#day-content').hidden = false;
-        if (!requested) {
-          try { history.replaceState(null, '', `?date=${encodeURIComponent(date)}`); } catch (error) { /* file mode */ }
-        }
-        const repos = day.repos;
-        const meta = sourceMeta(day.source);
-        const languages = new Set(repos.map((repo) => repo.language || '未标注'));
-        const totalToday = repos.reduce((sum, repo) => sum + repo.starsToday, 0);
-        const totalStars = repos.reduce((sum, repo) => sum + repo.stars, 0);
-        const index = dates.indexOf(date);
-        setText('#crumb-date', formatDateCN(date));
-        setText('#day-title', formatDateCN(date, true));
-        document.title = `${formatDateCN(date)}热榜 · 热榜日报`;
-        setText('#day-lead', day.source === 'github-trending-direct'
-          ? `这是采集当天从 GitHub Trending 实时页面直接保存的榜单快照，共 ${repos.length} 个上榜项目。日文件一经写入即冻结，后续运行不会覆盖。`
-          : `这是从 awesome-trending-repos 归档补齐的历史榜单快照，共 ${repos.length} 个上榜项目。它按日期保存为不可变事实，供长期统计使用。`);
-        $('#day-badges').innerHTML = sourceBadge(day.source) + `<span class="badge badge-neutral">${repos.length} 个上榜项目</span><span class="badge badge-neutral">${languages.size} 种语言</span>`;
-        const prev = index > 0 ? dates[index - 1] : null;
-        const next = index < dates.length - 1 ? dates[index + 1] : null;
-        const prevLink = $('#day-prev'), nextLink = $('#day-next');
-        prevLink.href = prev ? `day.html?date=${prev}` : '#';
-        prevLink.setAttribute('aria-disabled', prev ? 'false' : 'true');
-        nextLink.href = next ? `day.html?date=${next}` : '#';
-        nextLink.setAttribute('aria-disabled', next ? 'false' : 'true');
-        const select = $('#day-select');
-        select.innerHTML = dates.slice().reverse().map((d) => `<option value="${d}"${d === date ? ' selected' : ''}>${formatDateCN(d)}</option>`).join('');
-        select.addEventListener('change', () => { location.href = `day.html?date=${select.value}`; });
-        setText('#day-position', `第 ${index + 1} 天 / 共 ${dates.length} 天`);
-        setText('#day-stat-count', formatNumber(repos.length));
-        setText('#day-stat-today', formatNumber(totalToday));
-        setText('#day-stat-stars', formatNumber(totalStars));
-        setText('#day-stat-langs', `${languages.size} 种`);
-        setText('#day-change-summary', changes.comparedWith
-          ? `相对 ${formatDateCN(changes.comparedWith)}：新发现 ${changes.summary.newProjects} 个工程，${changes.summary.updatedProjects} 个再次上榜并更新，${changes.summary.unchangedProjects} 个未上榜项目保持原观测值。`
-          : `这是目前最早的一份观测：${changes.summary.newProjects} 个工程均为首次记录。`);
-        $('#day-changes-link').href = `changes.html?date=${date}`;
-        setupDailyList({ repos, newKeys: new Set(changes.newProjects.map((item) => item.key)), intros });
-        renderLanguageDonut($('#language-donut'), $('#language-legend'), repos);
-        const archiveLink = day.provenance && day.provenance.archiveCommit
-          ? `<a href="https://github.com/furkankoykiran/awesome-trending-repos/commit/${esc(day.provenance.archiveCommit)}" target="_blank" rel="noopener noreferrer">${esc(day.provenance.archiveCommit.slice(0, 10))} ↗</a>`
-          : '—';
-        $('#day-provenance').innerHTML = `
-          <div><dt>数据来源</dt><dd>${esc(meta.label)}</dd></div>
-          <div><dt>快照抓取时间</dt><dd>${esc(formatDateTime(day.fetchedAt))}</dd></div>
-          <div><dt>归档写入时间</dt><dd>${esc(formatDateTime(day.archivedAt))}</dd></div>
-          <div><dt>采集设备标识</dt><dd>${esc(day.collectedBy)}</dd></div>
-          <div><dt>${day.source === 'github-trending-direct' ? '直采页面' : '归档来源'}</dt><dd>${day.source === 'github-trending-direct' ? '<a href="' + esc(day.selection.url || 'https://github.com/trending?since=daily') + '" target="_blank" rel="noopener noreferrer">github.com/trending ↗</a>' : archiveLink}</dd></div>
-          <div><dt>内容校验值</dt><dd title="${esc(day.contentHash)}">${esc(day.contentHash.slice(0, 12))}…</dd></div>`;
-        return day;
+  function setupArchiveTabs() {
+    const tabs = $$('[data-archive-tab]');
+    const panels = $$('[data-archive-panel]');
+    function apply(tab, updateHash) {
+      const target = tab === 'changes' ? 'changes' : 'list';
+      tabs.forEach(function (btn) {
+        const active = btn.dataset.archiveTab === target;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
       });
+      panels.forEach(function (panel) { panel.hidden = panel.dataset.archivePanel !== target; });
+      if (updateHash) {
+        try {
+          const base = location.pathname + location.search;
+          history.replaceState(null, '', base + (target === 'changes' ? '#changes' : ''));
+        } catch (error) { /* file mode */ }
+      }
+    }
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () { apply(btn.dataset.archiveTab, true); });
     });
+    window.addEventListener('hashchange', function () { apply(location.hash === '#changes' ? 'changes' : 'list', false); });
+    apply(location.hash === '#changes' ? 'changes' : 'list', false);
+  }
+
+  function renderChangesPanel(changes, day, date, intros) {
+    const summary = changes.summary;
+    setText('#changes-lead', changes.comparedWith
+      ? '把 ' + formatDateCN(changes.comparedWith) + ' 的整合总表翻到 ' + formatDateCN(date) + ' 这一页：今天 ' + summary.todayOnList + ' 个项目上榜，其中 ' + summary.newProjects + ' 个是历史首次出现，' + summary.updatedProjects + ' 个是再次上榜并更新；其余 ' + summary.unchangedProjects + ' 个既有项目今天没上榜，继续保留各自最近一次观测值。'
+      : '这是目前最早的一条整合记录，没有上一版可以比较。当天上榜的 ' + summary.newProjects + ' 个工程全部被记为首次上榜，后续每一天都会和前一天对齐比较。');
+    const badges = $('#changes-badges');
+    if (badges) badges.innerHTML = sourceBadge(day.source) + '<span class="badge badge-neutral">对比基准：' + (changes.comparedWith ? esc(formatDateCN(changes.comparedWith)) : '空白起点') + '</span><span class="badge badge-neutral">总表工程数 ' + summary.trackedAfter + '</span>';
+    setText('#changes-new-count', summary.newProjects + ' 个');
+    setText('#changes-updated-count', summary.updatedProjects + ' 个');
+    const netEl = $('#changes-net-delta');
+    if (netEl) {
+      netEl.textContent = formatSigned(summary.updatedNetDelta);
+      netEl.className = 'mini-stat-value ' + (summary.updatedNetDelta > 0 ? 'positive' : summary.updatedNetDelta < 0 ? 'negative' : '');
+    }
+    setText('#changes-unchanged', formatNumber(summary.unchangedProjects));
+    setText('#new-count-badge', (changes.newProjects || []).length + ' 个');
+    setText('#updated-count-badge', (changes.updatedProjects || []).length + ' 个');
+    setText('#new-desc', changes.comparedWith ? '在 ' + formatDateCN(changes.comparedWith) + ' 及更早的历史记录中从未出现过。' : '这是目前最早的收录日期，所以当天所有上榜项目都是新发现。');
+    const newList = $('#new-list');
+    if (newList) {
+      if (!changes.newProjects.length) {
+        newList.innerHTML = '<div class="empty-state"><strong>今天没有全新的工程</strong>当天上榜的每一个项目，都曾在更早的榜单里留下过记录。这通常说明热榜更多是老朋友重新回到聚光灯下。</div>';
+      } else {
+        newList.innerHTML = changes.newProjects.map(function (item) {
+          const zh = introZh(intros, item.key);
+          const en = item.description || '';
+          const zhHtml = zh ? '<p class="change-card-desc change-card-desc-zh">' + esc(zh) + '</p>' : '';
+          const enHtml = en ? '<p class="change-card-desc change-card-desc-en' + (zh ? '' : ' no-desc') + '" lang="en">' + (zh ? originalIntro(en) : esc(en)) + '</p>' : '';
+          const desc = zhHtml + (enHtml || (zh ? '' : '<p class="change-card-desc no-desc">这个项目暂时没有填写简介。</p>'));
+          return [
+            '<article class="change-card">',
+            '<div class="change-card-top"><a class="repo-link" href="' + repoLink(item.key, item.owner, item.name) + '">' + repoNameSpan(item.owner, item.name) + '</a>' + langPill(item.language, true) + '</div>',
+            desc,
+            '<div class="change-card-stats">',
+            '<div><span>最近观测 Star</span><strong>' + formatNumber(item.starsLatest) + '</strong></div>',
+            '<div><span>当日新增 Star</span><strong class="gain">' + (item.starsToday > 0 ? '+' + formatNumber(item.starsToday) : '0') + '</strong></div>',
+            '<div><span>来源顺位</span><strong>#' + item.order + '</strong></div>',
+            '<div><span>首次上榜</span><strong>' + formatShort(date) + '</strong></div>',
+            '</div></article>',
+          ].join('');
+        }).join('');
+      }
+    }
+    const updatedList = $('#updated-list');
+    if (updatedList) {
+      if (!changes.updatedProjects.length) {
+        updatedList.innerHTML = '<div class="empty-state"><strong>暂无“再次上榜”的项目</strong>' + (changes.comparedWith ? '这一天的上榜项目都是首次出现，没有可以和历史比较的旧项目。' : '这是第一份观测记录，下一次更新后这里就会出现老项目相对上次观测的 Star 变化。') + '</div>';
+      } else {
+        updatedList.innerHTML = changes.updatedProjects.map(function (item) {
+          const zh = introZh(intros, item.key);
+          const en = item.description || '';
+          const zhHtml = zh ? '<p class="updated-desc updated-desc-zh">' + esc(zh) + '</p>' : '';
+          const enHtml = en ? '<p class="updated-desc updated-desc-en' + (zh ? '' : ' no-desc') + '" lang="en">' + (zh ? originalIntro(en) : esc(en)) + '</p>' : '';
+          const desc = zhHtml + (enHtml || (zh ? '' : '<p class="updated-desc no-desc">这个项目暂时没有填写简介。</p>'));
+          return [
+            '<article class="updated-card"><div class="updated-main">',
+            '<div class="updated-title-row"><a class="repo-link" href="' + repoLink(item.key, item.owner, item.name) + '">' + repoNameSpan(item.owner, item.name) + '</a>' + langPill(item.language, true) + '<span class="today-chip">今日新增 ' + formatSigned(item.starsToday) + '</span></div>',
+            desc,
+            '</div>',
+            '<div class="updated-path">',
+            '<div class="path-node"><span>上次观测 · ' + formatShort(item.starsPreviousDate) + '</span><strong>' + formatNumber(item.starsAtPrevious) + ' Star</strong></div>',
+            '<span class="path-arrow" aria-hidden="true">→</span>',
+            '<div class="path-node latest"><span>本次观测 · ' + formatShort(date) + '</span><strong>' + formatNumber(item.starsLatest) + ' Star</strong></div>',
+            '</div>',
+            '<div class="updated-delta"><strong class="' + (item.deltaSincePrevious < 0 ? 'negative' : '') + '">' + formatSigned(item.deltaSincePrevious) + '</strong><small>' + (item.elapsedDays > 1 ? '相隔 ' + item.elapsedDays + ' 天，跨期变化' : '相对上次观测') + ' · 第 ' + item.appearances + ' 次上榜</small></div>',
+            '</article>',
+          ].join('');
+        }).join('');
+      }
+    }
+  }
+
+  async function initDay() {
+    const params = new URLSearchParams(location.search);
+    const requested = params.get('date');
+    let view;
+    try {
+      view = await fetchJSON(requested ? 'data/views/day/' + encodeURIComponent(requested) + '.json' : 'data/views/day/latest.json');
+    } catch (error) {
+      if (requested && error && /HTTP 404/.test(error.message || '')) {
+        throw new Error('没有找到 ' + requested + ' 的收录记录。可能链接里的日期有误，或这一天尚未采集。');
+      }
+      throw error;
+    }
+    const date = view.date;
+    const dates = view.dates || [];
+    const day = view.day;
+    const changes = view.changes;
+    const intros = view.intros || {};
+    $('#page-loading').hidden = true;
+    $('#day-content').hidden = false;
+    const showingChanges = location.hash === '#changes';
+    if (!requested) {
+      try { history.replaceState(null, '', '?date=' + encodeURIComponent(date) + (showingChanges ? '#changes' : '')); } catch (error) { /* file mode */ }
+    }
+    const repos = day.repos;
+    const meta = sourceMeta(day.source);
+    const languages = new Set(repos.map(function (repo) { return repo.language || '未标注'; }));
+    const totalToday = repos.reduce(function (sum, repo) { return sum + repo.starsToday; }, 0);
+    const totalStars = repos.reduce(function (sum, repo) { return sum + repo.stars; }, 0);
+    const index = dates.indexOf(date);
+    const hashSuffix = showingChanges ? '#changes' : '';
+    setText('#crumb-date', formatDateCN(date));
+    setText('#day-title', formatDateCN(date, true));
+    document.title = formatDateCN(date) + '热榜与增量 · 热榜日报';
+    setText('#day-lead', day.source === 'github-trending-direct'
+      ? '这是采集当天从 GitHub Trending 实时页面直接保存的榜单快照，共 ' + repos.length + ' 个上榜项目。日文件一经写入即冻结，后续运行不会覆盖。'
+      : '这是从 awesome-trending-repos 归档补齐的历史榜单快照，共 ' + repos.length + ' 个上榜项目。它按日期保存为不可变事实，供长期统计使用。');
+    $('#day-badges').innerHTML = sourceBadge(day.source) + '<span class="badge badge-neutral">' + repos.length + ' 个上榜项目</span><span class="badge badge-neutral">' + languages.size + ' 种语言</span>';
+    const prev = index > 0 ? dates[index - 1] : null;
+    const next = index < dates.length - 1 ? dates[index + 1] : null;
+    const prevLink = $('#day-prev');
+    const nextLink = $('#day-next');
+    if (prevLink) {
+      prevLink.href = prev ? 'day.html?date=' + prev + hashSuffix : '#';
+      prevLink.setAttribute('aria-disabled', prev ? 'false' : 'true');
+    }
+    if (nextLink) {
+      nextLink.href = next ? 'day.html?date=' + next + hashSuffix : '#';
+      nextLink.setAttribute('aria-disabled', next ? 'false' : 'true');
+    }
+    const select = $('#day-select');
+    if (select) {
+      select.innerHTML = dates.slice().reverse().map(function (d) { return '<option value="' + d + '"' + (d === date ? ' selected' : '') + '>' + formatDateCN(d) + '</option>'; }).join('');
+      select.addEventListener('change', function () {
+        location.href = 'day.html?date=' + encodeURIComponent(select.value) + (location.hash === '#changes' ? '#changes' : '');
+      });
+    }
+    setText('#day-position', '第 ' + (index + 1) + ' 天 / 共 ' + dates.length + ' 天');
+    setText('#day-stat-count', formatNumber(repos.length));
+    setText('#day-stat-today', formatNumber(totalToday));
+    setText('#day-stat-stars', formatNumber(totalStars));
+    setText('#day-stat-langs', languages.size + ' 种');
+    setText('#day-change-summary', changes.comparedWith
+      ? '相对 ' + formatDateCN(changes.comparedWith) + '：新发现 ' + changes.summary.newProjects + ' 个工程，' + changes.summary.updatedProjects + ' 个再次上榜并更新，' + changes.summary.unchangedProjects + ' 个未上榜项目保持原观测值。'
+      : '这是目前最早的一份观测：' + changes.summary.newProjects + ' 个工程均为首次记录。');
+    const changesLink = $('#day-changes-link');
+    if (changesLink) changesLink.setAttribute('href', '#changes');
+    setupDailyList({ repos: repos, newKeys: new Set(changes.newProjects.map(function (item) { return item.key; })), intros: intros });
+    renderLanguageDonut($('#language-donut'), $('#language-legend'), repos);
+    const archiveLink = day.provenance && day.provenance.archiveCommit
+      ? '<a href="https://github.com/furkankoykiran/awesome-trending-repos/commit/' + esc(day.provenance.archiveCommit) + '" target="_blank" rel="noopener noreferrer">' + esc(day.provenance.archiveCommit.slice(0, 10)) + ' ↗</a>'
+      : '—';
+    const provenance = $('#day-provenance');
+    if (provenance) provenance.innerHTML = [
+      '<div><dt>数据来源</dt><dd>' + esc(meta.label) + '</dd></div>',
+      '<div><dt>快照抓取时间</dt><dd>' + esc(formatDateTime(day.fetchedAt)) + '</dd></div>',
+      '<div><dt>归档写入时间</dt><dd>' + esc(formatDateTime(day.archivedAt)) + '</dd></div>',
+      '<div><dt>采集设备标识</dt><dd>' + esc(day.collectedBy) + '</dd></div>',
+      '<div><dt>' + (day.source === 'github-trending-direct' ? '直采页面' : '归档来源') + '</dt><dd>' + (day.source === 'github-trending-direct' ? '<a href="' + esc(day.selection.url || 'https://github.com/trending?since=daily') + '" target="_blank" rel="noopener noreferrer">github.com/trending ↗</a>' : archiveLink) + '</dd></div>',
+      '<div><dt>内容校验值</dt><dd title="' + esc(day.contentHash) + '">' + esc(day.contentHash.slice(0, 12)) + '…</dd></div>',
+    ].join('');
+    renderChangesPanel(changes, day, date, intros);
+    setupArchiveTabs();
+    return day;
   }
 
   /* --------------------------------------------------------------- repo */
@@ -740,163 +989,79 @@
     setText('#history-count', `共 ${observations.length} 次观测`);
   }
 
-  function initRepo() {
+  async function initRepo() {
     const params = new URLSearchParams(location.search);
     const raw = (params.get('repo') || '').trim();
     if (!raw) throw new Error('链接里没有指定项目。可以从首页的今日热榜或工程图谱中点击任意项目进入。');
-    return Promise.all([fetchJSON('data/manifest.json'), fetchJSON('data/projects/latest.json'), fetchJSON('data/projects/series.json'), fetchJSON('data/projects/intros.json').catch(() => ({ projects: {} }))]).then(([manifest, latest, series, introsDoc]) => {
-      const intros = (introsDoc && introsDoc.projects) || {};
-      const key = raw.toLowerCase();
-      const project = latest.projects.find((item) => item.key === key);
-      const observations = series.projects[key];
-      if (!project || !Array.isArray(observations) || !observations.length) throw new Error(`在已收录的 ${manifest.totalProjects} 个工程中，没有找到「${raw}」。请检查 owner/name 是否完整。`);
-      $('#page-loading').hidden = true;
-      $('#repo-content').hidden = false;
-      setText('#crumb-repo', `${project.owner}/${project.name}`);
-      setText('#repo-owner', project.owner);
-      setText('#repo-name', project.name);
-      document.title = `${project.owner}/${project.name} · 项目档案 · 热榜日报`;
-      const descEl = $('#repo-desc');
-      const zhEl = $('#repo-desc-zh');
-      const zh = introZh(intros, project.key);
-      if (zhEl) {
-        zhEl.hidden = !zh;
-        zhEl.textContent = zh;
+    const key = raw.toLowerCase();
+    let view;
+    try {
+      view = await fetchJSON('data/views/repo/' + key.replace(/\//g, '__') + '.json');
+    } catch (error) {
+      if (error && /HTTP 404/.test(error.message || '')) {
+        throw new Error('在已收录的工程中，没有找到「' + raw + '」。请检查 owner/name 是否完整。');
       }
-      if (project.description) {
-        descEl.innerHTML = originalIntro(project.description);
-        descEl.classList.remove('no-desc');
-      } else if (zh) {
-        descEl.hidden = true;
-      } else {
-        descEl.textContent = '这个项目暂时没有填写简介。';
-        descEl.classList.add('no-desc');
-      }
-      $('#repo-lang').innerHTML = `<i style="--lang-color:${langColor(project.language)}" aria-hidden="true"></i>${esc(project.language || '未标注')}`;
-      $('#repo-source-badge').className = `badge badge-neutral`;
-      $('#repo-source-badge').textContent = `最近来源：${sourceMeta(project.latestSource).label}`;
-      const external = $('#repo-external');
-      external.href = project.url;
-      setText('#repo-stars-latest', formatNumber(project.starsLatest));
-      setText('#repo-stars-date', formatDateCN(project.starsLatestDate));
-      setText('#repo-first', formatShort(project.firstSeen));
-      setText('#repo-last', formatShort(project.lastSeen));
-      setText('#repo-last-sub', formatDateCN(project.lastSeen, true));
-      setText('#repo-appearances', `${project.appearances} 次`);
-      const firstDeltaEl = $('#repo-delta-first');
-      firstDeltaEl.textContent = formatSigned(project.deltaSinceFirst);
-      firstDeltaEl.className = `metric-value ${project.deltaSinceFirst > 0 ? 'positive' : project.deltaSinceFirst < 0 ? 'negative' : ''}`;
-      setText('#repo-delta-first-sub', `从 ${formatNumber(project.starsAtFirst)} 到 ${formatNumber(project.starsLatest)} · 相隔 ${project.elapsedDays == null && project.appearances === 1 ? 0 : Math.round((parseDay(project.lastSeen) - parseDay(project.firstSeen)) / 86400000)} 天`);
-      const prevEl = $('#repo-delta-prev');
-      if (project.deltaSincePrevious == null) {
-        prevEl.textContent = '—';
-        prevEl.className = 'metric-value';
-        setText('#repo-delta-prev-sub', '仅一次观测，暂无上次可比较');
-      } else {
-        prevEl.textContent = formatSigned(project.deltaSincePrevious);
-        prevEl.className = `metric-value ${project.deltaSincePrevious > 0 ? 'positive' : project.deltaSincePrevious < 0 ? 'negative' : ''}`;
-        setText('#repo-delta-prev-sub', `上次观测 ${formatShort(project.starsPreviousDate)} · 相隔 ${project.elapsedDays} 天 · 日均 ${formatSigned(project.avgDailyDelta)}`);
-      }
-      setText('#repo-best-today', `+${formatNumber(project.bestStarsToday)}`);
-      setText('#repo-best-today-sub', `发生在 ${formatDateCN(project.bestStarsTodayDate)} 的上榜`);
-      renderRepoCompare(project, observations);
-      renderRepoChart(project, observations);
-      renderRepoHistory(project, observations);
-      return project;
-    });
-  }
-
-  /* ------------------------------------------------------------- changes */
-
-  function initChanges() {
-    const params = new URLSearchParams(location.search);
-    return fetchJSON('data/manifest.json').then((manifest) => {
-      const requested = params.get('date');
-      const dates = manifest.dates.map((item) => item.date);
-      const date = requested || manifest.lastDate;
-      if (!dates.includes(date)) throw new Error(`没有找到 ${date} 的增量记录。它可能尚未收录；可以切换到其他日期查看。`);
-      return Promise.all([fetchJSON(`data/projects/changes/${date}.json`), fetchJSON(`data/daily/${date}.json`), fetchJSON('data/projects/intros.json').catch(() => ({ projects: {} }))]).then(([changes, day, introsDoc]) => {
-        const intros = (introsDoc && introsDoc.projects) || {};
-        $('#page-loading').hidden = true;
-        $('#changes-content').hidden = false;
-        if (!requested) {
-          try { history.replaceState(null, '', `?date=${encodeURIComponent(date)}`); } catch (error) { /* file mode */ }
-        }
-        const summary = changes.summary;
-        const index = dates.indexOf(date);
-        const prev = index > 0 ? dates[index - 1] : null;
-        const next = index < dates.length - 1 ? dates[index + 1] : null;
-        setText('#crumb-date', formatDateCN(date));
-        setText('#changes-date-label', formatDateCN(date));
-        document.title = `${formatDateCN(date)}工程变化 · 热榜日报`;
-        setText('#changes-lead', changes.comparedWith
-          ? `把 ${formatDateCN(changes.comparedWith)} 的整合总表翻到 ${formatDateCN(date)} 这一页：今天 ${summary.todayOnList} 个项目上榜，其中 ${summary.newProjects} 个是历史首次出现，${summary.updatedProjects} 个是再次上榜并更新；其余 ${summary.unchangedProjects} 个既有项目今天没上榜，继续保留各自最近一次观测值。`
-          : `这是目前最早的一条整合记录，没有上一版可以比较。当天上榜的 ${summary.newProjects} 个工程全部被记为首次上榜，后续每一天都会和前一天对齐比较。`);
-        $('#changes-badges').innerHTML = sourceBadge(day.source) + `<span class="badge badge-neutral">对比基准：${changes.comparedWith ? esc(formatDateCN(changes.comparedWith)) : '空白起点'}</span><span class="badge badge-neutral">总表工程数 ${summary.trackedAfter}</span>`;
-        const prevLink = $('#changes-prev'), nextLink = $('#changes-next');
-        prevLink.href = prev ? `changes.html?date=${prev}` : '#';
-        prevLink.setAttribute('aria-disabled', prev ? 'false' : 'true');
-        nextLink.href = next ? `changes.html?date=${next}` : '#';
-        nextLink.setAttribute('aria-disabled', next ? 'false' : 'true');
-        const select = $('#changes-select');
-        select.innerHTML = dates.slice().reverse().map((d) => `<option value="${d}"${d === date ? ' selected' : ''}>${formatDateCN(d)}</option>`).join('');
-        select.addEventListener('change', () => { location.href = `changes.html?date=${select.value}`; });
-        setText('#changes-position', `第 ${index + 1} 天 / 共 ${dates.length} 天`);
-        setText('#changes-new-count', `${summary.newProjects} 个`);
-        setText('#changes-updated-count', `${summary.updatedProjects} 个`);
-        const netEl = $('#changes-net-delta');
-        netEl.textContent = formatSigned(summary.updatedNetDelta);
-        netEl.className = `mini-stat-value ${summary.updatedNetDelta > 0 ? 'positive' : summary.updatedNetDelta < 0 ? 'negative' : ''}`;
-        setText('#changes-unchanged', formatNumber(summary.unchangedProjects));
-        setText('#new-count-badge', `${changes.newProjects.length} 个`);
-        setText('#updated-count-badge', `${changes.updatedProjects.length} 个`);
-        setText('#new-desc', changes.comparedWith ? `在 ${formatDateCN(changes.comparedWith)} 及更早的历史记录中从未出现过。` : '这是目前最早的收录日期，所以当天所有上榜项目都是新发现。');
-        const newList = $('#new-list');
-        if (!changes.newProjects.length) {
-          newList.innerHTML = `<div class="empty-state"><strong>今天没有全新的工程</strong>当天上榜的每一个项目，都曾在更早的榜单里留下过记录。这通常说明热榜更多是老朋友重新回到聚光灯下。</div>`;
-        } else {
-          newList.innerHTML = changes.newProjects.map((item) => {
-            const zh = introZh(intros, item.key);
-            const en = item.description || '';
-            const zhHtml = zh ? `<p class="change-card-desc change-card-desc-zh">${esc(zh)}</p>` : '';
-            const enHtml = en ? `<p class="change-card-desc change-card-desc-en${zh ? '' : ' no-desc'}" lang="en">${zh ? originalIntro(en) : esc(en)}</p>` : '';
-            return `<article class="change-card">
-            <div class="change-card-top"><a class="repo-link" href="${repoLink(item.key, item.owner, item.name)}">${repoNameSpan(item.owner, item.name)}</a>${langPill(item.language, true)}</div>
-            ${zhHtml}${enHtml || (zh ? '' : '<p class="change-card-desc no-desc">这个项目暂时没有填写简介。</p>')}
-            <div class="change-card-stats">
-              <div><span>最近观测 Star</span><strong>${formatNumber(item.starsLatest)}</strong></div>
-              <div><span>当日新增 Star</span><strong class="gain">${item.starsToday > 0 ? '+' + formatNumber(item.starsToday) : '0'}</strong></div>
-              <div><span>来源顺位</span><strong>#${item.order}</strong></div>
-              <div><span>首次上榜</span><strong>${formatShort(date)}</strong></div>
-            </div>
-          </article>`;
-          }).join('');
-        }
-        const updatedList = $('#updated-list');
-        if (!changes.updatedProjects.length) {
-          updatedList.innerHTML = `<div class="empty-state"><strong>暂无“再次上榜”的项目</strong>${changes.comparedWith ? '这一天的上榜项目都是首次出现，没有可以和历史比较的旧项目。' : '这是第一份观测记录，下一次更新后这里就会出现老项目相对上次观测的 Star 变化。'}</div>`;
-        } else {
-          updatedList.innerHTML = changes.updatedProjects.map((item) => {
-            const zh = introZh(intros, item.key);
-            const en = item.description || '';
-            const zhHtml = zh ? `<p class="updated-desc updated-desc-zh">${esc(zh)}</p>` : '';
-            const enHtml = en ? `<p class="updated-desc updated-desc-en${zh ? '' : ' no-desc'}" lang="en">${zh ? originalIntro(en) : esc(en)}</p>` : '';
-            return `<article class="updated-card">
-            <div class="updated-main">
-              <div class="updated-title-row"><a class="repo-link" href="${repoLink(item.key, item.owner, item.name)}">${repoNameSpan(item.owner, item.name)}</a>${langPill(item.language, true)}<span class="today-chip">今日新增 ${formatSigned(item.starsToday)}</span></div>
-              ${zhHtml}${enHtml || (zh ? '' : '<p class="updated-desc no-desc">这个项目暂时没有填写简介。</p>')}
-            </div>
-            <div class="updated-path">
-              <div class="path-node"><span>上次观测 · ${formatShort(item.starsPreviousDate)}</span><strong>${formatNumber(item.starsAtPrevious)} Star</strong></div>
-              <span class="path-arrow" aria-hidden="true">→</span>
-              <div class="path-node latest"><span>本次观测 · ${formatShort(date)}</span><strong>${formatNumber(item.starsLatest)} Star</strong></div>
-            </div>
-            <div class="updated-delta"><strong class="${item.deltaSincePrevious < 0 ? 'negative' : ''}">${formatSigned(item.deltaSincePrevious)}</strong><small>${item.elapsedDays > 1 ? `相隔 ${item.elapsedDays} 天，跨期变化` : '相对上次观测'} · 第 ${item.appearances} 次上榜</small></div>
-          </article>`;
-          }).join('');
-        }
-      });
-    });
+      throw error;
+    }
+    const project = view.project;
+    const observations = view.series || [];
+    const intro = view.intro || {};
+    const zh = (intro.zh || '').trim();
+    $('#page-loading').hidden = true;
+    $('#repo-content').hidden = false;
+    setText('#crumb-repo', project.owner + '/' + project.name);
+    setText('#repo-owner', project.owner);
+    setText('#repo-name', project.name);
+    document.title = project.owner + '/' + project.name + ' · 项目档案 · 热榜日报';
+    const descEl = $('#repo-desc');
+    const zhEl = $('#repo-desc-zh');
+    if (zhEl) {
+      zhEl.hidden = !zh;
+      zhEl.textContent = zh;
+    }
+    if (project.description) {
+      descEl.hidden = false;
+      descEl.innerHTML = originalIntro(project.description);
+      descEl.classList.remove('no-desc');
+    } else if (zh) {
+      descEl.hidden = true;
+    } else {
+      descEl.hidden = false;
+      descEl.textContent = '这个项目暂时没有填写简介。';
+      descEl.classList.add('no-desc');
+    }
+    $('#repo-lang').innerHTML = '<i style="--lang-color:' + langColor(project.language) + '" aria-hidden="true"></i>' + esc(project.language || '未标注');
+    const sourceBadgeEl = $('#repo-source-badge');
+    sourceBadgeEl.className = 'badge badge-neutral';
+    sourceBadgeEl.textContent = '最近来源：' + sourceMeta(project.latestSource).label;
+    const external = $('#repo-external');
+    external.href = project.url;
+    setText('#repo-stars-latest', formatNumber(project.starsLatest));
+    setText('#repo-stars-date', formatDateCN(project.starsLatestDate));
+    setText('#repo-first', formatShort(project.firstSeen));
+    setText('#repo-last', formatShort(project.lastSeen));
+    setText('#repo-last-sub', formatDateCN(project.lastSeen, true));
+    setText('#repo-appearances', project.appearances + ' 次');
+    const firstDeltaEl = $('#repo-delta-first');
+    firstDeltaEl.textContent = formatSigned(project.deltaSinceFirst);
+    firstDeltaEl.className = 'metric-value ' + (project.deltaSinceFirst > 0 ? 'positive' : project.deltaSinceFirst < 0 ? 'negative' : '');
+    setText('#repo-delta-first-sub', '从 ' + formatNumber(project.starsAtFirst) + ' 到 ' + formatNumber(project.starsLatest) + ' · 相隔 ' + (project.elapsedDays == null && project.appearances === 1 ? 0 : Math.round((parseDay(project.lastSeen) - parseDay(project.firstSeen)) / 86400000)) + ' 天');
+    const prevEl = $('#repo-delta-prev');
+    if (project.deltaSincePrevious == null) {
+      prevEl.textContent = '—';
+      prevEl.className = 'metric-value';
+      setText('#repo-delta-prev-sub', '仅一次观测，暂无上次可比较');
+    } else {
+      prevEl.textContent = formatSigned(project.deltaSincePrevious);
+      prevEl.className = 'metric-value ' + (project.deltaSincePrevious > 0 ? 'positive' : project.deltaSincePrevious < 0 ? 'negative' : '');
+      setText('#repo-delta-prev-sub', '上次观测 ' + formatShort(project.starsPreviousDate) + ' · 相隔 ' + project.elapsedDays + ' 天 · 日均 ' + formatSigned(project.avgDailyDelta));
+    }
+    setText('#repo-best-today', '+' + formatNumber(project.bestStarsToday));
+    setText('#repo-best-today-sub', '发生在 ' + formatDateCN(project.bestStarsTodayDate) + ' 的上榜');
+    renderRepoCompare(project, observations);
+    renderRepoChart(project, observations);
+    renderRepoHistory(project, observations);
+    return project;
   }
 
   /* --------------------------------------------------------------- routing */
@@ -908,7 +1073,6 @@
       if (page === 'home') await initHome();
       else if (page === 'day') await initDay();
       else if (page === 'repo') await initRepo();
-      else if (page === 'changes') await initChanges();
       if (page === 'home' && location.hash) {
         // Static pages render data asynchronously; re-apply cross-page fragment links after layout exists.
         requestAnimationFrame(() => {
@@ -918,7 +1082,7 @@
       }
     } catch (error) {
       const loading = $('#page-loading');
-      const content = $('#day-content, #repo-content, #changes-content');
+      const content = $('#day-content, #repo-content');
       const panel = $('#page-error');
       if (loading) loading.hidden = true;
       if (content) content.hidden = true;

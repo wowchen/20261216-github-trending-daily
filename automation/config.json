@@ -3,6 +3,9 @@
   "timezone": "Asia/Shanghai",
   "timezoneOffsetMinutes": 480,
   "deviceId": "",
+  "site": {
+    "baseUrl": "https://wowchen.github.io/20261216-github-trending-daily"
+  },
   "direct": {
     "url": "https://github.com/trending?since=daily",
     "timeoutSeconds": 30,

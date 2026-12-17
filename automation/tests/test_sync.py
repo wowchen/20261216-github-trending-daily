@@ -197,6 +197,11 @@ class FirstRunAndIdempotencyTests(SyncTestCase):
         self.assertEqual(json.loads(self.remote_file(f"data/daily/{TODAY}.json"))["source"], SOURCE_DIRECT)
         self.assertEqual(json.loads(self.remote_file(f"data/daily/{D1}.json"))["source"], SOURCE_ARCHIVE)
         manifest = self.load_manifest(self.mac)
+        # Page views and static pages are published atomically with the facts.
+        self.assertEqual(json.loads(self.remote_file("data/views/home.json"))["day"]["date"], TODAY)
+        self.assertIn("Alpha", self.remote_file("p/alpha/a/index.html"))
+        self.assertIn("完整榜单", self.remote_file(f"d/{TODAY}/index.html"))
+        self.assertIn("<urlset", self.remote_file("sitemap.xml"))
         self.assertEqual(manifest["sourceCounts"], {SOURCE_DIRECT: 1, SOURCE_ARCHIVE: 3})
         self.assertEqual(manifest["aggregate"]["latestNewProjects"], 1)
         self.assertEqual(manifest["aggregate"]["latestUpdatedProjects"], 2)

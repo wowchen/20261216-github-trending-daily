@@ -1,10 +1,10 @@
 # GitHub 每日热榜自动同步
 
-这是 `20261216-github-trending-daily` 工程自带的本地 DSH 插件（Host + Client）。它把工程里的双机同步脚本接到 DSH 的生命周期上：**不创建定时任务、不新建会话**；默认不调用模型，只有在本机显式启用中文介绍自动补全（`.state/intro-config.json`）时，才会为缺少中文介绍的项目调用模型 HTTP 接口。
+这是 `20261216-github-trending-daily` 工程自带的本地 DSH 插件（Host + Client）。它把工程里的双机同步脚本接到 DSH 的生命周期上：**不创建定时任务、不新建会话**；默认不调用模型，只有在本机显式启用中文介绍自动补全（`.state/intro-config.json`）时，才会为缺少或过期中文介绍的项目调用模型 HTTP 接口；补全发生在榜单数据推送之后，失败不影响榜单。
 
 ## English summary
 
-`@local/dsh-github-trending-daily` connects the repository's cross-machine sync script to DSH lifecycle events. On DSH startup, system wake, or window reactivation it asks the Host to check the shared Git repository in the background. If today's snapshot is already published by another machine, it only pulls it. Otherwise one machine claims the day, collects GitHub Trending, backfills historical gaps, recomputes deduplicated project statistics, and publishes. Status is in `<repo>/.state/plugin-status.json` and detailed logs are in `<repo>/.logs/automation.log`. No chat is started and the plugin stores no token. By default no model is called; if the local, ignored `.state/intro-config.json` enables Chinese-intro auto-enrichment, the sync process may call a configured OpenAI-compatible model endpoint only for projects missing an intro (failures never block the snapshot sync). This README's detailed configuration notes below are in Chinese.
+`@local/dsh-github-trending-daily` connects the repository's cross-machine sync script to DSH lifecycle events. On DSH startup, system wake, or window reactivation it asks the Host to check the shared Git repository in the background. If today's snapshot is already published by another machine, it only pulls it. Otherwise one machine claims the day, collects GitHub Trending, backfills historical gaps, recomputes deduplicated project statistics, and publishes. Status is in `<repo>/.state/plugin-status.json` and detailed logs are in `<repo>/.logs/automation.log`. No chat is started and the plugin stores no token. By default no model is called; if the local, ignored `.state/intro-config.json` enables Chinese-intro auto-enrichment, the sync process may call a configured OpenAI-compatible model endpoint only for projects with missing or stale intros, after the snapshot has been pushed (failures never block the snapshot sync). This README's detailed configuration notes below are in Chinese.
 
 ## 触发时机
 
@@ -19,7 +19,7 @@
 
 ## 后台做什么
 
-Host 启动 `automation/run.py sync --trigger <reason> --json`，以 `.state/plugin-status.json` 写入每次运行的触发原因、退出码、耗时、结果状态与最近成功记录。脚本按「先看远端 main 有没有今天的数据」执行双机协作：已有就快进拉取、不访问 GitHub；没有就通过 Git 认领分支竞争当天采集权，从 GitHub Trending 直采当天、补齐历史缺口、从全部日数据重算统计并推送。无论只拉取、等待对端、发布、部分成功还是失败，运行摘要都会更新在状态文件中，详细分支记录追加到 `.logs/automation.log`。若本机存在启用的 `.state/intro-config.json`，同步在发布或拉取后还会为缺失项目补全中文介绍（每次最多 `maxPerRun` 条），结果记在摘要的 `intros` 字段；该步骤失败只记 warning，不影响榜单同步。完整口径见工程根目录的 README。
+Host 启动 `automation/run.py sync --trigger <reason> --json`，以 `.state/plugin-status.json` 写入每次运行的触发原因、退出码、耗时、结果状态与最近成功记录。脚本按「先看远端 main 有没有今天的数据」执行双机协作：已有就快进拉取、不访问 GitHub；没有就通过 Git 认领分支竞争当天采集权，从 GitHub Trending 直采当天、补齐历史缺口、从全部日数据重算统计并推送。无论只拉取、等待对端、发布、部分成功还是失败，运行摘要都会更新在状态文件中，详细分支记录追加到 `.logs/automation.log`。若本机存在启用的 `.state/intro-config.json`，同步会先生成并提交页面视图 `data/views/`、静态项目/日期页、Feed 与导出，把当日榜单推送上线；之后才为缺失、描述已变化或超龄（`refreshAfterDays` 默认 90 天）的项目补全中文介绍并追加独立提交（每次最多 `maxPerRun` 条），结果记在摘要的 `intros` 字段；该步骤失败只记 warning，不影响榜单同步。完整口径见工程根目录的 README。
 
 ## 配置（可选）
 

@@ -3551,3 +3551,25 @@ code {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------------------------------------------------- archive tabs (merged date page) */
+.archive-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 22px;
+}
+.archive-tab {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.archive-tab:hover { color: var(--ink); border-color: var(--line-strong); }
+.archive-tab.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (max-width: 680px) { .archive-tabs { margin-bottom: 16px; } .archive-tab { flex: 1; text-align: center; } }

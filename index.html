@@ -25,7 +25,7 @@
         <a href="#today" aria-current="page">今日热榜</a>
         <a href="day.html">每日详情</a>
         <a href="#all-projects">工程图谱</a>
-        <a href="changes.html">增量记录</a>
+        <a href="day.html#changes">增量记录</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
         <svg class="theme-icon sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M7 17l-1.5 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -70,8 +70,8 @@
         <div><p class="stat-label">今日新增 Star 合计</p><p class="stat-value" id="stat-today-stars">—</p><p class="stat-sub">当日榜单口径 · 非累计值</p></div>
       </article>
       <article class="stat-card">
-        <span class="stat-icon icon-green" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21"><path d="M4 16.5 9.5 11l4 4L20 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 8h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <div><p class="stat-label">今日领涨</p><p class="stat-value stat-value-small" id="stat-top-gain">—</p><p class="stat-sub" id="stat-top-gain-sub">—</p></div>
+        <span class="stat-icon icon-green" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <div><p class="stat-label">今日首次上榜</p><p class="stat-value" id="stat-new-projects">—</p><p class="stat-sub">历史记录里从未出现</p></div>
       </article>
       <article class="stat-card">
         <span class="stat-icon icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21"><path d="M12 3 3.5 7.4 12 11.8l8.5-4.4L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3.5 12.1 8.5 4.4 8.5-4.4M3.5 16.6 12 21l8.5-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
@@ -111,10 +111,10 @@
           <section class="card insight-card">
             <header class="card-head"><h3>今日速览</h3><p>把一天的信号压缩成几个数字</p></header>
             <dl class="mini-facts">
-              <div><dt>首次上榜工程</dt><dd id="insight-new">—</dd></div>
               <div><dt>再次上榜并更新</dt><dd id="insight-updated">—</dd></div>
               <div><dt>覆盖编程语言</dt><dd id="insight-langs">—</dd></div>
               <div><dt>平均每个项目新增</dt><dd id="insight-avg">—</dd></div>
+              <div><dt>更新项目较上次净增</dt><dd id="insight-net">—</dd></div>
             </dl>
           </section>
         </aside>
@@ -127,16 +127,10 @@
           <div>
             <p class="eyebrow">BEYOND THE DAILY LIST</p>
             <h2 id="overview-title">不只看今天，更看长期轨迹</h2>
-            <p class="section-desc">同一项目无论登榜多少次，在累计视角里只占一行。它历史上榜多少次、Star 相比首次和上次观测增长了多少，都在这里持续更新。</p>
+            <p class="section-desc">同一项目无论登榜多少次，在累计视角里只占一行。这里只看长期走势与最新变化；累计统计与导出数据在工程图谱和页脚。</p>
           </div>
         </header>
-        <div class="agg-grid">
-          <article class="agg-card agg-card-main"><p class="agg-label">历史累计独立工程</p><p class="agg-value" id="agg-projects">—</p><p class="agg-sub" id="agg-projects-sub">—</p></article>
-          <article class="agg-card"><p class="agg-label">最近观测 Star 合计</p><p class="agg-value" id="agg-stars">—</p><p class="agg-sub">各项目最新上榜观测值之和</p></article>
-          <article class="agg-card"><p class="agg-label">今日首次上榜工程</p><p class="agg-value" id="agg-new">—</p><p class="agg-sub">历史上没有出现过的全新面孔</p></article>
-          <article class="agg-card"><p class="agg-label">今日再次上榜并更新</p><p class="agg-value" id="agg-updated">—</p><p class="agg-sub" id="agg-updated-sub">—</p></article>
-        </div>
-        <div class="notice"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5V17M12 7.1v.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p><strong>口径说明：</strong>榜单只能记录项目上榜时的 Star。因此「最近观测 Star」取该项目<strong>最近一次上榜时</strong>的数值；今天没上榜的项目保留上次观测值，并非实时 Star。项目按规范化后的 <code>owner/name</code> 去重，原始每日榜单完整保留。</p><a class="text-link" id="latest-changes-link" href="changes.html">查看今日增量 →</a></div>
+        <div class="notice"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5V17M12 7.1v.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p><strong>口径说明：</strong>榜单只能记录项目上榜时的 Star。因此「最近观测 Star」取该项目<strong>最近一次上榜时</strong>的数值；今天没上榜的项目保留上次观测值，并非实时 Star。项目按规范化后的 <code>owner/name</code> 去重，原始每日榜单完整保留。</p><a class="text-link" id="latest-changes-link" href="day.html#changes">查看今日增量 →</a></div>
         <div class="insights-grid">
           <section class="card trend-panel">
             <header class="card-head"><h3>近 30 天热度走势</h3><p>每个柱子是一天：当天榜单所有项目的「当日新增 Star」之和</p></header>
@@ -173,7 +167,7 @@
       <div class="table-shell card">
         <table class="projects-table">
           <thead><tr><th scope="col">工程</th><th scope="col">语言</th><th scope="col" class="num">最近观测 Star</th><th scope="col" class="num">上榜次数</th><th scope="col">首次上榜</th><th scope="col">最近上榜</th><th scope="col" class="num">较上次观测</th></tr></thead>
-          <tbody id="projects-body"><tr><td colspan="7"><div class="loading-state compact"><span class="loader" aria-hidden="true"></span><p>正在整理工程总表…</p></div></td></tr></tbody>
+          <tbody id="projects-body"><tr><td colspan="7"><div class="loading-state compact"><span class="loader" aria-hidden="true"></span><p>滚动到工程图谱时自动加载工程索引…</p></div></td></tr></tbody>
         </table>
       </div>
       <div class="load-more-wrap"><button id="projects-more" class="btn btn-soft" type="button" hidden>显示更多工程</button></div>
@@ -190,11 +184,11 @@
         <p>把每天的 GitHub Trending 保存下来，去重、对齐、比较，用中文重新讲述开源世界正在发生什么。</p>
       </div>
       <div class="footer-col"><h3>数据来源</h3><ul><li><a href="https://github.com/trending?since=daily" target="_blank" rel="noopener noreferrer">GitHub Trending · Daily ↗</a><span>当天榜单直采</span></li><li><a href="https://github.com/furkankoykiran/awesome-trending-repos" target="_blank" rel="noopener noreferrer">awesome-trending-repos ↗</a><span>历史归档来源，MIT 许可</span></li></ul></div>
-      <div class="footer-col"><h3>浏览</h3><ul><li><a href="index.html#today">今日热榜</a></li><li><a href="day.html">每日榜单详情</a></li><li><a href="index.html#all-projects">全部去重工程</a></li><li><a href="changes.html">整合表增量记录</a></li></ul></div>
+      <div class="footer-col"><h3>浏览与订阅</h3><ul><li><a href="index.html#today">今日热榜</a></li><li><a href="day.html">每日榜单详情</a></li><li><a href="index.html#all-projects">全部去重工程</a></li><li><a href="day.html#changes">整合表增量记录</a></li><li><a href="feed.xml">RSS 订阅</a> · <a href="feed.json">JSON Feed</a></li><li><a href="exports/projects.csv">项目 CSV</a> · <a href="exports/projects.ndjson">项目 NDJSON</a></li></ul></div>
       <div class="footer-col"><h3>关于口径</h3><p class="footer-note">全部 Star、Fork 与当日新增均来自榜单观测。界面中文，项目简介保留上游原文。项目统计按小写 <code>owner/name</code> 去重；数据截至 <strong data-site-last-date>—</strong>。</p></div>
     </div>
     <div class="container footer-bottom"><span>开源热榜日报 · 数据自动更新</span><span>不是 GitHub 官方产品 · 仅供观察与研究</span></div>
   </footer>
-  <noscript><div class="noscript-warning">本页面需要启用 JavaScript 才能加载榜单与图表数据。</div></noscript>
+  <noscript><div class="noscript-warning">本页交互视图需要启用 JavaScript；无 JS 时可通过 <a href="sitemap.xml">站点地图</a> 访问全部静态项目页与日期页。</div></noscript>
 </body>
 </html>

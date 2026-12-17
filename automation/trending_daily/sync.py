@@ -19,6 +19,8 @@ from .archive import ArchiveSource
 from .direct import build_direct_selection, fetch_direct_repos
 from .gitrepo import GitCommandError, GitError, GitRepo, is_rejection
 from .intros import INTROS_REL, auto_fill_intros
+from .publish import build_public_artifacts
+from .sitegen import SITE_ROOT_PATHS
 from .models import (
     SOURCE_DIRECT,
     build_daily_document,
@@ -368,7 +370,15 @@ def _publish_intro_enrichment(repo_root: Path, git: GitRepo, result: Dict[str, A
         return
     new_commit = None
     try:
-        new_commit = git.commit_paths([INTROS_REL], "data: add Chinese introductions for trending projects\n")
+        commit_paths = [INTROS_REL]
+        try:
+            _, _, public_changed, _ = build_public_artifacts(repo_root, write=True)
+            commit_paths.extend(public_changed)
+        except Exception as exc:
+            result["warnings"].append("中文介绍已生成，但刷新页面视图失败：" + _describe_exception(exc))
+            log.warning("刷新页面视图失败：%s", _describe_exception(exc))
+        commit_paths = sorted({rel for rel in commit_paths if (repo_root / rel).exists()})
+        new_commit = git.commit_paths(commit_paths, "data: add Chinese introductions and refresh page views\n")
         if new_commit:
             result["commits"].append(new_commit)
         pushed = git.push_main()
@@ -387,6 +397,10 @@ def _publish_intro_enrichment(repo_root: Path, git: GitRepo, result: Dict[str, A
         message = _describe_exception(exc)
         result["warnings"].append("发布中文介绍失败（不影响榜单数据）：" + message)
         log.warning("发布中文介绍失败：%s", message)
+
+
+def _publication_paths(repo_root: Path) -> List[str]:
+    return [rel for rel in SITE_ROOT_PATHS if (repo_root / rel).exists()]
 
 
 def _sync_once(
@@ -567,9 +581,10 @@ def _publish_new_data(
         dailies = load_all_dailies(repo_root)
         derived = compute_derived(dailies)
         changed_files = write_derived(repo_root, derived)
-        if _auto_enrich_intros(repo_root, derived["files"]["data/projects/latest.json"]["projects"], result, log):
-            if INTROS_REL not in changed_files:
-                changed_files.append(INTROS_REL)
+        _, _, public_changed, _ = build_public_artifacts(repo_root, dailies=dailies, derived=derived, write=True)
+        for rel in public_changed:
+            if rel not in changed_files:
+                changed_files.append(rel)
     except Exception as exc:
         result["errors"].append({"stage": "aggregate", "message": _describe_exception(exc)})
         result["status"] = "error"
@@ -601,7 +616,7 @@ def _publish_new_data(
         message_lines.append(f"- direct GitHub Trending snapshot: {result['directCount']} repositories")
     commit_message = "\n".join(message_lines) + "\n"
     try:
-        new_commit = git.commit_paths(["data"], commit_message)
+        new_commit = git.commit_paths(_publication_paths(repo_root), commit_message)
     except Exception as exc:
         result["errors"].append({"stage": "commit", "message": _describe_exception(exc)})
         result["status"] = "error"
@@ -623,6 +638,7 @@ def _publish_new_data(
             parts.append("今日直采未成功，已发布可用的历史数据")
         result["message"] = "，".join(parts)
         log.info("发布成功 commit=%s %s", (new_commit or "")[:12], result["message"])
+        _publish_intro_enrichment(repo_root, git, result, log)
         return result
 
     # Push failed or lost a race. Inspect the authoritative remote.
@@ -639,6 +655,7 @@ def _publish_new_data(
             )
             result["commits"] = []
             result["directFetched"] = False
+            _publish_intro_enrichment(repo_root, git, result, log)
             return result
         if not git.is_ancestor(new_commit or "HEAD", remote_sha):
             # Remote advanced in another file (e.g. a concurrent historical backfill). Retry from new base.
@@ -649,6 +666,7 @@ def _publish_new_data(
         result["ok"] = direct_ok and not result["errors"]
         result["status"] = "published" if result["ok"] else "partial"
         result["message"] = "远端已包含本次提交（推送响应异常）"
+        _publish_intro_enrichment(repo_root, git, result, log)
         return result
     except Exception as exc:
         # Leave no unpushed local commit blocking the next trigger; regenerate from facts next time.

@@ -105,6 +105,39 @@ def write_json_if_changed(path: Path, value: Any) -> bool:
     return True
 
 
+def compact_json(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def write_text_if_changed(path: Path, text: str) -> bool:
+    """Atomically write UTF-8 text; return True only when bytes changed."""
+    data = text.encode("utf-8")
+    path = Path(path)
+    try:
+        if path.read_bytes() == data:
+            return False
+    except FileNotFoundError:
+        pass
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_name, path)
+    finally:
+        try:
+            os.unlink(tmp_name)
+        except FileNotFoundError:
+            pass
+    return True
+
+
+def write_compact_json_if_changed(path: Path, value: Any) -> bool:
+    return write_text_if_changed(path, compact_json(value))
+
+
 def write_json_exclusive(path: Path, value: Any) -> bool:
     """Create an immutable JSON file. Never overwrites; returns False if present."""
     path = Path(path)

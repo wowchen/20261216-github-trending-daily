@@ -20,7 +20,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from .util import DataValidationError, iso_utc, read_json, sha256_text, write_json_if_changed
+from .util import DataValidationError, iso_utc, parse_datetime, read_json, sha256_text, write_json_if_changed
 
 INTROS_REL = "data/projects/intros.json"
 INTRO_SCHEMA_VERSION = 1
@@ -119,6 +119,34 @@ def missing_project_keys(registry: Dict[str, Any], projects: List[Dict[str, Any]
         if not entry or validate_intro_entry(key, entry):
             out.append(key)
     return out
+
+
+def intro_is_stale(
+    entry: Any,
+    project: Dict[str, Any],
+    *,
+    now: Optional[str] = None,
+    max_age_days: Optional[int] = None,
+) -> bool:
+    """True when an existing intro no longer matches the description or exceeded max_age_days."""
+    key = str(project.get("key") or "")
+    if not isinstance(entry, dict) or validate_intro_entry(key, entry):
+        return True
+    description = str(project.get("description") or "").strip()
+    expected_hash = sha256_text(description)
+    if str(entry.get("descriptionSha256") or "") != expected_hash:
+        return True
+    if max_age_days is not None and max_age_days > 0:
+        generated = entry.get("generatedAt")
+        if not generated:
+            return True
+        try:
+            age_days = (parse_datetime(now or iso_utc()) - parse_datetime(str(generated))).total_seconds() / 86400.0
+        except Exception:
+            return True
+        if age_days >= max_age_days:
+            return True
+    return False
 
 
 def clean_readme(text: str, limit: int = DEFAULT_MAX_README_CHARS) -> str:
@@ -435,6 +463,7 @@ def generate_one(
     settings: Dict[str, Any],
     cache_dir: Optional[Path],
     token: str,
+    refresh_source: bool = False,
 ) -> Tuple[str, Dict[str, Any]]:
     key = str(project.get("key") or "").lower()
     source = load_project_source(
@@ -442,7 +471,7 @@ def generate_one(
         cache_dir,
         token=token,
         timeout=float(settings.get("readmeTimeoutSeconds") or 25),
-        refresh=bool(settings.get("refreshReadme")),
+        refresh=bool(refresh_source or settings.get("refreshReadme")),
     )
     readme = source.get("readme")
     readme_text = clean_readme(readme["text"], int(settings.get("maxReadmeChars") or DEFAULT_MAX_README_CHARS)) if readme else ""
@@ -500,6 +529,8 @@ def generate_intros(
     workers: int = 4,
     limit: Optional[int] = None,
     refresh: bool = False,
+    refresh_stale: bool = False,
+    max_age_days: Optional[int] = None,
     keys: Optional[List[str]] = None,
     cache_dir: Optional[Path] = None,
     logger: Optional[Any] = None,
@@ -517,14 +548,18 @@ def generate_intros(
     key_filter = {str(k).strip().lower() for k in keys} if keys else None
     if key_filter:
         projects = [p for p in projects if str(p.get("key", "")).lower() in key_filter]
-    targets: List[Dict[str, Any]] = []
+    targets: List[Tuple[Dict[str, Any], bool]] = []
     for project in projects:
         key = str(project.get("key") or "").lower()
         if key_filter is not None and key not in key_filter:
             continue
         existing = entries.get(key)
-        if refresh or not existing or validate_intro_entry(key, existing):
-            targets.append(project)
+        if refresh:
+            targets.append((project, True))
+        elif not existing or validate_intro_entry(key, existing):
+            targets.append((project, False))
+        elif refresh_stale and intro_is_stale(existing, project, max_age_days=max_age_days):
+            targets.append((project, True))
     total_targets = len(targets)
     if limit is not None and limit >= 0:
         targets = targets[: int(limit)]
@@ -551,8 +586,8 @@ def generate_intros(
     log("开始生成中文介绍：待生成 %d 个，计划本次处理 %d 个，并发 %d" % (total_targets, len(targets), max_workers))
     futures: Dict[Any, Dict[str, Any]] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
-        for project in targets:
-            future = pool.submit(generate_one, project, settings, cache_path, token)
+        for project, refresh_source in targets:
+            future = pool.submit(generate_one, project, settings, cache_path, token, refresh_source)
             futures[future] = project
         for future in concurrent.futures.as_completed(futures):
             project = futures[future]
@@ -628,6 +663,8 @@ def auto_fill_intros(
             workers=int(settings.get("workers") or 4),
             limit=effective_limit,
             refresh=False,
+            refresh_stale=True,
+            max_age_days=int(settings.get("refreshAfterDays") or 90),
             cache_dir=None,
             logger=logger,
             save_every=int(settings.get("saveEvery") or 10),
