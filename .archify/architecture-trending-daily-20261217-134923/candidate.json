@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "热榜日报 · 同步发布主链路",
+    "subtitle": "DSH 插件触发 Python 同步；Git 认领协调双机；不可变日事实驱动全量重建与静态发布",
+    "locale": "zh-CN",
+    "output": ".archify/architecture-trending-daily-20261217-134923/trending-daily.archify.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/wowchen/20261216-github-trending-daily.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "34990d9d1d5ec9383a992b0e15162aa2cb112fba"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "DSH Client 事件面",
+      "sublabel": "focus / visible / online → RPC",
+      "tag": "RENDERER",
+      "sources": [
+        {"path": "plugin/client.js", "line": 7, "end_line": 67}
+      ]
+    },
+    {
+      "id": "host",
+      "type": "backend",
+      "label": "DSH Host 调度器",
+      "sublabel": "SyncCoordinator · spawn",
+      "tag": "DSH HOST",
+      "sources": [
+        {"path": "plugin/index.js", "line": 234, "end_line": 287},
+        {"path": "plugin/coordinator.js", "line": 27, "end_line": 101}
+      ]
+    },
+    {
+      "id": "sync",
+      "type": "backend",
+      "label": "sync_repository()",
+      "sublabel": "LocalLock · Git 认领 · 发布",
+      "tag": "PYTHON",
+      "sources": [
+        {"path": "automation/trending_daily/sync.py", "line": 683, "end_line": 760},
+        {"path": "automation/trending_daily/sync.py", "line": 406, "end_line": 497},
+        {"path": "automation/trending_daily/sync.py", "line": 500, "end_line": 680}
+      ]
+    },
+    {
+      "id": "origin",
+      "type": "external",
+      "label": "GitHub origin/main",
+      "sublabel": "claims/YYYY-MM-DD · lease 300s",
+      "tag": "GIT REMOTE",
+      "sources": [
+        {"path": "automation/trending_daily/gitrepo.py", "line": 77, "end_line": 122},
+        {"path": "automation/trending_daily/gitrepo.py", "line": 141, "end_line": 174}
+      ]
+    },
+    {
+      "id": "trending",
+      "type": "external",
+      "label": "GitHub Trending",
+      "sublabel": "urllib + regex HTML parse",
+      "tag": "TODAY SOURCE",
+      "sources": [
+        {"path": "automation/trending_daily/direct.py", "line": 57, "end_line": 114},
+        {"path": "automation/trending_daily/direct.py", "line": 117, "end_line": 159}
+      ]
+    },
+    {
+      "id": "archive",
+      "type": "external",
+      "label": "awesome-trending-repos",
+      "sublabel": "shallow mirror · final snapshots",
+      "tag": "HISTORY SOURCE",
+      "sources": [
+        {"path": "automation/trending_daily/archive.py", "line": 46, "end_line": 87},
+        {"path": "automation/trending_daily/archive.py", "line": 115, "end_line": 155}
+      ]
+    },
+    {
+      "id": "facts",
+      "type": "database",
+      "label": "不可变日事实",
+      "sublabel": "data/daily/YYYY-MM-DD.json",
+      "tag": "SOURCE OF TRUTH",
+      "sources": [
+        {"path": "automation/trending_daily/models.py", "line": 103, "end_line": 130},
+        {"path": "automation/trending_daily/util.py", "line": 141, "end_line": 155},
+        {"path": "automation/trending_daily/sync.py", "line": 530, "end_line": 568}
+      ]
+    },
+    {
+      "id": "aggregate",
+      "type": "backend",
+      "label": "compute_derived()",
+      "sublabel": "latest · series · changes · manifest",
+      "tag": "PURE REBUILD",
+      "sources": [
+        {"path": "automation/trending_daily/aggregate.py", "line": 58, "end_line": 159},
+        {"path": "automation/trending_daily/aggregate.py", "line": 168, "end_line": 326}
+      ]
+    },
+    {
+      "id": "publish",
+      "type": "backend",
+      "label": "build_public_artifacts()",
+      "sublabel": "views + static pages + feeds",
+      "tag": "DETERMINISTIC",
+      "sources": [
+        {"path": "automation/trending_daily/publish.py", "line": 12, "end_line": 33},
+        {"path": "automation/trending_daily/views.py", "line": 51, "end_line": 199},
+        {"path": "automation/trending_daily/sitegen.py", "line": 698, "end_line": 717}
+      ]
+    },
+    {
+      "id": "pages",
+      "type": "cloud",
+      "label": "GitHub Pages",
+      "sublabel": "main 根目录静态发布",
+      "tag": "STATIC HOST",
+      "sources": [
+        {"path": "README.md", "line": 177, "end_line": 187}
+      ]
+    },
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "浏览器原生前端",
+      "sublabel": "home.json / 分片 / 静态页",
+      "tag": "NO BUILD",
+      "sources": [
+        {"path": "assets/app.js", "line": 597, "end_line": 650},
+        {"path": "assets/app.js", "line": 511, "end_line": 553}
+      ]
+    },
+    {
+      "id": "intros",
+      "type": "backend",
+      "label": "intros.py 中文介绍补全",
+      "sublabel": "README + LLM → intros.json",
+      "tag": "OPTIONAL",
+      "sources": [
+        {"path": "automation/trending_daily/sync.py", "line": 337, "end_line": 399},
+        {"path": "automation/trending_daily/intros.py", "line": 461, "end_line": 512},
+        {"path": "automation/trending_daily/intros.py", "line": 626, "end_line": 642}
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "external",
+      "label": "兼容 OpenAI 的模型接口",
+      "sublabel": "POST /chat/completions",
+      "tag": "OPTIONAL LLM",
+      "sources": [
+        {"path": "automation/trending_daily/intros.py", "line": 245, "end_line": 315}
+      ]
+    }
+  ],
+  "connections": [
+    {"from": "client", "to": "host", "label": "RPC trigger"},
+    {"from": "host", "to": "sync", "label": "spawn sync CLI"},
+    {"from": "sync", "to": "origin", "label": "fetch / claim / push"},
+    {"from": "sync", "to": "trending", "label": "GET /trending"},
+    {"from": "sync", "to": "archive", "label": "backfill history"},
+    {"from": "sync", "to": "facts", "label": "write exclusive", "variant": "emphasis"},
+    {"from": "facts", "to": "aggregate", "label": "read all dailies"},
+    {"from": "aggregate", "to": "publish", "label": "derived tables"},
+    {"from": "publish", "to": "pages", "label": "write artifacts"},
+    {"from": "origin", "to": "pages", "label": "main branch deploy"},
+    {"from": "sync", "to": "intros", "label": "post-publish · optional", "variant": "dashed"},
+    {"from": "intros", "to": "llm", "label": "Chat Completions", "variant": "dashed"}
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "单一写入点",
+      "items": [
+        "LocalLock 跨进程互斥，远端 claims/DATE 租约 300s 原子认领",
+        "今日只直采 GitHub Trending；历史仅补严格更早的缺失日期",
+        "日文件只写一次，已存在绝不覆盖；未获认领不直采"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "事实驱动的确定性重建",
+      "items": [
+        "全部派生表、页面视图、静态页、Feed 与导出都从全部日文件重算",
+        "aggregate / publish 只写变更文件，verify 逐字节比对重算结果",
+        "Git push 冲突时远端优先；无变化不产生提交"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "发布后的可选 AI 增强",
+      "items": [
+        "仅本机 .state/intro-config.json 启用时调用兼容 OpenAI 的模型接口",
+        "中文介绍写入 intros.json，不改每日事实与统计口径",
+        "生成或推送失败只记 warning，页面回退英文原简介"
+      ]
+    }
+  ]
+}

@@ -286,6 +286,10 @@ Node 测试共 12 项：Host 调度器的单任务/合并/焦点冷却/失败后
 | 中文介绍自动补全失败 | 模型接口或密钥无效时仅记录 warning，不影响榜单同步；检查 `.state/intro-config.json` 的 `baseUrl`/`model`/`apiKey` 与 `.logs/automation.log`。未启用则该功能默认关闭 |
 | 打开不是深色 / 切换后没保存 | 新访客默认深色；检查浏览器是否禁用了 localStorage，或在控制台查看 `document.documentElement.dataset.theme`。要恢复默认深色，可清除键 `trending-daily-theme` 的本地存储 |
 
+## 技术架构图
+
+[静态技术架构图](docs/architecture/architecture.html)（[SVG](docs/architecture/architecture.svg) / [PNG](docs/architecture/architecture.png)）把 DSH 触发、Git 双机认领、不可变日事实、确定性重建、按页分片交付与可选中文介绍串成一张图。候选先由 Archify v3.3.5 带源码证据生成并通过 showcase 校验，再由 Diagram Design 精修为无脚本、离线可读的静态图版；读图说明、源码证据与保真取舍见 [docs/architecture/README.md](docs/architecture/README.md)。
+
 ## 许可与归属
 
 本项目代码以 [MIT License](LICENSE) 发布。历史归档数据来自 [furkankoykiran/awesome-trending-repos](https://github.com/furkankoykiran/awesome-trending-repos)（MIT），GitHub Trending 数据归各项目与 GitHub 所有。站点不是 GitHub 官方产品，仅供观察与研究。

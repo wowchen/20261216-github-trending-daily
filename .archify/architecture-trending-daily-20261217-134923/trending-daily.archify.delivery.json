@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "99096e5f-2519-4a6e-8d23-7befb6918abf",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\LLM\\Deepseek Harness\\20261216-github-trending-daily\\.archify\\architecture-trending-daily-20261217-134923\\candidate.json",
+  "output": "D:\\LLM\\Deepseek Harness\\20261216-github-trending-daily\\.archify\\architecture-trending-daily-20261217-134923\\trending-daily.archify.html",
+  "specification": {
+    "sha256": "2264318be672c87418755d5149a85f0bee8d72e823cbabe898aad661a4e6a7a9",
+    "bytes": 7535
+  },
+  "artifact": {
+    "sha256": "334620ce87816b7fdf3d09ca7fe6250ce9a06a7392dde7e615ef7f495c93abf5",
+    "bytes": 968860
+  }
+}
