@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "note": "中文介绍是辅助阅读内容，不属于不可变榜单事实；按 owner/name 小写索引，由原始英文简介与 GitHub README 摘录综合生成，仅供理解项目，英文原简介仍完整保留在每日快照中。",
-  "generatedAt": "2026-12-17T03:07:33.765Z",
+  "generatedAt": "2026-12-18T02:29:54.822Z",
   "projects": {
     "0xnyk/council-of-high-intelligence": {
       "zh": "这个项目把亚里士多德、费曼、卡尼曼等18个分析视角做成AI角色，让它们从不同角度轮流讨论你最难做的决定，最后给出保留分歧和待解决问题的结论。适合面临高风险、证据不全或不可逆选择的人，在Claude Code等工具里输入一条命令就能启动。",
@@ -4666,6 +4666,19 @@
         "url": "https://github.com/google-gemini/gemini-cli#readme",
         "sha256": "1dcb655995df3a664a7052a0c25d73565d698bc95d8d8965ecad95ef7d2a4568",
         "bytes": 13488
+      }
+    },
+    "google-gemini/gemini-skills": {
+      "zh": "这是一个给 AI 编程助手补充“新知识”的技能库，专门帮助开发者用 Gemini 接口写代码。因为 AI 模型的知识停留在训练那一刻，容易跟不上接口和最佳实践的更新，装上这些技能后，助手就能更准确地生成符合规范的代码。适合正在用 Gemini 开发应用的编程人员。",
+      "generatedAt": "2026-12-18T02:29:54.407Z",
+      "model": "deepseek-v4-1-flash-economy-261017",
+      "promptVersion": 1,
+      "descriptionSha256": "fec43978ab8ccc416c184d5a1b41463726a32bbae83d6ab69d3b4c5f7b3d5435",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/google-gemini/gemini-skills/blob/main/README.md",
+        "sha256": "abe1bf98e44268b5462d3d7c5ab5c7cae2a6c3cde0c729986a19facc8d9ab700",
+        "bytes": 5832
       }
     },
     "google-labs-code/design.md": {
@@ -13125,16 +13138,16 @@
       }
     },
     "zaneris/passenger": {
-      "zh": "这是一款免费开源的 C# 和 .NET 编程工具（IDE，即写代码、调试程序的软件），支持 Windows、macOS 和 Linux。它自带调试器、热重载（改代码不用重启就能生效）、性能分析、数据库查询和界面预览等常用功能，还能让 AI 编程助手调用这些能力。适合用 C# 开发软件、又不想花钱买商业 IDE 的开发者。",
-      "generatedAt": "2026-12-17T03:06:59.864Z",
+      "zh": "这是一款免费开源的 C# 和 .NET 编程工具，支持 Windows、macOS 和 Linux。它能边运行边改代码，还能倒回调试、查看程序哪里耗时间和内存，并附带数据库操作、界面实时预览和游戏开发支持，适合用 C# 写程序或做游戏的开发者。",
+      "generatedAt": "2026-12-18T02:29:54.822Z",
       "model": "deepseek-v4-1-flash-economy-261017",
       "promptVersion": 1,
-      "descriptionSha256": "2066e748e31003c164982fe2c70190a5ac0f79819abbe1a207551a4862433f52",
+      "descriptionSha256": "a0ef7fde318900f1b40fe22cbc08aa6ea03f39050fca4747aa549ef83a16ecf9",
       "readme": {
-        "path": "README",
-        "url": "https://github.com/Zaneris/passenger#readme",
-        "sha256": "4d8160107ef8bf5bfec885abc2d67fd9001aee9354dfeb0dded7c27eec94fa96",
-        "bytes": 35914
+        "path": "README.md",
+        "url": "https://github.com/Zaneris/passenger/blob/main/README.md",
+        "sha256": "93175f00298c54a2a037161a8c850faf5f28b81d45be0dc0e51449b930b7fd55",
+        "bytes": 36216
       }
     },
     "zarazhangrui/frontend-slides": {
