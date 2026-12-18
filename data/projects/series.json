@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "d4683b630449dfe37de5b2ac6ecbc0a76fc8fde23843974a7e864ff9d1eae1da",
+  "sourceFingerprint": "130fdf70cdc90208943803431b39a8dfe8dde77c23a53e728a4594bc6a117bab",
   "description": "每个项目按日期升序排列的上榜观测序列，由全部日数据重建。",
   "projects": {
     "0xnyk/council-of-high-intelligence": [
@@ -7143,6 +7143,15 @@
         "order": 11,
         "rank": 11,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-18",
+        "stars": 40832,
+        "forks": 1082,
+        "starsToday": 369,
+        "order": 8,
+        "rank": 8,
+        "source": "github-trending-direct"
       }
     ],
     "ar9av/obsidian-wiki": [
@@ -8744,6 +8753,15 @@
         "starsToday": 2615,
         "order": 6,
         "rank": 6,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-18",
+        "stars": 19248,
+        "forks": 3257,
+        "starsToday": 1419,
+        "order": 10,
+        "rank": 10,
         "source": "github-trending-direct"
       }
     ],
@@ -13183,6 +13201,15 @@
         "order": 14,
         "rank": 3,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-18",
+        "stars": 65374,
+        "forks": 11584,
+        "starsToday": 218,
+        "order": 7,
+        "rank": 7,
+        "source": "github-trending-direct"
       }
     ],
     "composiohq/awesome-claude-skills": [
@@ -14767,6 +14794,15 @@
         "starsToday": 830,
         "order": 2,
         "rank": 2,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-18",
+        "stars": 3084,
+        "forks": 328,
+        "starsToday": 670,
+        "order": 5,
+        "rank": 5,
         "source": "github-trending-direct"
       }
     ],
@@ -22973,6 +23009,15 @@
         "order": 12,
         "rank": 12,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-18",
+        "stars": 40990,
+        "forks": 2251,
+        "starsToday": 385,
+        "order": 6,
+        "rank": 6,
+        "source": "github-trending-direct"
       }
     ],
     "gofr-dev/gofr": [
@@ -23167,6 +23212,17 @@
         "order": 8,
         "rank": 4,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "google-gemini/gemini-skills": [
+      {
+        "date": "2026-12-18",
+        "stars": 6022,
+        "forks": 645,
+        "starsToday": 265,
+        "order": 4,
+        "rank": 4,
+        "source": "github-trending-direct"
       }
     ],
     "google-labs-code/design.md": [
@@ -35227,6 +35283,15 @@
         "order": 5,
         "rank": 5,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-18",
+        "stars": 350945,
+        "forks": 29754,
+        "starsToday": 1347,
+        "order": 2,
+        "rank": 2,
+        "source": "github-trending-direct"
       }
     ],
     "mauriceboe/trek": [
@@ -43375,6 +43440,15 @@
         "order": 14,
         "rank": 1,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-18",
+        "stars": 339838,
+        "forks": 30260,
+        "starsToday": 571,
+        "order": 11,
+        "rank": 11,
+        "source": "github-trending-direct"
       }
     ],
     "obsidianmd/obsidian-skills": [
@@ -44711,6 +44785,15 @@
         "stars": 9727,
         "forks": 1239,
         "starsToday": 621,
+        "order": 1,
+        "rank": 1,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-18",
+        "stars": 11324,
+        "forks": 1343,
+        "starsToday": 1248,
         "order": 1,
         "rank": 1,
         "source": "github-trending-direct"
@@ -52798,6 +52881,15 @@
         "starsToday": 899,
         "order": 4,
         "rank": 4,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-18",
+        "stars": 72601,
+        "forks": 7106,
+        "starsToday": 1265,
+        "order": 3,
+        "rank": 3,
         "source": "github-trending-direct"
       }
     ],
@@ -63406,6 +63498,15 @@
         "starsToday": 521,
         "order": 7,
         "rank": 7,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-18",
+        "stars": 2172,
+        "forks": 152,
+        "starsToday": 386,
+        "order": 9,
+        "rank": 9,
         "source": "github-trending-direct"
       }
     ],

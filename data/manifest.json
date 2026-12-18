@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "site": "GitHub 每日热榜",
   "timezone": "Asia/Shanghai",
-  "sourceFingerprint": "d4683b630449dfe37de5b2ac6ecbc0a76fc8fde23843974a7e864ff9d1eae1da",
+  "sourceFingerprint": "130fdf70cdc90208943803431b39a8dfe8dde77c23a53e728a4594bc6a117bab",
   "firstDate": "2026-03-17",
-  "lastDate": "2026-12-17",
-  "totalDays": 276,
-  "totalProjects": 1025,
-  "totalObservations": 6887,
+  "lastDate": "2026-12-18",
+  "totalDays": 277,
+  "totalProjects": 1026,
+  "totalObservations": 6898,
   "sourceCounts": {
-    "github-trending-direct": 1,
+    "github-trending-direct": 2,
     "awesome-trending-repos": 275
   },
   "sources": [
@@ -27,17 +27,17 @@
     }
   ],
   "aggregate": {
-    "totalProjects": 1025,
-    "starsLatestTotal": 36398012,
-    "latestDate": "2026-12-17",
-    "latestListCount": 12,
-    "latestNewProjects": 3,
-    "latestUpdatedProjects": 9,
-    "latestUnchangedProjects": 1013,
-    "latestUpdatedNetDelta": 16798,
-    "latestStarsTodayTotal": 10342,
-    "latestDailyStarsTotal": 669328,
-    "latestLanguageCount": 8,
+    "totalProjects": 1026,
+    "starsLatestTotal": 36416305,
+    "latestDate": "2026-12-18",
+    "latestListCount": 11,
+    "latestNewProjects": 1,
+    "latestUpdatedProjects": 10,
+    "latestUnchangedProjects": 1015,
+    "latestUpdatedNetDelta": 12271,
+    "latestStarsTodayTotal": 8143,
+    "latestDailyStarsTotal": 952430,
+    "latestLanguageCount": 7,
     "note": "全部工程按 owner/name 小写去重；Star 为最近一次上榜观测值，不是实时 Star。"
   },
   "dates": [
@@ -3628,6 +3628,19 @@
       "fetchedAt": "2026-12-16T16:24:22.913Z",
       "archivedAt": "2026-12-16T16:24:22.920Z",
       "contentHash": "ee2f09ff58fc5ba105516992f9c4e81eb69d84153eb4694bd876ee791869e897"
+    },
+    {
+      "date": "2026-12-18",
+      "count": 11,
+      "starsTotal": 952430,
+      "starsTodayTotal": 8143,
+      "languageCount": 7,
+      "newProjects": 1,
+      "updatedProjects": 10,
+      "source": "github-trending-direct",
+      "fetchedAt": "2026-12-18T02:28:07.458Z",
+      "archivedAt": "2026-12-18T02:28:07.464Z",
+      "contentHash": "3d92695f4e63b7eb09d49cfec09c71c120a717352ec92fbf3a82a1325196de3c"
     }
   ]
 }
