@@ -1,8 +1,19 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "130fdf70cdc90208943803431b39a8dfe8dde77c23a53e728a4594bc6a117bab",
+  "sourceFingerprint": "266191cb55505d18a4f386a17b4998655b089aa1bd2c16928a1fac41ccdebc0f",
   "description": "每个项目按日期升序排列的上榜观测序列，由全部日数据重建。",
   "projects": {
+    "0x4m4/hexstrike-ai": [
+      {
+        "date": "2026-12-19",
+        "stars": 15362,
+        "forks": 3237,
+        "starsToday": 654,
+        "order": 10,
+        "rank": 10,
+        "source": "github-trending-direct"
+      }
+    ],
     "0xnyk/council-of-high-intelligence": [
       {
         "date": "2026-06-30",
@@ -6810,6 +6821,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "antirez/ds4": [
+      {
+        "date": "2026-12-19",
+        "stars": 24744,
+        "forks": 2441,
+        "starsToday": 75,
+        "order": 9,
+        "rank": 9,
+        "source": "github-trending-direct"
+      }
+    ],
     "antithesishq/bombadil": [
       {
         "date": "2026-11-16",
@@ -13209,6 +13231,15 @@
         "starsToday": 218,
         "order": 7,
         "rank": 7,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-19",
+        "stars": 65984,
+        "forks": 11628,
+        "starsToday": 719,
+        "order": 6,
+        "rank": 6,
         "source": "github-trending-direct"
       }
     ],
@@ -20286,6 +20317,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "fastrepl/anarlog": [
+      {
+        "date": "2026-12-19",
+        "stars": 10798,
+        "forks": 892,
+        "starsToday": 24,
+        "order": 7,
+        "rank": 7,
+        "source": "github-trending-direct"
+      }
+    ],
     "fathah/hermes-desktop": [
       {
         "date": "2026-06-05",
@@ -23223,6 +23265,15 @@
         "order": 4,
         "rank": 4,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-19",
+        "stars": 6767,
+        "forks": 690,
+        "starsToday": 718,
+        "order": 13,
+        "rank": 13,
+        "source": "github-trending-direct"
       }
     ],
     "google-labs-code/design.md": [
@@ -23745,6 +23796,17 @@
         "order": 23,
         "rank": 15,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "google/gnm": [
+      {
+        "date": "2026-12-19",
+        "stars": 2271,
+        "forks": 249,
+        "starsToday": 329,
+        "order": 1,
+        "rank": 1,
+        "source": "github-trending-direct"
       }
     ],
     "google/magika": [
@@ -25703,6 +25765,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "hiveforensics-ai/knolo-core": [
+      {
+        "date": "2026-12-19",
+        "stars": 267,
+        "forks": 240,
+        "starsToday": 12,
+        "order": 4,
+        "rank": 4,
+        "source": "github-trending-direct"
+      }
+    ],
     "hkuds/ai-trader": [
       {
         "date": "2026-04-09",
@@ -26370,6 +26443,15 @@
         "order": 5,
         "rank": 12,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-19",
+        "stars": 40292,
+        "forks": 6546,
+        "starsToday": 62,
+        "order": 14,
+        "rank": 14,
+        "source": "github-trending-direct"
       }
     ],
     "hkuds/vimax": [
@@ -27750,6 +27832,15 @@
         "order": 14,
         "rank": 5,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-19",
+        "stars": 121923,
+        "forks": 7932,
+        "starsToday": 108,
+        "order": 12,
+        "rank": 12,
+        "source": "github-trending-direct"
       }
     ],
     "imputnet/helium": [
@@ -31365,6 +31456,17 @@
         "order": 24,
         "rank": 5,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "leonxlnx/cinetic": [
+      {
+        "date": "2026-12-19",
+        "stars": 4555,
+        "forks": 302,
+        "starsToday": 677,
+        "order": 2,
+        "rank": 2,
+        "source": "github-trending-direct"
       }
     ],
     "leonxlnx/taste-skill": [
@@ -35291,6 +35393,15 @@
         "starsToday": 1347,
         "order": 2,
         "rank": 2,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-19",
+        "stars": 352519,
+        "forks": 29899,
+        "starsToday": 1243,
+        "order": 5,
+        "rank": 5,
         "source": "github-trending-direct"
       }
     ],
@@ -41082,6 +41193,17 @@
         "order": 12,
         "rank": 2,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "nvidia/physicsnemo": [
+      {
+        "date": "2026-12-19",
+        "stars": 3929,
+        "forks": 899,
+        "starsToday": 38,
+        "order": 8,
+        "rank": 8,
+        "source": "github-trending-direct"
       }
     ],
     "nvidia/skillevaluator": [
@@ -52474,6 +52596,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "seemoo-lab/openhaystack": [
+      {
+        "date": "2026-12-19",
+        "stars": 14715,
+        "forks": 743,
+        "starsToday": 245,
+        "order": 11,
+        "rank": 11,
+        "source": "github-trending-direct"
+      }
+    ],
     "segfault42/heliosgen": [
       {
         "date": "2026-10-16",
@@ -53605,6 +53738,17 @@
         "order": 21,
         "rank": 4,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "sickn33/agentic-awesome-skills": [
+      {
+        "date": "2026-12-19",
+        "stars": 51791,
+        "forks": 7571,
+        "starsToday": 83,
+        "order": 3,
+        "rank": 3,
+        "source": "github-trending-direct"
       }
     ],
     "siddharthvaddem/openscreen": [
