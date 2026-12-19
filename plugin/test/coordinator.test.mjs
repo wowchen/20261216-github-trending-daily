@@ -1,8 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SyncCoordinator } from '../coordinator.js';
+import * as hostPlugin from '../index.js';
 
 const tick = () => new Promise((resolve) => setImmediate(resolve));
+
+test('host plugin waits for both the connection and WebServer services at startup', () => {
+  assert.deepEqual([...hostPlugin.inject].sort(), ['connection', 'webServer']);
+});
 
 function deferredCoordinator(extra = {}) {
   let now = 1_000_000;

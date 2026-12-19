@@ -93,7 +93,10 @@ function atomicWriteJson(target, value) {
 
 export const name = PLUGIN_NAME;
 export const version = PLUGIN_VERSION;
-export const inject = ['connection'];
+// `ctx.connection.rpc.handle()` registers its channel on the WebServer. Wait
+// for both services so a cold DSH start cannot evaluate `apply` before the
+// server exists (which left the plugin fiber failed after a restart).
+export const inject = ['connection', 'webServer'];
 
 export function apply(ctx, config) {
   const options = resolveOptions(config);
@@ -290,4 +293,3 @@ export function apply(ctx, config) {
 }
 
 export default { name, version, inject, apply };
-

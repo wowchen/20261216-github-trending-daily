@@ -44,4 +44,4 @@ Host 启动 `automation/run.py sync --trigger <reason> --json`，以 `.state/plu
 - 手动执行同一入口：`python3 automation/run.py sync --trigger manual --json`。
 - 测试：`python3 -m unittest discover -s automation/tests -t .` 与 `node --test plugin/test/*.test.mjs`。
 
-依赖：DSH `0.3.0-rc.3` 的 `connection.rpc`、`webServer` 与 Client 模块加载器；系统 Git、Python 3.9+（只用标准库）；首次运行需本机已配置可推送的 Git 凭据。插件不读取、不保存任何令牌。
+依赖：DSH `0.3.0-rc.3` 的 `connection.rpc`、`webServer` 与 Client 模块加载器；系统 Git、Python 3.9+（只用标准库）；首次运行需本机已配置可推送的 Git 凭据。插件不读取、不保存任何令牌。Host 同时声明 `inject: ['connection', 'webServer']`：`connection.rpc.handle()` 必须在 WebServer 已就绪后才能注册频道，否则冷启动时 DSH 会把插件标成 `enabled: true, fiberPhase: "failed"`。
