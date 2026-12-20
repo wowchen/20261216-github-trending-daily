@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "site": "GitHub 每日热榜",
   "timezone": "Asia/Shanghai",
-  "sourceFingerprint": "266191cb55505d18a4f386a17b4998655b089aa1bd2c16928a1fac41ccdebc0f",
+  "sourceFingerprint": "def695add15383e6fac735169f0ba6d8acb8ad7ac562f0dbff0fe3c26262cf35",
   "firstDate": "2026-03-17",
-  "lastDate": "2026-12-19",
-  "totalDays": 278,
+  "lastDate": "2026-12-20",
+  "totalDays": 279,
   "totalProjects": 1035,
-  "totalObservations": 6912,
+  "totalObservations": 6926,
   "sourceCounts": {
-    "github-trending-direct": 3,
+    "github-trending-direct": 4,
     "awesome-trending-repos": 275
   },
   "sources": [
@@ -28,15 +28,15 @@
   ],
   "aggregate": {
     "totalProjects": 1035,
-    "starsLatestTotal": 36579025,
-    "latestDate": "2026-12-19",
+    "starsLatestTotal": 36585463,
+    "latestDate": "2026-12-20",
     "latestListCount": 14,
-    "latestNewProjects": 9,
-    "latestUpdatedProjects": 5,
+    "latestNewProjects": 0,
+    "latestUpdatedProjects": 14,
     "latestUnchangedProjects": 1021,
-    "latestUpdatedNetDelta": 34288,
-    "latestStarsTodayTotal": 4987,
-    "latestDailyStarsTotal": 715917,
+    "latestUpdatedNetDelta": 6438,
+    "latestStarsTodayTotal": 5444,
+    "latestDailyStarsTotal": 722355,
     "latestLanguageCount": 7,
     "note": "全部工程按 owner/name 小写去重；Star 为最近一次上榜观测值，不是实时 Star。"
   },
@@ -3654,6 +3654,19 @@
       "fetchedAt": "2026-12-19T11:02:27.181Z",
       "archivedAt": "2026-12-19T11:02:27.188Z",
       "contentHash": "3d1e39f19a577fd423bc08b73bf06831cd29dec31bc8a362229af2969d58f1e8"
+    },
+    {
+      "date": "2026-12-20",
+      "count": 14,
+      "starsTotal": 722355,
+      "starsTodayTotal": 5444,
+      "languageCount": 7,
+      "newProjects": 0,
+      "updatedProjects": 14,
+      "source": "github-trending-direct",
+      "fetchedAt": "2026-12-20T04:56:49.356Z",
+      "archivedAt": "2026-12-20T04:56:49.364Z",
+      "contentHash": "05fc538bc55a6d58df6eb083559e9c73b60cfbda51bb4240f38e3a347252fbd0"
     }
   ]
 }

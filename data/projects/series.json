@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "266191cb55505d18a4f386a17b4998655b089aa1bd2c16928a1fac41ccdebc0f",
+  "sourceFingerprint": "def695add15383e6fac735169f0ba6d8acb8ad7ac562f0dbff0fe3c26262cf35",
   "description": "每个项目按日期升序排列的上榜观测序列，由全部日数据重建。",
   "projects": {
     "0x4m4/hexstrike-ai": [
@@ -9,6 +9,15 @@
         "stars": 15362,
         "forks": 3237,
         "starsToday": 654,
+        "order": 10,
+        "rank": 10,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 15831,
+        "forks": 3280,
+        "starsToday": 299,
         "order": 10,
         "rank": 10,
         "source": "github-trending-direct"
@@ -6830,6 +6839,15 @@
         "order": 9,
         "rank": 9,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 24896,
+        "forks": 2448,
+        "starsToday": 77,
+        "order": 9,
+        "rank": 9,
+        "source": "github-trending-direct"
       }
     ],
     "antithesishq/bombadil": [
@@ -13238,6 +13256,15 @@
         "stars": 65984,
         "forks": 11628,
         "starsToday": 719,
+        "order": 6,
+        "rank": 6,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 66253,
+        "forks": 11642,
+        "starsToday": 382,
         "order": 6,
         "rank": 6,
         "source": "github-trending-direct"
@@ -20326,6 +20353,15 @@
         "order": 7,
         "rank": 7,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 11178,
+        "forks": 910,
+        "starsToday": 595,
+        "order": 7,
+        "rank": 7,
+        "source": "github-trending-direct"
       }
     ],
     "fathah/hermes-desktop": [
@@ -23274,6 +23310,15 @@
         "order": 13,
         "rank": 13,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 7180,
+        "forks": 723,
+        "starsToday": 464,
+        "order": 13,
+        "rank": 13,
+        "source": "github-trending-direct"
       }
     ],
     "google-labs-code/design.md": [
@@ -23804,6 +23849,15 @@
         "stars": 2271,
         "forks": 249,
         "starsToday": 329,
+        "order": 1,
+        "rank": 1,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 3135,
+        "forks": 294,
+        "starsToday": 351,
         "order": 1,
         "rank": 1,
         "source": "github-trending-direct"
@@ -25774,6 +25828,15 @@
         "order": 4,
         "rank": 4,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 512,
+        "forks": 279,
+        "starsToday": 21,
+        "order": 4,
+        "rank": 4,
+        "source": "github-trending-direct"
       }
     ],
     "hkuds/ai-trader": [
@@ -26449,6 +26512,15 @@
         "stars": 40292,
         "forks": 6546,
         "starsToday": 62,
+        "order": 14,
+        "rank": 14,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 40801,
+        "forks": 6580,
+        "starsToday": 78,
         "order": 14,
         "rank": 14,
         "source": "github-trending-direct"
@@ -27838,6 +27910,15 @@
         "stars": 121923,
         "forks": 7932,
         "starsToday": 108,
+        "order": 12,
+        "rank": 12,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 122413,
+        "forks": 7960,
+        "starsToday": 165,
         "order": 12,
         "rank": 12,
         "source": "github-trending-direct"
@@ -31464,6 +31545,15 @@
         "stars": 4555,
         "forks": 302,
         "starsToday": 677,
+        "order": 2,
+        "rank": 2,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 5532,
+        "forks": 356,
+        "starsToday": 1319,
         "order": 2,
         "rank": 2,
         "source": "github-trending-direct"
@@ -35400,6 +35490,15 @@
         "stars": 352519,
         "forks": 29899,
         "starsToday": 1243,
+        "order": 5,
+        "rank": 5,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 353189,
+        "forks": 29935,
+        "starsToday": 1170,
         "order": 5,
         "rank": 5,
         "source": "github-trending-direct"
@@ -41201,6 +41300,15 @@
         "stars": 3929,
         "forks": 899,
         "starsToday": 38,
+        "order": 8,
+        "rank": 8,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 4164,
+        "forks": 910,
+        "starsToday": 304,
         "order": 8,
         "rank": 8,
         "source": "github-trending-direct"
@@ -52605,6 +52713,15 @@
         "order": 11,
         "rank": 11,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 15021,
+        "forks": 756,
+        "starsToday": 128,
+        "order": 11,
+        "rank": 11,
+        "source": "github-trending-direct"
       }
     ],
     "segfault42/heliosgen": [
@@ -53746,6 +53863,15 @@
         "stars": 51791,
         "forks": 7571,
         "starsToday": 83,
+        "order": 3,
+        "rank": 3,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-20",
+        "stars": 52250,
+        "forks": 7600,
+        "starsToday": 91,
         "order": 3,
         "rank": 3,
         "source": "github-trending-direct"
