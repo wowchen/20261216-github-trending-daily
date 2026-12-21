@@ -6,6 +6,13 @@
   "description": "每天，看见开源世界正在流行什么。",
   "items": [
     {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-21/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-21/",
+      "title": "2026年12月21日 · GitHub 热榜日报",
+      "summary": "上榜 13 个项目，当日新增 Star 合计 6,913；新发现 1 个，再次上榜并更新 12 个。领涨：leonxlnx/cinetic、google/gnm、immich-app/immich。",
+      "date_published": "2026-12-21T08:00:00+08:00"
+    },
+    {
       "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-20/",
       "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-20/",
       "title": "2026年12月20日 · GitHub 热榜日报",
@@ -417,13 +424,6 @@
       "title": "2026年10月23日 · GitHub 热榜日报",
       "summary": "上榜 25 个项目，当日新增 Star 合计 18,649；新发现 1 个，再次上榜并更新 24 个。领涨：cloudflare/security-audit-skill、dietrichgebert/ponytail、stablyai/orca。",
       "date_published": "2026-10-23T08:00:00+08:00"
-    },
-    {
-      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-22/",
-      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-22/",
-      "title": "2026年10月22日 · GitHub 热榜日报",
-      "summary": "上榜 25 个项目，当日新增 Star 合计 20,575；新发现 2 个，再次上榜并更新 23 个。领涨：dietrichgebert/ponytail、cloudflare/security-audit-skill、stablyai/orca。",
-      "date_published": "2026-10-22T08:00:00+08:00"
     }
   ]
 }

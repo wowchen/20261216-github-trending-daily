@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "def695add15383e6fac735169f0ba6d8acb8ad7ac562f0dbff0fe3c26262cf35",
+  "sourceFingerprint": "50f33c659b0768ef5a6bb70fd691d353d5024803c366e87bf5e55bc5acb0fc59",
   "description": "每个项目按日期升序排列的上榜观测序列，由全部日数据重建。",
   "projects": {
     "0x4m4/hexstrike-ai": [
@@ -178,6 +178,15 @@
         "order": 9,
         "rank": 2,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-21",
+        "stars": 23153,
+        "forks": 2735,
+        "starsToday": 180,
+        "order": 5,
+        "rank": 5,
+        "source": "github-trending-direct"
       }
     ],
     "3b1b/manim": [
@@ -2626,6 +2635,15 @@
         "order": 17,
         "rank": 8,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-21",
+        "stars": 23453,
+        "forks": 2068,
+        "starsToday": 57,
+        "order": 4,
+        "rank": 4,
+        "source": "github-trending-direct"
       }
     ],
     "agalwood/motrix": [
@@ -6847,6 +6865,15 @@
         "starsToday": 77,
         "order": 9,
         "rank": 9,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-21",
+        "stars": 25106,
+        "forks": 2461,
+        "starsToday": 202,
+        "order": 6,
+        "rank": 6,
         "source": "github-trending-direct"
       }
     ],
@@ -15747,6 +15774,15 @@
         "order": 9,
         "rank": 7,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-21",
+        "stars": 131767,
+        "forks": 14832,
+        "starsToday": 659,
+        "order": 13,
+        "rank": 13,
+        "source": "github-trending-direct"
       }
     ],
     "decolua/9router": [
@@ -20362,6 +20398,15 @@
         "order": 7,
         "rank": 7,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-21",
+        "stars": 11928,
+        "forks": 942,
+        "starsToday": 533,
+        "order": 10,
+        "rank": 10,
+        "source": "github-trending-direct"
       }
     ],
     "fathah/hermes-desktop": [
@@ -23559,6 +23604,15 @@
         "order": 23,
         "rank": 6,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-21",
+        "stars": 31100,
+        "forks": 3088,
+        "starsToday": 352,
+        "order": 8,
+        "rank": 8,
+        "source": "github-trending-direct"
       }
     ],
     "google-research/paper-orchestra": [
@@ -23858,6 +23912,15 @@
         "stars": 3135,
         "forks": 294,
         "starsToday": 351,
+        "order": 1,
+        "rank": 1,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-21",
+        "stars": 4585,
+        "forks": 406,
+        "starsToday": 1240,
         "order": 1,
         "rank": 1,
         "source": "github-trending-direct"
@@ -25836,6 +25899,15 @@
         "starsToday": 21,
         "order": 4,
         "rank": 4,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-21",
+        "stars": 914,
+        "forks": 334,
+        "starsToday": 327,
+        "order": 2,
+        "rank": 2,
         "source": "github-trending-direct"
       }
     ],
@@ -27921,6 +27993,15 @@
         "starsToday": 165,
         "order": 12,
         "rank": 12,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-21",
+        "stars": 123096,
+        "forks": 7989,
+        "starsToday": 682,
+        "order": 11,
+        "rank": 11,
         "source": "github-trending-direct"
       }
     ],
@@ -31556,6 +31637,15 @@
         "starsToday": 1319,
         "order": 2,
         "rank": 2,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-21",
+        "stars": 7233,
+        "forks": 472,
+        "starsToday": 1369,
+        "order": 3,
+        "rank": 3,
         "source": "github-trending-direct"
       }
     ],
@@ -45892,6 +45982,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "openhackai/openhack": [
+      {
+        "date": "2026-12-21",
+        "stars": 3135,
+        "forks": 561,
+        "starsToday": 511,
+        "order": 12,
+        "rank": 12,
+        "source": "github-trending-direct"
+      }
+    ],
     "openhands/openhands": [
       {
         "date": "2026-06-15",
@@ -53875,6 +53976,15 @@
         "order": 3,
         "rank": 3,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-21",
+        "stars": 52930,
+        "forks": 7650,
+        "starsToday": 613,
+        "order": 7,
+        "rank": 7,
+        "source": "github-trending-direct"
       }
     ],
     "siddharthvaddem/openscreen": [
@@ -54230,6 +54340,15 @@
         "order": 23,
         "rank": 8,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-21",
+        "stars": 13062,
+        "forks": 1850,
+        "starsToday": 188,
+        "order": 9,
+        "rank": 9,
+        "source": "github-trending-direct"
       }
     ],
     "snarktank/ralph": [
