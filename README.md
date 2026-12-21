@@ -268,7 +268,7 @@ Python 测试覆盖：
 - 中文介绍：README 清洗（徽章/图片/HTML/代码块）、提示词同时包含英文原简介与 README、输出规范化、登记表校验与覆盖率、单个项目失败隔离、已存在条目跳过、本地自动补全开关、描述变化/超龄的过期刷新（`refreshAfterDays` 默认 90 天）；三个主页面默认深色且仍可记住浅色选择，`changes.html` 是无索引兼容跳转。
 - 页面视图与静态化：确定性视图内容（首页只含当日/趋势、日视图只含当日介绍、项目视图只含自身轨迹）、项目分页、视图幂等写入与旧文件清理、静态项目/日期页无 JS 可读、相对链接、RSS/JSON Feed、Sitemap、CSV/NDJSON 导出、静态页清理，以及真实数据载荷预算（首屏视图、单日视图、项目分片中位数上限）。
 
-Node 测试共 12 项：Host 调度器的单任务/合并/焦点冷却/失败后恢复不被冷却封锁/启动延迟竞态只跑一次/异常隔离/注销，以及 Client 监听器在模拟 DSH 上下文中的 focus / visibilitychange / online / pageshow 映射、650 ms 去抖、RPC 失败容错和资源清理。“已安装并启动同步”的直接证据来自 DSH 插件列表、插件运行状态与 `.state/plugin-status.json`；“窗口切回后实际触发”的验证来自等价上下文测试，而非对真实 DSH 窗口的强制操作。
+Node 测试共 18 项：Host 调度器的单任务/合并/焦点冷却/失败后恢复不被冷却封锁/启动延迟竞态只跑一次/异常隔离/注销，Host 通道注册（原生 `connection.rpc` 优先、被拒时降级到 WebServer 路由、无效请求拒绝、处理器异常隔离、无载体明确报错），以及 Client 监听器在模拟 DSH 上下文中的 focus / visibilitychange / online / pageshow 映射、650 ms 去抖、RPC 失败容错和资源清理。“已安装并启动同步”的直接证据来自 DSH 插件列表、插件运行状态与 `.state/plugin-status.json`；“窗口切回后实际触发”的验证来自等价上下文测试，而非对真实 DSH 窗口的强制操作。
 
 ## 排错
 
@@ -281,7 +281,7 @@ Node 测试共 12 项：Host 调度器的单任务/合并/焦点冷却/失败后
 | 推送被拒/认证失败 | 在本机终端确认 `git -C 仓库路径 push --dry-run origin main` 或 `git fetch` 凭据可用；Windows 重新登录 Git Credential Manager；macOS 使用钥匙串 |
 | `git fetch`/`push` 超时、连接被重置 | Git for Windows 默认不读取系统代理。若本机需要代理才能访问 GitHub，可只为本仓库设置：`git config --local http.proxy http://127.0.0.1:<你的代理端口>`；本次 Windows 部署已按实际代理配置。用 `git config --local --get http.proxy` 查看 |
 | 页面数字没立刻变 | 检查 `.state/plugin-status.json` 的 `lastRun`；GitHub Pages 部署通常几十秒到数分钟；本地强刷或直接看 `data/views/home.json` / `data/manifest.json` 的日期；若 `verify` 提示视图不一致，运行 `python automation\run.py aggregate --json` 重建 |
-| 插件没加载 | 确认 install 的是当前仓库 `plugin/` 本地目录，DSH 版本 `0.3.0-rc.3`；查看 DSH 插件管理器诊断与 `.logs/automation.log` |
+| 插件没加载 / 热榜一整天没更新 | 先看 DSH 插件列表里 `@local/dsh-github-trending-daily` 的 `fiberPhase`：若为 `failed` 且诊断是 `connection: RPC channels require a WebServer`，说明 DSH 已升级到 `0.3.0-rc.4` 而插件仍是旧版 `connection.rpc.handle()` 注册方式；拉取最新 `plugin/`（含 `plugin/rpc.js` 的 WebServer 降级通道）后重新加载插件，确认 `fiberPhase: active`、`.state/plugin-status.json` 的 `lastRun` 已更新。另确认 install 的是当前仓库 `plugin/` 本地目录；Windows 上 Git 代理、Python 路径问题见上两行 |
 | 项目只显示英文简介 | 运行 `python automation\run.py verify --json` 查看缺失中文介绍的工程；设置 `INTRO_API_KEY` 后执行 `python automation\run.py intros --json`（或启用本机 `.state/intro-config.json` 自动补全），再刷新页面 |
 | 中文介绍自动补全失败 | 模型接口或密钥无效时仅记录 warning，不影响榜单同步；检查 `.state/intro-config.json` 的 `baseUrl`/`model`/`apiKey` 与 `.logs/automation.log`。未启用则该功能默认关闭 |
 | 打开不是深色 / 切换后没保存 | 新访客默认深色；检查浏览器是否禁用了 localStorage，或在控制台查看 `document.documentElement.dataset.theme`。要恢复默认深色，可清除键 `trending-daily-theme` 的本地存储 |

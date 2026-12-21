@@ -12,9 +12,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SyncCoordinator } from './coordinator.js';
+import { registerHostChannel } from './rpc.js';
 
 const PLUGIN_NAME = '@local/dsh-github-trending-daily';
-const PLUGIN_VERSION = '1.0.0';
+const PLUGIN_VERSION = '1.0.1';
 const CHANNEL = '/github-trending-daily';
 const CLIENT_REASONS = new Set(['window-active', 'window-visible', 'network-online']);
 
@@ -235,8 +236,7 @@ export function apply(ctx, config) {
   }
 
   const coordinator = new SyncCoordinator({ run: runTask, focusCooldownMs: options.focusCooldownMs, logger: { error: logError } });
-  const rpc = ctx.connection.rpc;
-  const disposeRpc = rpc.handle(CHANNEL, async (endpoint, payload) => {
+  const rpcHandler = async (endpoint, payload) => {
     try {
       if (endpoint === 'trigger') {
         const reason = payload && typeof payload === 'object' ? payload.reason : undefined;
@@ -253,7 +253,18 @@ export function apply(ctx, config) {
       logError('RPC handler failed', error);
       return { ok: false, error: { code: 'github-trending-daily/internal', message: String(error && error.message ? error.message : error), details: {} } };
     }
-  });
+  };
+  // DSH 0.3.0-rc.4 refuses `connection.rpc.handle()` from a Host plugin ("connection: RPC
+  // channels require a WebServer"). The carrier helper falls back to the same channel on
+  // `webServer`, so a rejected registry degrades the Client triggers instead of killing the
+  // fiber — the startup and wake syncs must keep working either way.
+  let channel = null;
+  try {
+    channel = registerHostChannel(ctx, CHANNEL, rpcHandler, { logger: { warn: logWarn } });
+    logInfo(`client trigger channel ready via ${channel.mode}`);
+  } catch (error) {
+    logWarn('client trigger channel unavailable; lifecycle syncs still run:', error && error.message ? error.message : error);
+  }
 
   ctx.effect(() => {
     const startupTimer = setTimeout(() => { if (!disposed) coordinator.trigger('startup'); }, options.startupDelayMs);
@@ -285,7 +296,9 @@ export function apply(ctx, config) {
           dying.once('close', () => { clearTimeout(timer); resolve(); });
         });
       }
-      try { await disposeRpc(); } catch (error) { logWarn('RPC dispose failed', error); }
+      if (channel) {
+        try { channel.dispose(); } catch (error) { logWarn('RPC channel dispose failed', error); }
+      }
     };
   }, 'github-trending-daily: background lifecycle');
 

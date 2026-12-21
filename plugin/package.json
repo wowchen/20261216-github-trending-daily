@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-github-trending-daily",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Syncs GitHub Trending snapshots on DSH lifecycle events and maintains a local Chinese dashboard.",
@@ -13,6 +13,7 @@
   },
   "files": [
     "index.js",
+    "rpc.js",
     "coordinator.js",
     "client.js",
     "cordis.patch.yml",
@@ -36,4 +37,3 @@
     }
   }
 }
-
