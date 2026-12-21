@@ -1,8 +1,21 @@
 {
   "schemaVersion": 1,
   "note": "中文介绍是辅助阅读内容，不属于不可变榜单事实；按 owner/name 小写索引，由原始英文简介与 GitHub README 摘录综合生成，仅供理解项目，英文原简介仍完整保留在每日快照中。",
-  "generatedAt": "2026-12-18T02:29:54.822Z",
+  "generatedAt": "2026-12-21T04:23:47.234Z",
   "projects": {
+    "0x4m4/hexstrike-ai": {
+      "zh": "这是一个让 Claude、GPT 等 AI 助手直接调用 150 多种安全工具的平台，能自动完成渗透测试、漏洞发现和漏洞赏金任务。它适合做安全研究或授权的漏洞排查，但需要自己安装工具并配置 AI 客户端，有一定上手门槛。",
+      "generatedAt": "2026-12-21T04:23:37.932Z",
+      "model": "deepseek-v4-1-flash-economy-261017",
+      "promptVersion": 1,
+      "descriptionSha256": "216b7eb414efcb3c260a334558f5145f5c672dac29153ed6a356a18744ac08f9",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/0x4m4/hexstrike-ai/blob/master/README.md",
+        "sha256": "362d1d09f5d454d8d77eb08d42f9306afe84c48bc46f99a93fd29796a5787fa1",
+        "bytes": 31084
+      }
+    },
     "0xnyk/council-of-high-intelligence": {
       "zh": "这个项目把亚里士多德、费曼、卡尼曼等18个分析视角做成AI角色，让它们从不同角度轮流讨论你最难做的决定，最后给出保留分歧和待解决问题的结论。适合面临高风险、证据不全或不可逆选择的人，在Claude Code等工具里输入一条命令就能启动。",
       "generatedAt": "2026-12-17T02:52:00.164Z",
@@ -17,16 +30,16 @@
       }
     },
     "1jehuang/jcode": {
-      "zh": "jcode 是一款用 Rust 写的终端编程助手，主打省内存和快：同时开几十个 AI 编程代理也不卡，每个额外会话只多占几兆内存，输入响应也很快。它支持多个代理在同一代码库里协作、互相提醒文件改动，还能让代理自己修改自身源码。适合想在终端里同时跑多个 AI 编程任务、又不想让电脑吃不消的开发者。",
-      "generatedAt": "2026-12-17T02:52:00.629Z",
+      "zh": "这是一个用 Rust 语言写的高性能编程助手工具，能让多个 AI 代理在同一个项目里并行干活，并自动协调它们之间的文件冲突。它启动快、占用内存小，适合需要同时跑多个 AI 任务的重度开发者。",
+      "generatedAt": "2026-12-21T04:23:37.785Z",
       "model": "deepseek-v4-1-flash-economy-261017",
       "promptVersion": 1,
-      "descriptionSha256": "68cd40057abb3fed36e90e36e73a077a947dea900692421d33529c9b10f5835f",
+      "descriptionSha256": "2e74ee85b401f5a540a639ec561826c6e429b99ac2c81d8f2e354c10f7759acd",
       "readme": {
-        "path": "README",
-        "url": "https://github.com/1jehuang/jcode#readme",
-        "sha256": "0323f790368298695cd05a079038c31ba67008bda94a827bf21e47b7b84b718a",
-        "bytes": 7644
+        "path": "README.md",
+        "url": "https://github.com/1jehuang/jcode/blob/master/README.md",
+        "sha256": "f2e9456a7ad62038fe2e7f441f00ded8b65ccb9b1c8848003c78327f3b5a232a",
+        "bytes": 9034
       }
     },
     "3b1b/manim": {
@@ -1010,6 +1023,19 @@
         "url": "https://github.com/antinomyhq/forgecode#readme",
         "sha256": "8d1eff963dff1ebf109aa767092b77d204ece4b801bd16b9ccb3893bca899eb6",
         "bytes": 40245
+      }
+    },
+    "antirez/ds4": {
+      "zh": "这是一个专门在个人电脑上运行大型语言模型的本地推理引擎，重点支持 DeepSeek、GLM、Mistral 等几个精选模型，能在 Mac、英伟达显卡和部分 AMD 设备上使用，显存不够时还能借助固态硬盘来跑。它适合想在自家机器上本地运行强模型、又愿意折腾的爱好者，目前处于快速迭代的测试阶段。",
+      "generatedAt": "2026-12-21T04:23:38.378Z",
+      "model": "deepseek-v4-1-flash-economy-261017",
+      "promptVersion": 1,
+      "descriptionSha256": "00deb608ed6ba65c40972bdf03a721ac3ed4e394fd177780658f7eabee166494",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/antirez/ds4/blob/main/README.md",
+        "sha256": "1424107edee769acaac3c7d40f093ea97a77149dff1d030c44250bbb179fa54b",
+        "bytes": 18004
       }
     },
     "antithesishq/bombadil": {
@@ -3888,6 +3914,19 @@
         "bytes": 2336
       }
     },
+    "fastrepl/anarlog": {
+      "zh": "这是一款开源的 AI 会议笔记工具，开会时不用拉机器人进会议，直接在你电脑上录音并转成文字，笔记存在本地数据库里，数据格式自己能打开查看。适合在意隐私、想自己掌控数据的人，也支持用你自己的 AI 接口或本地模型来生成摘要。",
+      "generatedAt": "2026-12-21T04:23:40.671Z",
+      "model": "deepseek-v4-1-flash-economy-261017",
+      "promptVersion": 1,
+      "descriptionSha256": "ee322d314a11f442475da4d0c8ff62a81373f03c13edd19c2eeb0cceadb75f95",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/fastrepl/anarlog/blob/main/README.md",
+        "sha256": "3e16f5715f50f15d4b65af1eeac67ccfb71d32b465de6acb89ea0aad9e020472",
+        "bytes": 20947
+      }
+    },
     "fathah/hermes-desktop": {
       "zh": "这是一个用来安装、配置和对话 Hermes Agent 的桌面软件，把原本要敲命令行的操作变成图形界面，适合不想折腾命令行、又想用这个能自我改进的 AI 助手的人。它支持本地或远程连接，还能管理聊天记录、记忆、定时任务和多种消息平台。项目仍在开发中，功能可能变动。",
       "generatedAt": "2026-12-17T03:00:01.373Z",
@@ -4798,6 +4837,19 @@
         "bytes": 10884
       }
     },
+    "google/gnm": {
+      "zh": "这是谷歌开源的一套三维人体模型工具，名字读作“基因组”，目标是做出准确完整的人体三维模型。目前开放的是头部模型，能细致控制脸型、表情和头部姿态，还带眼球、牙齿和舌头；配套工具可以把普通照片或视频转成三维头部模型。适合做三维建模、动画和人工智能研究的人使用。",
+      "generatedAt": "2026-12-21T04:23:40.779Z",
+      "model": "deepseek-v4-1-flash-economy-261017",
+      "promptVersion": 1,
+      "descriptionSha256": "647fef25397aa7d938dabbfcdface85056cd6b75962b7d0bece0a56ad1ede62e",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/google/GNM/blob/main/README.md",
+        "sha256": "c3379430378ad952141b1e5e0f8c587d71e6893782c990383a1601f238abea1f",
+        "bytes": 8387
+      }
+    },
     "google/magika": {
       "zh": "Magika 是谷歌开源的一款 AI 文件类型识别工具，能快速判断一个文件到底是什么格式，比如是文档、图片还是代码。它靠深度学习模型实现，模型体积只有几 MB，单个 CPU 上几毫秒就能出结果，适合需要批量筛查文件、做安全检测的开发者和运维人员。",
       "generatedAt": "2026-12-17T03:00:43.691Z",
@@ -5225,6 +5277,19 @@
         "url": "https://github.com/hindsightai/hindsight#readme",
         "sha256": "10d55314106c830dce67d93cd239a4c11d634e844c8b9976f9c45596f3983d31",
         "bytes": 26043
+      }
+    },
+    "hiveforensics-ai/knolo-core": {
+      "zh": "这是一个让不同 AI 程序之间共享知识的开放框架：一个程序把知识打包成可移植、可校验的知识镜像，另一个程序在本地挂载使用，并能留下记录证明用了哪些内容。它强调本地运行、结果可复现，不需要向量数据库，适合想让 AI 的知识来源可查、可迁移的开发者。",
+      "generatedAt": "2026-12-21T04:23:41.438Z",
+      "model": "deepseek-v4-1-flash-economy-261017",
+      "promptVersion": 1,
+      "descriptionSha256": "a629e2bbf5783fa39316165cdfef1dffbfec51c8d9b76bc9a9e21e0da41eaca2",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/HiveForensics-AI/knolo-core/blob/main/README.md",
+        "sha256": "58e7a3797837974f8f7de5d7ddb6bf685900a866763281daff379b308d0ac880",
+        "bytes": 29101
       }
     },
     "hkuds/ai-trader": {
@@ -6819,6 +6884,19 @@
         "url": "https://github.com/leepokai/Codync#readme",
         "sha256": "bd513ac49f04a2b1d60a4c82ae3061515c38a3c1bbd38195c95bbe42cd8060f0",
         "bytes": 27646
+      }
+    },
+    "leonxlnx/cinetic": {
+      "zh": "Cinetic 是一个给 AI 编程助手用的“动态设计技能包”：你只要用一句话描述需求，比如做一支产品发布短片或功能演示，它就能帮你写脚本、做动画、配音乐并检查导出效果，最后交给你成片和可修改的代码。适合想快速做宣传片、又不想从头学剪辑和动画的人。",
+      "generatedAt": "2026-12-21T04:23:43.327Z",
+      "model": "deepseek-v4-1-flash-economy-261017",
+      "promptVersion": 1,
+      "descriptionSha256": "f39b61fb1273abea46f9332649aa5e2a0007f533edc15bdca160d375967dc558",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/Leonxlnx/cinetic/blob/main/README.md",
+        "sha256": "f067f6b251a3cc5523e062d4e55060eaa267738ef10bbb3989a3da62480ee7a2",
+        "bytes": 6921
       }
     },
     "leonxlnx/taste-skill": {
@@ -8732,6 +8810,19 @@
         "bytes": 10535
       }
     },
+    "nvidia/physicsnemo": {
+      "zh": "PhysicsNeMo 是英伟达开源的一套工具，用来借助 PyTorch（一个常用的深度学习框架）搭建、训练和部署“物理人工智能”模型，也就是把物理规律和人工智能结合起来，用于科学和工程计算。它提供了现成的模型组件和训练示例，覆盖空气动力学、天气预报、结构力学、医疗等场景，适合做科学计算或工程仿真的研究人员和开发者上手使用。",
+      "generatedAt": "2026-12-21T04:23:44.044Z",
+      "model": "deepseek-v4-1-flash-economy-261017",
+      "promptVersion": 1,
+      "descriptionSha256": "0db398a5eb1381d2171f0180dccc5340660478f2953c76aa9304d1cfe2ec12d8",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/NVIDIA/physicsnemo/blob/main/README.md",
+        "sha256": "1860f1be8e6c9f984599e648c62880382dc81ddb2b364fc86edfeeb1ca4a1244",
+        "bytes": 28429
+      }
+    },
     "nvidia/skillevaluator": {
       "zh": "这是一个用来检查 AI 助手“技能包”（给 AI 看的说明和配套文件）好不好用的工具，能查质量、安全性和重复问题，还能对比用与不用某个技能时任务结果的变化。它适合开发或维护 AI 技能、插件的人，在合并代码前自动跑检查，不用自己写评估代码。",
       "generatedAt": "2026-12-17T03:03:40.517Z",
@@ -9237,6 +9328,19 @@
         "url": "https://github.com/opengeos/GeoLibre#readme",
         "sha256": "2ab231b135acc8de4e8b47abfcff694260822ff049d0cb760e585aae57ce0abd",
         "bytes": 21804
+      }
+    },
+    "openhackai/openhack": {
+      "zh": "OpenHack 是一个在本地运行的人工智能安全扫描工具，能帮你检查源代码，也能在获得授权后对运行中的网站做渗透测试（模拟攻击找漏洞）。它需要接入一个 AI 服务来工作，扫描记录和结果都保存在你自己的电脑上，不用注册账号，适合想自查代码和网站安全、又不想把资料上传到别人服务器的开发者。",
+      "generatedAt": "2026-12-21T04:23:44.583Z",
+      "model": "deepseek-v4-1-flash-economy-261017",
+      "promptVersion": 1,
+      "descriptionSha256": "e218756dcec56d932005fc65f1948238b54601a6d7680fd39ecdfffda2dc34a9",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/openhackai/OpenHack/blob/main/README.md",
+        "sha256": "1923260de2ef09077d429e6551ecf88f2f39032e54794a66360ae2efe0810e60",
+        "bytes": 24213
       }
     },
     "openhands/openhands": {
@@ -10690,6 +10794,19 @@
         "bytes": 46225
       }
     },
+    "seemoo-lab/openhaystack": {
+      "zh": "OpenHaystack 是一个让你自己动手做“防丢标签”的框架，借助苹果庞大的“查找”网络来定位个人蓝牙设备。你可以把它装到钥匙扣、背包或笔记本等支持蓝牙的设备上，附近 iPhone 发现后会帮忙上报位置。它适合想折腾自制追踪器、又需要一台 Mac 来运行配套程序的人，属于实验性软件。",
+      "generatedAt": "2026-12-21T04:23:46.834Z",
+      "model": "deepseek-v4-1-flash-economy-261017",
+      "promptVersion": 1,
+      "descriptionSha256": "e4585c110e01452d028bff22e3552f9c1124003af0a8ce1371b92ead845f97a6",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/seemoo-lab/openhaystack/blob/main/README.md",
+        "sha256": "e96b63904d64ebfe7f17a41a542ece0ceb155b2d5c93af4b0ea18c793ded292a",
+        "bytes": 11840
+      }
+    },
     "segfault42/heliosgen": {
       "zh": "HeliosGen 是一款免费开源的桌面软件，让你在无限画布上像搭积木一样把提示词、模型和参考图连成流程，批量生成 AI 图片和视频。它完全在本地运行，数据不出电脑，只需填入自己的 kie.ai 密钥，适合想自由搭建生成流程、不愿被订阅和积分绑住的用户。目前主要提供 macOS 版本。",
       "generatedAt": "2026-12-17T03:05:09.690Z",
@@ -10857,6 +10974,19 @@
         "url": "https://github.com/shy3130/tick-stock-panel#readme",
         "sha256": "1de80880fa16892f4c1b8dc60c2e20ef869a6c968599dc9de812ce19ba52b1dd",
         "bytes": 20630
+      }
+    },
+    "sickn33/agentic-awesome-skills": {
+      "zh": "这是一个给 AI 编程助手用的“技能库”，收录了三千多个可安装的技能，每个技能就是一份说明文件，让 AI 按固定套路完成审查代码、规划数据库迁移等具体任务。它支持 Claude Code、Codex、Cursor 等工具，适合想让 AI 助手干活更规范、更省心的开发者。",
+      "generatedAt": "2026-12-21T04:23:47.233Z",
+      "model": "deepseek-v4-1-flash-economy-261017",
+      "promptVersion": 1,
+      "descriptionSha256": "7a68b045be5f69bbd62d44f422c831a89bed03fd501e4e08ab24ba5f332e8e80",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/sickn33/agentic-awesome-skills/blob/main/README.md",
+        "sha256": "8be79afdf6d5e56da7a4dd122f950d94a98330232b06ca9baa4ba174bcef92a9",
+        "bytes": 184890
       }
     },
     "siddharthvaddem/openscreen": {
