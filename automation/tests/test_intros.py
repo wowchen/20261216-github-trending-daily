@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import io
 import json
 import shutil
 import sys
 import tempfile
 import unittest
+import urllib.error
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -72,6 +75,19 @@ class PromptAndNormalizeTests(unittest.TestCase):
         self.assertEqual(intros.normalize_zh("- 一个列表式回答"), "一个列表式回答")
         self.assertEqual(intros.normalize_zh("“带引号的句子”"), "带引号的句子")
         self.assertEqual(intros.normalize_zh(None), "")
+
+    def test_condense_zh_keeps_leading_sentences_without_markdown(self):
+        raw = (
+            "《3FS：高性能分布式文件系统》 **3FS** 是一款为 AI 训练设计的高性能分布式文件系统。"
+            "它利用 SSD 和 RDMA 网络提供共享存储层。\n- **第二点**：还有更多细节说明。"
+        )
+        condensed = intros.condense_zh(raw, limit=70)
+        self.assertTrue(condensed.startswith("3FS 是一款"), condensed)
+        self.assertNotIn("**", condensed)
+        self.assertNotIn("《", condensed)
+        self.assertLessEqual(len(condensed), 70)
+        self.assertTrue(condensed.endswith("。"), condensed)
+        self.assertEqual(intros.condense_zh("简短的一句话。", limit=70), "简短的一句话。")
 
 
 class RegistryValidationTests(unittest.TestCase):
@@ -209,6 +225,115 @@ class GenerateIntrosTests(unittest.TestCase):
         self.assertEqual(summary["generated"], 0)
         self.assertEqual(len(summary["failed"]), 2)
         self.assertIn("缺少模型 API Key", summary["failed"][0]["error"])
+
+    def _quota_http_error(self, code: str = "AccountQuotaExceeded") -> urllib.error.HTTPError:
+        if "RateLimit" in code:
+            message = "Requests are too frequent. Please reduce your request frequency, wait a short moment, and retry your request."
+        else:
+            message = (
+                "You have exceeded the monthly usage quota. It will reset at 2027-01-01 23:59:59 +0800 CST. "
+                "We recommend upgrading your plan for more quota, or waiting for the reset."
+            )
+        detail = json.dumps({"error": {"code": code, "message": message}}).encode("utf-8")
+        return urllib.error.HTTPError("https://primary.invalid/v1/chat/completions", 429, "Too Many Requests", {}, io.BytesIO(detail))
+
+    def test_quota_error_parks_primary_and_uses_local_fallback(self):
+        called_urls = []
+
+        class FakeResponse:
+            def __init__(self, payload):
+                self._body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def read(self):
+                return self._body
+
+        def fake_urlopen(request, timeout=None):
+            called_urls.append(request.full_url)
+            if "primary.invalid" in request.full_url:
+                raise self._quota_http_error()
+            return FakeResponse({"choices": [{"message": {"content": "这是一个把笔记整理成网页的小工具，适合不熟悉编程的人使用。"}}]})
+
+        settings = {
+            "baseUrl": "https://primary.invalid/v1",
+            "model": "stub-primary",
+            "apiKey": "primary-test-key",
+            "fallbacks": [
+                {"name": "local", "baseUrl": "http://127.0.0.1:11434/v1", "model": "qwen2:7b", "apiKey": "ollama"},
+            ],
+        }
+        with mock.patch.object(intros, "load_project_source", side_effect=self._fake_source), \
+             mock.patch.object(intros.urllib.request, "urlopen", side_effect=fake_urlopen):
+            summary = intros.generate_intros(self.root, settings=settings, workers=1, cache_dir=self.tmp / "cache")
+        self.assertTrue(summary["ok"], summary)
+        self.assertEqual(summary["generated"], 2)
+        self.assertEqual(summary["remaining"], 0)
+        # The exhausted primary is tried once, then parked for the second project.
+        self.assertEqual(len([url for url in called_urls if "primary.invalid" in url]), 1)
+        self.assertEqual(len([url for url in called_urls if "127.0.0.1:11434" in url]), 2)
+        doc = json.loads((self.root / "data" / "projects" / "intros.json").read_text(encoding="utf-8"))
+        self.assertEqual({entry["model"] for entry in doc["projects"].values()}, {"qwen2:7b"})
+        self.assertIn("笔记", doc["projects"]["demo/app"]["zh"])
+        state = json.loads((self.root / ".state" / "intro-provider-state.json").read_text(encoding="utf-8"))
+        parked = [item for key, item in state["providers"].items() if key.startswith("primary:stub-primary@primary.invalid")]
+        self.assertEqual(len(parked), 1)
+        self.assertEqual(parked[0]["code"], "AccountQuotaExceeded")
+        expected = datetime(2027, 1, 1, 15, 59, 59, tzinfo=timezone.utc).timestamp() + 60.0
+        self.assertAlmostEqual(parked[0]["blockedUntil"], expected, places=1)
+        self.assertNotIn("primary-test-key", json.dumps(state))
+
+    def test_quota_error_without_fallback_parks_provider_without_retry_storm(self):
+        calls = []
+
+        def fake_urlopen(request, timeout=None):
+            calls.append(request.full_url)
+            raise self._quota_http_error()
+
+        settings = {"baseUrl": "https://primary.invalid/v1", "model": "stub-primary", "apiKey": "primary-test-key"}
+        with mock.patch.object(intros, "load_project_source", side_effect=self._fake_source), \
+             mock.patch.object(intros.urllib.request, "urlopen", side_effect=fake_urlopen), \
+             mock.patch.object(intros.time, "sleep", side_effect=AssertionError("quota failure must not back off and retry")):
+            summary = intros.generate_intros(self.root, settings=settings, workers=1, cache_dir=self.tmp / "cache")
+        self.assertFalse(summary["ok"])
+        self.assertEqual(summary["generated"], 0)
+        self.assertEqual(len(summary["failed"]), 2)
+        self.assertEqual(len(calls), 1)
+        self.assertIn("配额用尽", summary["failed"][0]["error"])
+        self.assertIn("已暂停至", summary["failed"][1]["error"])
+
+    def test_rate_limit_is_retried_and_not_parked(self):
+        calls = []
+
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def read(self):
+                return json.dumps({"choices": [{"message": {"content": "这是一个帮助普通人整理笔记的小工具，打开就能用。"}}]}, ensure_ascii=False).encode("utf-8")
+
+        def fake_urlopen(request, timeout=None):
+            calls.append(request.full_url)
+            if len(calls) == 1:
+                raise self._quota_http_error(code="AccountRateLimitExceeded")
+            return FakeResponse()
+
+        settings = {"baseUrl": "https://primary.invalid/v1", "model": "stub-primary", "apiKey": "primary-test-key"}
+        with mock.patch.object(intros, "load_project_source", side_effect=self._fake_source), \
+             mock.patch.object(intros.urllib.request, "urlopen", side_effect=fake_urlopen), \
+             mock.patch.object(intros.time, "sleep", return_value=None):
+            summary = intros.generate_intros(self.root, settings=settings, workers=1, keys=["demo/cli"], cache_dir=self.tmp / "cache")
+        self.assertTrue(summary["ok"], summary)
+        self.assertEqual(summary["generated"], 1)
+        self.assertEqual(len(calls), 2)
+        self.assertFalse((self.root / ".state" / "intro-provider-state.json").exists())
 
 
 class StaleIntroTests(unittest.TestCase):

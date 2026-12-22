@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "note": "中文介绍是辅助阅读内容，不属于不可变榜单事实；按 owner/name 小写索引，由原始英文简介与 GitHub README 摘录综合生成，仅供理解项目，英文原简介仍完整保留在每日快照中。",
-  "generatedAt": "2026-12-21T04:23:47.234Z",
+  "generatedAt": "2026-12-22T04:29:32.667Z",
   "projects": {
     "0x4m4/hexstrike-ai": {
       "zh": "这是一个让 Claude、GPT 等 AI 助手直接调用 150 多种安全工具的平台，能自动完成渗透测试、漏洞发现和漏洞赏金任务。它适合做安全研究或授权的漏洞排查，但需要自己安装工具并配置 AI 客户端，有一定上手门槛。",
@@ -3147,6 +3147,19 @@
         "bytes": 12068
       }
     },
+    "deepseek-ai/3fs": {
+      "zh": "Fire-Flyer File System（3FS）是一个专为人工智能训练和推理工作负载设计的高性能分布式文件系统。它利用现代SSD和RDMA网络，提供一个共享存储层，简化了分布式应用的开发。3FS通过结合成千上万块SSD的吞吐量和数百个存储节点的网络带宽，实现了一种无位置感知的存储访问方式。",
+      "generatedAt": "2026-12-22T04:25:44.408Z",
+      "model": "qwen2:7b",
+      "promptVersion": 1,
+      "descriptionSha256": "c17a3d2566ca5b7252f2480ad6b36c954338987a320ee4c370693651f77c4a3e",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/deepseek-ai/3FS/blob/vnext/README.md",
+        "sha256": "e94f40bc50d2119c0e9d2e193b5ff309e3de5ebdbec1800c38a7a1c697d70620",
+        "bytes": 16602
+      }
+    },
     "denoland/celld": {
       "zh": "celld 是 Deno 公司开发的一个自托管分布式对象存储项目，原本用来在自己的服务器上运行可持久保存数据的分布式对象。不过 Deno 已被 Cloudflare 收购，这个项目不再发布新版本，相关技术并入 workerd。它适合关注自托管方案或想了解这段技术演变的开发者参考，不适合直接拿来部署使用。",
       "generatedAt": "2026-12-17T02:59:26.051Z",
@@ -5638,6 +5651,19 @@
       "descriptionSha256": "35aa151ea5b2ed6b4d7d62281718d1121b96faadfe1905cb8dd03acfd9c48252",
       "readme": null
     },
+    "huskerminion/techo5": {
+      "zh": "TECHO5 是一款基于 Linux 的开源固件，专为亚马逊 Echo Show 5 及其第一、二代产品设计。它替换了原有的 Fire OS 和 Alexa，采用小型 Alpine Linux 系统和单一程序来运行整个设备，确保您的语音指令直接发送至自家的 Home Assistant，而非亚马逊云端。",
+      "generatedAt": "2026-12-22T04:26:13.245Z",
+      "model": "qwen2:7b",
+      "promptVersion": 1,
+      "descriptionSha256": "d281087bbd8c89f03cca49ac4760af2994e5c5caea392442d94bf2e59f7f5243",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/HuskerMinion/techo5/blob/main/README.md",
+        "sha256": "3020ec026d973d2e3b253ac5c9ab7a3735f577d805605cd3e5956a543291497c",
+        "bytes": 22180
+      }
+    },
     "huxingyi/autoremesher": {
       "zh": "AutoRemesher 是一个免费的自动重拓扑工具，能把面数很多、结构杂乱的3D模型，自动整理成由四边形组成的干净网格，方便后续建模和动画制作。它支持 Windows、macOS 和 Linux，适合做三维设计、游戏或动画的人处理模型。",
       "generatedAt": "2026-12-17T03:01:17.214Z",
@@ -7706,16 +7732,16 @@
       }
     },
     "mengto/skills": {
-      "zh": "这个项目是设计师和开发者用 AI 编程助手做网页和游戏时可以直接拿来用的“技能包”，里面整理了作者自己作品中的具体做法，比如 3D 场景、像素游戏、页面动效等，每个技能都配有说明和可运行的代码示例。你只要把对应的技能说明交给 Codex、Claude Code 或 Cursor 这类 AI 编程工具，就能照着搭建自己想要的效果。适合想用 AI 做交互页面和游戏、但不想从零摸索的人参考。",
-      "generatedAt": "2026-12-17T03:02:54.323Z",
-      "model": "deepseek-v4-1-flash-economy-261017",
+      "zh": "MengTo/Skills 是一个开源项目，它汇集了来自设计和构建领域的 AI 技能，包括 Codex、Claude Code 和 Cursor 等 AI 编码代理。通过这个项目，设计师和构建者可以利用 AI 工具来开发应用程序和游戏。",
+      "generatedAt": "2026-12-22T04:27:52.957Z",
+      "model": "qwen2:7b",
       "promptVersion": 1,
-      "descriptionSha256": "410d49d0061fefb93bbc35f73bc9992b349f7a7fce7f9f45b0ee8ef8fdd06559",
+      "descriptionSha256": "6131e6f7214f940e4bcf94d6632987c7b3a2f27a4e0e6eda4d739a7126866ffb",
       "readme": {
-        "path": "README",
-        "url": "https://github.com/MengTo/Skills#readme",
-        "sha256": "d274fe3a1e0e7faf15ce1ed257343ee8c48af36f5dea67e0d288b2d30bc01ae6",
-        "bytes": 56493
+        "path": "README.md",
+        "url": "https://github.com/MengTo/Skills/blob/main/README.md",
+        "sha256": "7a7671ad6639f3d1ca675e1c3418fcb2b37009de639eb2c03f4a44229587855d",
+        "bytes": 60926
       }
     },
     "mengxi-ream/read-frog": {
@@ -8769,6 +8795,19 @@
         "url": "https://github.com/NVIDIA/auto-ontology#readme",
         "sha256": "59652cd2d249a2f27a8ec829a621aee4539604c6c16f4313ae14d4f98d4318b7",
         "bytes": 28029
+      }
+    },
+    "nvidia/garak": {
+      "zh": "Garak 是一个专为评估大型语言模型（LLM）安全性的工具，它能检测 LLM 驱动的应用程序在不希望的方式下失败的可能性。Garak 拥有超过 190 种探针，涵盖幻觉、数据泄露、提示注入、错误信息生成、毒性生成、逃脱等弱点。",
+      "generatedAt": "2026-12-22T04:26:45.379Z",
+      "model": "qwen2:7b",
+      "promptVersion": 1,
+      "descriptionSha256": "f58863557c235e21b091edd2f5bd1de8f344548f80a111c9dcdb1ee6f427fd85",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/NVIDIA/garak/blob/main/README.md",
+        "sha256": "8ff2914dd19b91292cb6bcdd7b3f0939a015047f89086db7eefe051c36927a45",
+        "bytes": 14619
       }
     },
     "nvidia/model-optimizer": {
@@ -10977,16 +11016,16 @@
       }
     },
     "sickn33/agentic-awesome-skills": {
-      "zh": "这是一个给 AI 编程助手用的“技能库”，收录了三千多个可安装的技能，每个技能就是一份说明文件，让 AI 按固定套路完成审查代码、规划数据库迁移等具体任务。它支持 Claude Code、Codex、Cursor 等工具，适合想让 AI 助手干活更规范、更省心的开发者。",
-      "generatedAt": "2026-12-21T04:23:47.233Z",
-      "model": "deepseek-v4-1-flash-economy-261017",
+      "zh": "Agentic Awesome Skills 是一个包含 3,899+ 个可重复使用的 AI 编码技能库，适用于 Claude Code、Codex、Cursor 和 Gemini CLI 等 AI 代码代理。每个 SKILL.md 文件为您的 AI 代理提供了一种解决任务的固定方法，从审查拉取请求到规划数据库迁移。",
+      "generatedAt": "2026-12-22T04:29:32.666Z",
+      "model": "qwen2:7b",
       "promptVersion": 1,
-      "descriptionSha256": "7a68b045be5f69bbd62d44f422c831a89bed03fd501e4e08ab24ba5f332e8e80",
+      "descriptionSha256": "48b3dfcce9e5030207b7bb8be14ddd39224e34a24b6fee7d5dc021543b3857d2",
       "readme": {
         "path": "README.md",
         "url": "https://github.com/sickn33/agentic-awesome-skills/blob/main/README.md",
-        "sha256": "8be79afdf6d5e56da7a4dd122f950d94a98330232b06ca9baa4ba174bcef92a9",
-        "bytes": 184890
+        "sha256": "d3f0c182690e032f10255e6450a84fcf554f6bad17d2d542d3f538f6a4d07301",
+        "bytes": 187776
       }
     },
     "siddharthvaddem/openscreen": {

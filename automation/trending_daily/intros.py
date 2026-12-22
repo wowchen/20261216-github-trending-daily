@@ -17,6 +17,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -30,6 +31,16 @@ DEFAULT_MODEL = "gpt-4o-mini"
 DEFAULT_MAX_README_CHARS = 5200
 MIN_ZH_CHARS = 12
 MAX_ZH_CHARS = 800
+# When a provider reports exhausted quota (often account-wide until a date stated
+# in the error) or rejects its credentials, park that provider so every project
+# and every following trigger goes straight to the next configured provider.
+PROVIDER_STATE_REL = ".state/intro-provider-state.json"
+DEFAULT_QUOTA_COOLDOWN_SECONDS = 6 * 3600
+DEFAULT_AUTH_COOLDOWN_SECONDS = 24 * 3600
+_RESET_RE = re.compile(r"reset at (\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})\s*([+-]\d{4})")
+_QUOTA_MARKERS = ("quota", "insufficient_balance", "insufficient balance", "billing", "balance")
+_PROVIDER_STATE_LOCK = threading.Lock()
+_LAST_USED = threading.local()
 
 INTRO_NOTE = (
     "中文介绍是辅助阅读内容，不属于不可变榜单事实；按 owner/name 小写索引，"
@@ -227,7 +238,33 @@ def normalize_zh(value: Any) -> str:
     return text
 
 
-def resolve_api_key(settings: Dict[str, Any]) -> str:
+def condense_zh(value: Any, limit: int = 170) -> str:
+    """Keep a local fallback's answer short and plain: leading sentences only, no Markdown."""
+    text = str(value or "")
+    text = re.sub(r"^\s*#+\s*", "", text, flags=re.M)
+    text = text.replace("**", "").replace("__", "").replace("\x60", "")
+    text = re.sub(r"《[^》]{1,40}》\s*", "", text)
+    text = re.sub(r"(?m)^\s*(?:[-*•]|\d+[.)、])\s*", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    sentences = [part.strip() for part in re.split(r"(?<=[。！？!?])", text) if part.strip()]
+    kept = ""
+    for sentence in sentences:
+        if not kept:
+            if len(sentence) > limit:
+                return sentence[: max(1, limit - 1)].rstrip("，、；:,") + "…"
+            kept = sentence
+        elif len(kept) + len(sentence) <= limit:
+            kept += sentence
+        else:
+            break
+    if kept:
+        return kept.strip()
+    return text[: max(1, limit - 1)] + "…"
+
+
+def resolve_api_key(settings: Dict[str, Any], allow_shared_env: bool = True) -> str:
     key = str(settings.get("apiKey") or "").strip()
     if key:
         return key
@@ -235,6 +272,8 @@ def resolve_api_key(settings: Dict[str, Any]) -> str:
     key = str(os.environ.get(env_name) or "").strip()
     if key:
         return key
+    if not allow_shared_env:
+        return ""
     for fallback in ("INTRO_API_KEY", "OPENAI_API_KEY", "VOLCENGINE_API_KEY"):
         key = str(os.environ.get(fallback) or "").strip()
         if key:
@@ -247,20 +286,166 @@ def _chat_url(base: str) -> str:
     return base if base.endswith("/chat/completions") else base + "/chat/completions"
 
 
-def call_chat_completion(settings: Dict[str, Any], messages: List[Dict[str, str]]) -> str:
-    api_key = resolve_api_key(settings)
+def _load_provider_state(path: Optional[str]) -> Dict[str, Any]:
+    if not path:
+        return {"schemaVersion": 1, "providers": {}}
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except Exception:
+        return {"schemaVersion": 1, "providers": {}}
+    if not isinstance(doc, dict) or not isinstance(doc.get("providers"), dict):
+        return {"schemaVersion": 1, "providers": {}}
+    return doc
+
+
+def _epoch_iso(epoch: float) -> str:
+    return datetime.fromtimestamp(epoch, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _provider_block(path: Optional[str], provider_id: str, now: Optional[float] = None) -> Optional[Dict[str, Any]]:
+    record = _load_provider_state(path).get("providers", {}).get(provider_id)
+    if not isinstance(record, dict):
+        return None
+    try:
+        until = float(record.get("blockedUntil") or 0)
+    except (TypeError, ValueError):
+        return None
+    return record if until > (time.time() if now is None else now) else None
+
+
+def _persist_provider_block(path: Optional[str], provider_id: str, until: float, code: str, reason: str) -> None:
+    if not path:
+        return
+    target = Path(path)
+    with _PROVIDER_STATE_LOCK:
+        doc = _load_provider_state(path)
+        now = time.time()
+        active: Dict[str, Any] = {}
+        for key, value in (doc.get("providers") or {}).items():
+            if not isinstance(value, dict):
+                continue
+            try:
+                if float(value.get("blockedUntil") or 0) > now:
+                    active[key] = value
+            except (TypeError, ValueError):
+                continue
+        active[provider_id] = {
+            "blockedUntil": float(until),
+            "blockedUntilIso": _epoch_iso(float(until)),
+            "code": code[:80],
+            "reason": reason[:240],
+            "recordedAt": iso_utc(),
+        }
+        payload = {"schemaVersion": 1, "updatedAt": iso_utc(), "providers": active}
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            temporary = target.with_name(target.name + ".tmp")
+            temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            os.replace(str(temporary), str(target))
+        except OSError:
+            pass
+
+
+def _provider_identity(name: str, provider: Dict[str, Any]) -> str:
+    base = str(provider.get("baseUrl") or DEFAULT_BASE_URL)
+    try:
+        host = urllib.parse.urlparse(base).netloc or base
+    except ValueError:
+        host = base
+    try:
+        key = resolve_api_key(provider)
+    except Exception:
+        key = ""
+    # Fingerprint only: the state file records which credential was parked, never the secret.
+    return "%s:%s@%s#%s" % (name, str(provider.get("model") or DEFAULT_MODEL), host, sha256_text(key)[:8])
+
+
+def provider_chain(settings: Dict[str, Any]) -> List[Tuple[str, Dict[str, Any], bool]]:
+    """Primary provider followed by optional `fallbacks` (OpenAI-compatible dicts)."""
+    primary = {key: value for key, value in settings.items() if not str(key).startswith("_")}
+    entries: List[Tuple[str, Dict[str, Any], bool]] = [("primary", primary, False)]
+    inherited = {key: primary[key] for key in ("temperature", "maxTokens", "disableThinking", "timeoutSeconds") if key in primary}
+    fallbacks = settings.get("fallbacks")
+    if isinstance(fallbacks, list):
+        for index, item in enumerate(fallbacks):
+            if not isinstance(item, dict):
+                continue
+            merged = dict(inherited)
+            merged.update(item)
+            name = str(item.get("name") or ("fallback-%d" % (index + 1)))
+            entries.append((name, merged, True))
+    return [(_provider_identity(name, provider), provider, is_fallback) for name, provider, is_fallback in entries]
+
+
+def last_used_provider(default: str = "") -> Tuple[str, str]:
+    value = getattr(_LAST_USED, "value", None)
+    if isinstance(value, dict):
+        return str(value.get("model") or default), str(value.get("provider") or "")
+    return default, ""
+
+
+def _parse_reset_epoch(detail: str, now: Optional[float] = None) -> Optional[float]:
+    match = _RESET_RE.search(detail or "")
+    if not match:
+        return None
+    try:
+        moment = datetime.strptime(" ".join(match.groups()), "%Y-%m-%d %H:%M:%S %z")
+    except ValueError:
+        return None
+    epoch = moment.timestamp() + 60.0
+    if epoch <= (time.time() if now is None else now):
+        return None
+    return epoch
+
+
+def _error_payload(detail: str) -> Tuple[str, str]:
+    try:
+        doc = json.loads(detail)
+    except Exception:
+        return "", ""
+    error = doc.get("error") if isinstance(doc, dict) else None
+    if not isinstance(error, dict):
+        return "", ""
+    return str(error.get("code") or ""), str(error.get("message") or "")
+
+
+def _run_provider_request(
+    provider: Dict[str, Any],
+    messages: List[Dict[str, str]],
+    provider_id: str,
+    state_path: Optional[str],
+    is_fallback: bool,
+) -> str:
+    api_key = resolve_api_key(provider, allow_shared_env=not is_fallback)
     if not api_key:
         raise DataValidationError("缺少模型 API Key：请设置 INTRO_API_KEY（或在 .state/intro-config.json 中配置 apiKey）")
-    url = _chat_url(str(settings.get("baseUrl") or DEFAULT_BASE_URL))
-    model = str(settings.get("model") or DEFAULT_MODEL)
-    timeout = float(settings.get("timeoutSeconds") or 60)
+    request_messages = messages
+    if is_fallback and (provider.get("maxPromptChars") or provider.get("promptSuffix")):
+        request_messages = [dict(item) for item in messages]
+        if request_messages:
+            last = request_messages[-1]
+            content = str(last.get("content") or "")
+            max_chars = int(provider.get("maxPromptChars") or 0)
+            marker = "<<<README"
+            if max_chars > 0 and len(content) > max_chars and marker in content:
+                head, tail = content.split(marker, 1)
+                budget = max_chars - len(head)
+                if budget > 200:
+                    content = head + marker + tail[:budget] + " …\nREADME>>>"
+            suffix = str(provider.get("promptSuffix") or "")
+            if suffix:
+                content = content + "\n" + suffix
+            last["content"] = content
+    url = _chat_url(str(provider.get("baseUrl") or DEFAULT_BASE_URL))
+    model = str(provider.get("model") or DEFAULT_MODEL)
+    timeout = float(provider.get("timeoutSeconds") or 60)
     payload: Dict[str, Any] = {
         "model": model,
-        "messages": messages,
-        "temperature": float(settings.get("temperature") if settings.get("temperature") is not None else 0.25),
-        "max_tokens": int(settings.get("maxTokens") or 600),
+        "messages": request_messages,
+        "temperature": float(provider.get("temperature") if provider.get("temperature") is not None else 0.25),
+        "max_tokens": int(provider.get("maxTokens") or 600),
     }
-    if settings.get("disableThinking", True):
+    if provider.get("disableThinking", True):
         payload["thinking"] = {"type": "disabled"}
     headers = {
         "Content-Type": "application/json",
@@ -284,7 +469,10 @@ def call_chat_completion(settings: Dict[str, Any], messages: List[Dict[str, str]
             if isinstance(content, list):
                 content = " ".join(str(part.get("text") or "") for part in content if isinstance(part, dict))
             content = normalize_zh(content)
+            if provider.get("condenseMaxChars"):
+                content = condense_zh(content, int(provider.get("condenseMaxChars") or 170))
             if content:
+                _LAST_USED.value = {"model": model, "provider": provider_id}
                 return content
             raise RuntimeError("模型返回了空内容")
         except urllib.error.HTTPError as exc:
@@ -294,14 +482,27 @@ def call_chat_completion(settings: Dict[str, Any], messages: List[Dict[str, str]
             except Exception:
                 pass
             last_error = exc
+            error_code, error_message = _error_payload(detail)
+            lowered = " ".join((error_code, error_message, detail)).lower()
+            quota_exhausted = any(marker in lowered for marker in _QUOTA_MARKERS)
+            if exc.code in (401, 403) or quota_exhausted:
+                until = _parse_reset_epoch(detail)
+                if until is None:
+                    cooldown = DEFAULT_QUOTA_COOLDOWN_SECONDS if quota_exhausted else DEFAULT_AUTH_COOLDOWN_SECONDS
+                    until = time.time() + cooldown
+                reason = error_message or detail.strip() or ("HTTP %d" % exc.code)
+                _persist_provider_block(state_path, provider_id, until, error_code or "HTTP_%d" % exc.code, reason)
+                what = "配额用尽" if quota_exhausted else "认证失败"
+                raise RuntimeError(
+                    "%s 模型通道暂不可用（HTTP %d，%s，暂停至 %s）：%s"
+                    % (provider_id, exc.code, what, _epoch_iso(until), reason[:160])
+                ) from exc
             if exc.code == 400 and "thinking" in payload:
                 payload.pop("thinking", None)
                 continue
             if exc.code == 400 and "temperature" in payload:
                 payload.pop("temperature", None)
                 continue
-            if exc.code in (401, 403):
-                raise DataValidationError("模型接口拒绝访问（HTTP %d）：%s" % (exc.code, detail)) from exc
             if exc.code in (408, 409, 429, 500, 502, 503, 504) and attempt < 4:
                 time.sleep(min(30, 2.0 * (2 ** attempt)))
                 continue
@@ -313,6 +514,24 @@ def call_chat_completion(settings: Dict[str, Any], messages: List[Dict[str, str]
                 continue
             raise RuntimeError("调用模型接口失败：%s" % exc) from exc
     raise RuntimeError("调用模型接口失败：%s" % last_error)
+
+
+def call_chat_completion(settings: Dict[str, Any], messages: List[Dict[str, str]]) -> str:
+    """Call the primary provider, then configured fallbacks; exhausted providers are parked."""
+    state_path = settings.get("_providerStatePath")
+    problems: List[str] = []
+    for provider_id, provider, is_fallback in provider_chain(settings):
+        blocked = _provider_block(state_path, provider_id) if state_path else None
+        if blocked is not None:
+            problems.append("%s 已暂停至 %s（%s）" % (provider_id, blocked.get("blockedUntilIso"), blocked.get("code") or "不可用"))
+            continue
+        try:
+            return _run_provider_request(provider, messages, provider_id, state_path, is_fallback)
+        except Exception as exc:
+            problems.append("%s: %s" % (provider_id, exc))
+    if not problems:
+        problems.append("没有配置模型通道")
+    raise RuntimeError("所有中文介绍模型通道均不可用：" + "；".join(problems))
 
 
 def _github_headers(token: str = "") -> Dict[str, str]:
@@ -481,6 +700,7 @@ def generate_one(
         {"role": "user", "content": user_prompt},
     ]
     last_problem = ""
+    _LAST_USED.value = None
     for attempt in range(3):
         zh = normalize_zh(call_chat_completion(settings, messages))
         problem = ""
@@ -492,10 +712,11 @@ def generate_one(
             problem = "生成内容包含换行"
         if not problem:
             description = str(project.get("description") or "").strip()
+            used_model, _used_provider = last_used_provider(str(settings.get("model") or DEFAULT_MODEL))
             entry: Dict[str, Any] = {
                 "zh": zh,
                 "generatedAt": iso_utc(),
-                "model": str(settings.get("model") or DEFAULT_MODEL),
+                "model": used_model,
                 "promptVersion": PROMPT_VERSION,
                 "descriptionSha256": sha256_text(description),
                 "readme": None,
@@ -538,6 +759,8 @@ def generate_intros(
 ) -> Dict[str, Any]:
     root = Path(repo_root)
     settings = dict(settings or {})
+    if not settings.get("_providerStatePath"):
+        settings["_providerStatePath"] = str(root / PROVIDER_STATE_REL)
     registry = load_intro_registry(root)
     entries: Dict[str, Any] = dict(registry.get("projects") or {})
     if projects is None:

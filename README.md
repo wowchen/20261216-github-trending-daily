@@ -64,6 +64,7 @@ python automation\run.py intros --workers 6 --json
 - **自动补全**：在本机创建一个不提交的 `.state/intro-config.json`（`enabled: true`、`baseUrl`、`model`、`apiKey` 或 `apiKeyEnv` 指向的环境变量名）。中文介绍补全发生在**榜单数据先提交并推送之后**：先发布当日事实与页面视图，再补 `maxPerRun` 条中文介绍并追加一个独立提交；因此模型限流、超时或不可用不会阻塞当日榜单上线。未启用或模型不可用时，网页自动回退英文原简介。
 - **过期刷新**：`descriptionSha256` 与当前英文简介不一致，或介绍生成时间超过 `refreshAfterDays`（默认 90 天）时，自动补全会重新抓取 README 并重生成；也可手动执行 `python automation\run.py intros --refresh-stale --max-age-days 90 --json`（`--refresh` 为全量重建）。
 - README 获取优先使用 GitHub API，可设置 `GITHUB_TOKEN` 提高限额；仓库没有 README 或已不可访问时只依据原始英文简介生成，并记录为没有可用 README。`verify` 会检查已收录工程的介绍覆盖率和格式。
+- **模型配额用尽时的本地回退**：`intro-config.json` 可加 `fallbacks` 数组，按顺序尝试其它 OpenAI 兼容通道（例如本机 Ollama：`{"name": "local-ollama", "baseUrl": "http://127.0.0.1:11434/v1", "model": "qwen2:7b", "apiKey": "ollama", "timeoutSeconds": 300, "maxTokens": 260, "disableThinking": false, "maxPromptChars": 2200, "condenseMaxChars": 170, "promptSuffix": "请只输出一段约100字的中文正文，不要标题、列表或加粗。"}`）。主通道返回配额用尽（如 `HTTP 429 AccountQuotaExceeded`，会读取报错中的重置时间）或 `401/403` 时，把该通道指纹与暂停截止时间写入不提交的 `.state/intro-provider-state.json`，同一轮其余项目及后续触发都直接跳过它，不再在每个项目上重复退避重试；普通限流 `AccountRateLimitExceeded` 仍按退避重试。回退通道只认自己显式配置的 `apiKey`/`apiKeyEnv`，不会复用主通道密钥；`maxPromptChars` 缩短 README 摘录，`promptSuffix` 追加更严格的指令，`condenseMaxChars` 在返回后去掉 Markdown/标题并只保留前面的完整句子。介绍记录里的 `model` 写实际生成它的模型。
 
 ## 数据口径（先看这一节）
 
