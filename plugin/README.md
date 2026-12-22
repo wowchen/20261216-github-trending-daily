@@ -53,3 +53,5 @@ Host 启动 `automation/run.py sync --trigger <reason> --json`，以 `.state/plu
 3. 两条通道都不可用 → 只记 warning，不抛出；启动与系统唤醒仍通过 Host 自身的 `SyncCoordinator` 正常同步。
 
 `fiberPhase` 应为 `active`；若为 `failed`，先看 DSH 插件诊断里的 `connection: RPC channels require a WebServer` 是否再次出现。
+
+**用当前 DSH 模型翻译中文介绍（`plugin/llm-bridge.js`）**：插件激活后在本机 `127.0.0.1` 的随机端口启动 OpenAI 兼容桥并把 `{baseUrl, apiKey, provider, model, pid}` 写入不提交的 `.state/intro-llm-bridge.json`。`POST /v1/chat/completions`（需 `Authorization: Bearer <每进程随机令牌>`）每次请求都实时读取 `agentDefaultModel.currentSelection()`，再经 DSH `llm` 服务的 `stream()` 调用用户当前选中的模型；优先带 `reasoningEffort: "off"` 关闭思考，模型不支持时自动退回默认思考设置。Python 的 `auto_intro_settings` / `_resolve_intro_cli_settings` 只要探测到存活的桥就把它作为主通道，所以切换 DSH 模型后下一次补全立即跟随，不再依赖 `.state/intro-config.json` 里的独立供应方密钥；`intro-config.json` 的 `fallbacks`（如本机 Ollama）只在桥不可用或调用失败时兜底。插件卸载时关闭 HTTP 监听并删除属于本进程的描述文件（只删除令牌匹配的文件，避免重载竞态误删新实例的桥）。

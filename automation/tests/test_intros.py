@@ -336,6 +336,83 @@ class GenerateIntrosTests(unittest.TestCase):
         self.assertFalse((self.root / ".state" / "intro-provider-state.json").exists())
 
 
+class DshBridgeSettingsTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="trending-intros-bridge-"))
+        self.root = self.tmp / "repo"
+        self.state = self.root / ".state"
+        self.state.mkdir(parents=True)
+        self.raw_config = {
+            "enabled": True,
+            "baseUrl": "https://ark.example.invalid/api/coding/v3",
+            "model": "old-cloud-model",
+            "apiKey": "old-cloud-key",
+            "fallbacks": [{"name": "local", "baseUrl": "http://127.0.0.1:11434/v1", "model": "qwen2:7b", "apiKey": "ollama"}],
+        }
+        (self.state / "intro-config.json").write_text(json.dumps(self.raw_config, ensure_ascii=False), encoding="utf-8")
+        self.bridge_descriptor = {
+            "schemaVersion": 1,
+            "baseUrl": "http://127.0.0.1:18488/v1",
+            "apiKey": "bridge-token-test",
+            "provider": "workbuddy",
+            "model": "deepseek-v4.1-flash",
+        }
+        (self.state / "intro-llm-bridge.json").write_text(json.dumps(self.bridge_descriptor), encoding="utf-8")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    class _Response:
+        def __init__(self, payload):
+            self.status = 200
+            self._body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def read(self):
+            return self._body
+
+    def test_running_dsh_active_model_is_preferred_over_separate_cloud_config(self):
+        health = {"ok": True, "service": "dsh-github-trending-daily", "provider": "workbuddy", "model": "deepseek-v4.1-flash"}
+        with mock.patch.object(intros.urllib.request, "urlopen", return_value=self._Response(health)) as opener:
+            settings = intros.auto_intro_settings(self.root)
+        self.assertIsNotNone(settings)
+        self.assertEqual(settings["baseUrl"], "http://127.0.0.1:18488/v1")
+        self.assertEqual(settings["apiKey"], "bridge-token-test")
+        self.assertEqual(settings["model"], "workbuddy/deepseek-v4.1-flash")
+        self.assertFalse(settings["disableThinking"])
+        # The local fallback chain stays configured behind the bridge.
+        self.assertEqual(settings["fallbacks"][0]["model"], "qwen2:7b")
+        request = opener.call_args[0][0]
+        self.assertEqual(request.full_url, "http://127.0.0.1:18488/v1/healthz")
+        self.assertEqual(request.get_header("Authorization"), "Bearer bridge-token-test")
+
+        # The health reply's live selection wins over a stale descriptor.
+        health["model"] = "glm-5-3-flash-260828"
+        with mock.patch.object(intros.urllib.request, "urlopen", return_value=self._Response(health)):
+            settings = intros.auto_intro_settings(self.root)
+        self.assertEqual(settings["model"], "workbuddy/glm-5-3-flash-260828")
+
+    def test_stale_or_unreachable_bridge_falls_back_to_configured_provider(self):
+        with mock.patch.object(intros.urllib.request, "urlopen", side_effect=urllib.error.URLError("connection refused")):
+            settings = intros.auto_intro_settings(self.root)
+        self.assertIsNotNone(settings)
+        self.assertEqual(settings["baseUrl"], "https://ark.example.invalid/api/coding/v3")
+        self.assertEqual(settings["model"], "old-cloud-model")
+        self.assertEqual(settings["apiKey"], "old-cloud-key")
+
+    def test_non_loopback_bridge_descriptor_is_rejected_without_probing(self):
+        self.bridge_descriptor["baseUrl"] = "http://192.168.1.20:18488/v1"
+        (self.state / "intro-llm-bridge.json").write_text(json.dumps(self.bridge_descriptor), encoding="utf-8")
+        with mock.patch.object(intros.urllib.request, "urlopen", side_effect=AssertionError("must not probe non-loopback bridge")):
+            settings = intros.auto_intro_settings(self.root)
+        self.assertEqual(settings["model"], "old-cloud-model")
+
+
 class StaleIntroTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="trending-intro-stale-"))

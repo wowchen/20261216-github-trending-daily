@@ -23,6 +23,7 @@ from trending_daily.intros import (  # noqa: E402
     DEFAULT_BASE_URL,
     DEFAULT_MODEL,
     INTROS_REL,
+    dsh_llm_bridge_settings,
     generate_intros,
     load_intro_registry,
     missing_project_keys,
@@ -243,6 +244,22 @@ def _load_local_intro_config(repo: Path) -> Dict[str, Any]:
 
 def _resolve_intro_cli_settings(args: argparse.Namespace, repo: Path) -> Dict[str, Any]:
     settings = dict(_load_local_intro_config(repo))
+    explicit_endpoint = bool(
+        getattr(args, "base_url", None)
+        or os.environ.get("INTRO_BASE_URL")
+        or getattr(args, "model", None)
+        or os.environ.get("INTRO_MODEL")
+    )
+    bridge = None if explicit_endpoint else dsh_llm_bridge_settings(repo)
+    if bridge is not None:
+        # While DSH is running, translate with the model the user currently has selected.
+        settings.update(bridge)
+        api_key_file = getattr(args, "api_key_file", None)
+        if api_key_file:
+            settings["apiKey"] = Path(api_key_file).expanduser().read_text(encoding="utf-8").strip()
+        github_token_env = getattr(args, "github_token_env", None) or "GITHUB_TOKEN"
+        settings["githubToken"] = os.environ.get(github_token_env) or os.environ.get("GH_TOKEN") or settings.get("githubToken") or ""
+        return settings
     settings["baseUrl"] = getattr(args, "base_url", None) or os.environ.get("INTRO_BASE_URL") or settings.get("baseUrl") or DEFAULT_BASE_URL
     settings["model"] = getattr(args, "model", None) or os.environ.get("INTRO_MODEL") or settings.get("model") or DEFAULT_MODEL
     api_key = ""

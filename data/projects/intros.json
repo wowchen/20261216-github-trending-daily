@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "note": "中文介绍是辅助阅读内容，不属于不可变榜单事实；按 owner/name 小写索引，由原始英文简介与 GitHub README 摘录综合生成，仅供理解项目，英文原简介仍完整保留在每日快照中。",
-  "generatedAt": "2026-12-22T04:29:32.667Z",
+  "generatedAt": "2026-12-22T05:06:19.812Z",
   "projects": {
     "0x4m4/hexstrike-ai": {
       "zh": "这是一个让 Claude、GPT 等 AI 助手直接调用 150 多种安全工具的平台，能自动完成渗透测试、漏洞发现和漏洞赏金任务。它适合做安全研究或授权的漏洞排查，但需要自己安装工具并配置 AI 客户端，有一定上手门槛。",
@@ -3148,9 +3148,9 @@
       }
     },
     "deepseek-ai/3fs": {
-      "zh": "Fire-Flyer File System（3FS）是一个专为人工智能训练和推理工作负载设计的高性能分布式文件系统。它利用现代SSD和RDMA网络，提供一个共享存储层，简化了分布式应用的开发。3FS通过结合成千上万块SSD的吞吐量和数百个存储节点的网络带宽，实现了一种无位置感知的存储访问方式。",
-      "generatedAt": "2026-12-22T04:25:44.408Z",
-      "model": "qwen2:7b",
+      "zh": "3FS 是一个面向 AI 训练和推理的高性能分布式文件系统，能把多台机器上的硬盘整合成一个共享存储空间。它适合需要处理大量训练数据、定期保存训练进度，或为推理提供缓存的团队使用。",
+      "generatedAt": "2026-12-22T05:05:10.544Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
       "promptVersion": 1,
       "descriptionSha256": "c17a3d2566ca5b7252f2480ad6b36c954338987a320ee4c370693651f77c4a3e",
       "readme": {
@@ -5652,9 +5652,9 @@
       "readme": null
     },
     "huskerminion/techo5": {
-      "zh": "TECHO5 是一款基于 Linux 的开源固件，专为亚马逊 Echo Show 5 及其第一、二代产品设计。它替换了原有的 Fire OS 和 Alexa，采用小型 Alpine Linux 系统和单一程序来运行整个设备，确保您的语音指令直接发送至自家的 Home Assistant，而非亚马逊云端。",
-      "generatedAt": "2026-12-22T04:26:13.245Z",
-      "model": "qwen2:7b",
+      "zh": "这是一套给第一、二代 Echo Show 5 等智能屏幕和音箱换系统的开源固件，用轻量 Linux 替换安卓，去掉 Alexa 和亚马逊云，让设备变成接自家 Home Assistant 的语音终端，自带屏幕界面、本地唤醒词和可自动回退的升级。适合喜欢折腾智能家居的人，它是业余项目，装前记得留好备份。",
+      "generatedAt": "2026-12-22T05:05:10.837Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
       "promptVersion": 1,
       "descriptionSha256": "d281087bbd8c89f03cca49ac4760af2994e5c5caea392442d94bf2e59f7f5243",
       "readme": {
@@ -7732,9 +7732,9 @@
       }
     },
     "mengto/skills": {
-      "zh": "MengTo/Skills 是一个开源项目，它汇集了来自设计和构建领域的 AI 技能，包括 Codex、Claude Code 和 Cursor 等 AI 编码代理。通过这个项目，设计师和构建者可以利用 AI 工具来开发应用程序和游戏。",
-      "generatedAt": "2026-12-22T04:27:52.957Z",
-      "model": "qwen2:7b",
+      "zh": "这是一套开源的 AI 技能包，作者把自己做网页、3D 场景和游戏时用到的做法整理成一份份 SKILL.md 说明文件。把文件交给 Codex、Claude Code 或 Cursor 这类 AI 编程助手，就能让它参考示例来做页面、动画和游戏效果。适合想用 AI 动手搭应用和游戏的设计师、开发者。",
+      "generatedAt": "2026-12-22T05:05:37.670Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
       "promptVersion": 1,
       "descriptionSha256": "6131e6f7214f940e4bcf94d6632987c7b3a2f27a4e0e6eda4d739a7126866ffb",
       "readme": {
@@ -8798,9 +8798,9 @@
       }
     },
     "nvidia/garak": {
-      "zh": "Garak 是一个专为评估大型语言模型（LLM）安全性的工具，它能检测 LLM 驱动的应用程序在不希望的方式下失败的可能性。Garak 拥有超过 190 种探针，涵盖幻觉、数据泄露、提示注入、错误信息生成、毒性生成、逃脱等弱点。",
-      "generatedAt": "2026-12-22T04:26:45.379Z",
-      "model": "qwen2:7b",
+      "zh": "garak 是一个免费的大模型漏洞扫描工具，用来检查基于大语言模型的应用会不会出现胡说八道、数据泄露、提示词注入、生成有害内容或被越狱等问题。它提供190多种测试项，可检查本地模型、模型接口和带防护的应用，适合给大模型产品做安全自查的开发者、测试人员和安全人员。",
+      "generatedAt": "2026-12-22T05:05:27.174Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
       "promptVersion": 1,
       "descriptionSha256": "f58863557c235e21b091edd2f5bd1de8f344548f80a111c9dcdb1ee6f427fd85",
       "readme": {
@@ -11016,9 +11016,9 @@
       }
     },
     "sickn33/agentic-awesome-skills": {
-      "zh": "Agentic Awesome Skills 是一个包含 3,899+ 个可重复使用的 AI 编码技能库，适用于 Claude Code、Codex、Cursor 和 Gemini CLI 等 AI 代码代理。每个 SKILL.md 文件为您的 AI 代理提供了一种解决任务的固定方法，从审查拉取请求到规划数据库迁移。",
-      "generatedAt": "2026-12-22T04:29:32.666Z",
-      "model": "qwen2:7b",
+      "zh": "这是一个给 AI 编程助手的技能库，收录 3899 多个可安装技能，支持 Claude Code、Codex、Cursor、Gemini CLI 等工具。每个技能对应一套可重复使用的做法，比如审查代码或规划数据库迁移。适合想给 AI 助手补充现成工作流程的人，AAS Core 还能让助手查找、比较技能并预览安装计划。",
+      "generatedAt": "2026-12-22T05:06:19.810Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
       "promptVersion": 1,
       "descriptionSha256": "48b3dfcce9e5030207b7bb8be14ddd39224e34a24b6fee7d5dc021543b3857d2",
       "readme": {

@@ -13,9 +13,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SyncCoordinator } from './coordinator.js';
 import { registerHostChannel } from './rpc.js';
+import { createLlmBridge } from './llm-bridge.js';
 
 const PLUGIN_NAME = '@local/dsh-github-trending-daily';
-const PLUGIN_VERSION = '1.0.1';
+const PLUGIN_VERSION = '1.0.2';
 const CHANNEL = '/github-trending-daily';
 const CLIENT_REASONS = new Set(['window-active', 'window-visible', 'network-online']);
 
@@ -106,6 +107,16 @@ export function apply(ctx, config) {
   const python = resolvePython(options);
   const statusPath = path.join(repoDir, '.state', 'plugin-status.json');
   const env = buildEnv();
+  // Loopback OpenAI-compatible endpoint backed by the DSH model the user is running.
+  // The Python intro pipeline prefers it over any separately configured API key.
+  const llmBridge = createLlmBridge(ctx, {
+    statePath: path.join(repoDir, '.state', 'intro-llm-bridge.json'),
+    logger: { info: logInfo, warn: logWarn, error: logError },
+  });
+  const bridgeReady = llmBridge.start().catch((error) => {
+    logWarn('LLM bridge unavailable; intro generation falls back to configured providers:', error && error.message ? error.message : error);
+    return null;
+  });
 
   let disposed = false;
   let activeChild = null;
@@ -136,6 +147,7 @@ export function apply(ctx, config) {
 
   async function runTask(reason) {
     if (disposed) return { ok: false, aborted: true, exitCode: null, durationMs: 0, error: 'plugin disposed' };
+    await bridgeReady;
     const startedMs = Date.now();
     const startedAt = new Date(startedMs).toISOString();
     persistState({ running: true, lastTrigger: reason, currentStartedAt: startedAt });
@@ -296,6 +308,7 @@ export function apply(ctx, config) {
           dying.once('close', () => { clearTimeout(timer); resolve(); });
         });
       }
+      try { await llmBridge.close(); } catch (error) { logWarn('LLM bridge close failed', error); }
       if (channel) {
         try { channel.dispose(); } catch (error) { logWarn('RPC channel dispose failed', error); }
       }

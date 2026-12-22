@@ -35,6 +35,7 @@ MAX_ZH_CHARS = 800
 # in the error) or rejects its credentials, park that provider so every project
 # and every following trigger goes straight to the next configured provider.
 PROVIDER_STATE_REL = ".state/intro-provider-state.json"
+DSH_LLM_BRIDGE_REL = ".state/intro-llm-bridge.json"
 DEFAULT_QUOTA_COOLDOWN_SECONDS = 6 * 3600
 DEFAULT_AUTH_COOLDOWN_SECONDS = 24 * 3600
 _RESET_RE = re.compile(r"reset at (\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})\s*([+-]\d{4})")
@@ -286,6 +287,63 @@ def _chat_url(base: str) -> str:
     return base if base.endswith("/chat/completions") else base + "/chat/completions"
 
 
+def dsh_llm_bridge_settings(repo_root: Path) -> Optional[Dict[str, Any]]:
+    """Return an OpenAI-compatible provider pointing at the running DSH plugin's active model.
+
+    The plugin serves the loopback bridge and writes `.state/intro-llm-bridge.json`
+    with its ephemeral bearer token. A stale descriptor (DSH closed or reloaded) is
+    ignored after a quick authenticated health probe, so CLI runs outside DSH keep
+    using the regular configured providers.
+    """
+    path = Path(repo_root) / DSH_LLM_BRIDGE_REL
+    if not path.is_file():
+        return None
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(doc, dict):
+        return None
+    base = str(doc.get("baseUrl") or "").strip().rstrip("/")
+    token = str(doc.get("apiKey") or "").strip()
+    if not base or not token:
+        return None
+    try:
+        parsed = urllib.parse.urlparse(base)
+    except ValueError:
+        return None
+    if parsed.scheme != "http" or parsed.hostname not in ("127.0.0.1", "localhost", "::1"):
+        return None
+    request = urllib.request.Request(
+        base + "/healthz",
+        headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=1.5) as response:
+            status = getattr(response, "status", None)
+            if status is None and hasattr(response, "getcode"):
+                status = response.getcode()
+            if status != 200:
+                return None
+            health = json.loads(response.read().decode("utf-8", errors="replace"))
+    except Exception:
+        return None
+    if not isinstance(health, dict) or health.get("ok") is not True:
+        return None
+    provider = str(health.get("provider") or doc.get("provider") or "").strip()
+    model = str(health.get("model") or doc.get("model") or "").strip()
+    label = "%s/%s" % (provider, model) if provider and model else (model or provider or "dsh-active-model")
+    return {
+        "name": "dsh-active-llm",
+        "baseUrl": base,
+        "apiKey": token,
+        "apiKeyEnv": "",
+        "model": label,
+        "disableThinking": False,
+    }
+
+
 def _load_provider_state(path: Optional[str]) -> Dict[str, Any]:
     if not path:
         return {"schemaVersion": 1, "providers": {}}
@@ -472,7 +530,8 @@ def _run_provider_request(
             if provider.get("condenseMaxChars"):
                 content = condense_zh(content, int(provider.get("condenseMaxChars") or 170))
             if content:
-                _LAST_USED.value = {"model": model, "provider": provider_id}
+                returned_model = str(doc.get("model") or "").strip() if isinstance(doc, dict) else ""
+                _LAST_USED.value = {"model": returned_model or model, "provider": provider_id}
                 return content
             raise RuntimeError("模型返回了空内容")
         except urllib.error.HTTPError as exc:
@@ -858,6 +917,11 @@ def auto_intro_settings(repo_root: Path) -> Optional[Dict[str, Any]]:
     if not isinstance(raw, dict) or not raw.get("enabled"):
         return None
     settings = dict(raw)
+    bridge = dsh_llm_bridge_settings(repo_root)
+    if bridge is not None:
+        # Prefer the model currently selected in DSH; its login/endpoint stays inside DSH.
+        settings.update(bridge)
+        return settings
     if not resolve_api_key(settings):
         return None
     settings.setdefault("baseUrl", DEFAULT_BASE_URL)

@@ -64,6 +64,7 @@ python automation\run.py intros --workers 6 --json
 - **自动补全**：在本机创建一个不提交的 `.state/intro-config.json`（`enabled: true`、`baseUrl`、`model`、`apiKey` 或 `apiKeyEnv` 指向的环境变量名）。中文介绍补全发生在**榜单数据先提交并推送之后**：先发布当日事实与页面视图，再补 `maxPerRun` 条中文介绍并追加一个独立提交；因此模型限流、超时或不可用不会阻塞当日榜单上线。未启用或模型不可用时，网页自动回退英文原简介。
 - **过期刷新**：`descriptionSha256` 与当前英文简介不一致，或介绍生成时间超过 `refreshAfterDays`（默认 90 天）时，自动补全会重新抓取 README 并重生成；也可手动执行 `python automation\run.py intros --refresh-stale --max-age-days 90 --json`（`--refresh` 为全量重建）。
 - README 获取优先使用 GitHub API，可设置 `GITHUB_TOKEN` 提高限额；仓库没有 README 或已不可访问时只依据原始英文简介生成，并记录为没有可用 README。`verify` 会检查已收录工程的介绍覆盖率和格式。
+- **优先使用 DSH 正在运行的 LLM**：Host 插件 [plugin/llm-bridge.js](plugin/llm-bridge.js) 启动一个只绑定 `127.0.0.1` 随机端口、带每进程随机 Bearer 令牌的 OpenAI 兼容桥（描述文件为不提交的 `.state/intro-llm-bridge.json`）。每次翻译请求都实时读取 DSH 的 `agentDefaultModel.currentSelection()` 并通过 `llm.stream` 调用当前选中的供应方/模型（例如 `workbuddy/deepseek-v4.1-flash`），自动关闭思考（不支持时退回模型默认）；因此**在 DSH 里切换模型后下一次翻译立即生效**，不需要单独的火山方舟 API Key。Python 管线先用带令牌的 `/v1/healthz` 探测桥是否存活，存活就以它为主通道（介绍条目的 `model` 记录实际返回的 `供应方/模型`）；DSH 未运行或桥文件过期时自动忽略并继续用下面的配置通道。插件卸载时会关闭桥并删除描述文件。
 - **模型配额用尽时的本地回退**：`intro-config.json` 可加 `fallbacks` 数组，按顺序尝试其它 OpenAI 兼容通道（例如本机 Ollama：`{"name": "local-ollama", "baseUrl": "http://127.0.0.1:11434/v1", "model": "qwen2:7b", "apiKey": "ollama", "timeoutSeconds": 300, "maxTokens": 260, "disableThinking": false, "maxPromptChars": 2200, "condenseMaxChars": 170, "promptSuffix": "请只输出一段约100字的中文正文，不要标题、列表或加粗。"}`）。主通道返回配额用尽（如 `HTTP 429 AccountQuotaExceeded`，会读取报错中的重置时间）或 `401/403` 时，把该通道指纹与暂停截止时间写入不提交的 `.state/intro-provider-state.json`，同一轮其余项目及后续触发都直接跳过它，不再在每个项目上重复退避重试；普通限流 `AccountRateLimitExceeded` 仍按退避重试。回退通道只认自己显式配置的 `apiKey`/`apiKeyEnv`，不会复用主通道密钥；`maxPromptChars` 缩短 README 摘录，`promptSuffix` 追加更严格的指令，`condenseMaxChars` 在返回后去掉 Markdown/标题并只保留前面的完整句子。介绍记录里的 `model` 写实际生成它的模型。
 
 ## 数据口径（先看这一节）
@@ -269,7 +270,7 @@ Python 测试覆盖：
 - 中文介绍：README 清洗（徽章/图片/HTML/代码块）、提示词同时包含英文原简介与 README、输出规范化、登记表校验与覆盖率、单个项目失败隔离、已存在条目跳过、本地自动补全开关、描述变化/超龄的过期刷新（`refreshAfterDays` 默认 90 天）；三个主页面默认深色且仍可记住浅色选择，`changes.html` 是无索引兼容跳转。
 - 页面视图与静态化：确定性视图内容（首页只含当日/趋势、日视图只含当日介绍、项目视图只含自身轨迹）、项目分页、视图幂等写入与旧文件清理、静态项目/日期页无 JS 可读、相对链接、RSS/JSON Feed、Sitemap、CSV/NDJSON 导出、静态页清理，以及真实数据载荷预算（首屏视图、单日视图、项目分片中位数上限）。
 
-Node 测试共 18 项：Host 调度器的单任务/合并/焦点冷却/失败后恢复不被冷却封锁/启动延迟竞态只跑一次/异常隔离/注销，Host 通道注册（原生 `connection.rpc` 优先、被拒时降级到 WebServer 路由、无效请求拒绝、处理器异常隔离、无载体明确报错），以及 Client 监听器在模拟 DSH 上下文中的 focus / visibilitychange / online / pageshow 映射、650 ms 去抖、RPC 失败容错和资源清理。“已安装并启动同步”的直接证据来自 DSH 插件列表、插件运行状态与 `.state/plugin-status.json`；“窗口切回后实际触发”的验证来自等价上下文测试，而非对真实 DSH 窗口的强制操作。
+Node 测试共 24 项：Host 调度器的单任务/合并/焦点冷却/失败后恢复不被冷却封锁/启动延迟竞态只跑一次/异常隔离/注销，Host 通道注册（原生 `connection.rpc` 优先、被拒时降级到 WebServer 路由、无效请求拒绝、处理器异常隔离、无载体明确报错），DSH 活动模型桥（消息与系统提示转换、实时读取当前 `provider/model`、`reasoningEffort=off` 优先及不支持时重试、令牌鉴权、描述文件生命周期），以及 Client 监听器在模拟 DSH 上下文中的 focus / visibilitychange / online / pageshow 映射、650 ms 去抖、RPC 失败容错和资源清理。“已安装并启动同步”的直接证据来自 DSH 插件列表、插件运行状态与 `.state/plugin-status.json`；“窗口切回后实际触发”的验证来自等价上下文测试，而非对真实 DSH 窗口的强制操作。
 
 ## 排错
 
