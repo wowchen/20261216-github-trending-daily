@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "50f33c659b0768ef5a6bb70fd691d353d5024803c366e87bf5e55bc5acb0fc59",
+  "sourceFingerprint": "5974e87836b15fb39490c1b9e116c97cadefbb0dc6896005d6e9822a19a8cee7",
   "description": "每个项目按日期升序排列的上榜观测序列，由全部日数据重建。",
   "projects": {
     "0x4m4/hexstrike-ai": [
@@ -186,6 +186,15 @@
         "starsToday": 180,
         "order": 5,
         "rank": 5,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-22",
+        "stars": 23464,
+        "forks": 2761,
+        "starsToday": 442,
+        "order": 11,
+        "rank": 11,
         "source": "github-trending-direct"
       }
     ],
@@ -2424,6 +2433,15 @@
         "order": 9,
         "rank": 5,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-22",
+        "stars": 326356,
+        "forks": 47661,
+        "starsToday": 616,
+        "order": 10,
+        "rank": 10,
+        "source": "github-trending-direct"
       }
     ],
     "affaan-m/everything-claude-code": [
@@ -15783,6 +15801,15 @@
         "order": 13,
         "rank": 13,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-22",
+        "stars": 133255,
+        "forks": 14977,
+        "starsToday": 1640,
+        "order": 5,
+        "rank": 5,
+        "source": "github-trending-direct"
       }
     ],
     "decolua/9router": [
@@ -15967,6 +15994,17 @@
         "order": 11,
         "rank": 10,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "deepseek-ai/3fs": [
+      {
+        "date": "2026-12-22",
+        "stars": 11660,
+        "forks": 1267,
+        "starsToday": 396,
+        "order": 14,
+        "rank": 14,
+        "source": "github-trending-direct"
       }
     ],
     "denoland/celld": [
@@ -20407,6 +20445,15 @@
         "order": 10,
         "rank": 10,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-22",
+        "stars": 12612,
+        "forks": 974,
+        "starsToday": 793,
+        "order": 6,
+        "rank": 6,
+        "source": "github-trending-direct"
       }
     ],
     "fathah/hermes-desktop": [
@@ -23924,6 +23971,15 @@
         "order": 1,
         "rank": 1,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-22",
+        "stars": 6837,
+        "forks": 600,
+        "starsToday": 1839,
+        "order": 3,
+        "rank": 3,
+        "source": "github-trending-direct"
       }
     ],
     "google/magika": [
@@ -25909,6 +25965,15 @@
         "order": 2,
         "rank": 2,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-22",
+        "stars": 1216,
+        "forks": 365,
+        "starsToday": 471,
+        "order": 13,
+        "rank": 13,
+        "source": "github-trending-direct"
       }
     ],
     "hkuds/ai-trader": [
@@ -26595,6 +26660,15 @@
         "starsToday": 78,
         "order": 14,
         "rank": 14,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-22",
+        "stars": 41773,
+        "forks": 6704,
+        "starsToday": 311,
+        "order": 7,
+        "rank": 7,
         "source": "github-trending-direct"
       }
     ],
@@ -27493,6 +27567,17 @@
         "order": 7,
         "rank": 8,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "huskerminion/techo5": [
+      {
+        "date": "2026-12-22",
+        "stars": 1756,
+        "forks": 229,
+        "starsToday": 159,
+        "order": 12,
+        "rank": 12,
+        "source": "github-trending-direct"
       }
     ],
     "huxingyi/autoremesher": [
@@ -31646,6 +31731,15 @@
         "starsToday": 1369,
         "order": 3,
         "rank": 3,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-22",
+        "stars": 9033,
+        "forks": 579,
+        "starsToday": 1926,
+        "order": 2,
+        "rank": 2,
         "source": "github-trending-direct"
       }
     ],
@@ -35940,6 +36034,15 @@
         "order": 23,
         "rank": 2,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-22",
+        "stars": 12516,
+        "forks": 1358,
+        "starsToday": 505,
+        "order": 16,
+        "rank": 16,
+        "source": "github-trending-direct"
       }
     ],
     "mengxi-ream/read-frog": [
@@ -41261,6 +41364,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "nvidia/garak": [
+      {
+        "date": "2026-12-22",
+        "stars": 11956,
+        "forks": 1831,
+        "starsToday": 678,
+        "order": 8,
+        "rank": 8,
+        "source": "github-trending-direct"
+      }
+    ],
     "nvidia/model-optimizer": [
       {
         "date": "2026-09-26",
@@ -45990,6 +46104,15 @@
         "starsToday": 511,
         "order": 12,
         "rank": 12,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-22",
+        "stars": 4162,
+        "forks": 672,
+        "starsToday": 1134,
+        "order": 4,
+        "rank": 4,
         "source": "github-trending-direct"
       }
     ],
@@ -52723,6 +52846,15 @@
         "order": 11,
         "rank": 5,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-22",
+        "stars": 5731,
+        "forks": 543,
+        "starsToday": 115,
+        "order": 9,
+        "rank": 9,
+        "source": "github-trending-direct"
       }
     ],
     "scholay/rimes": [
@@ -53984,6 +54116,15 @@
         "starsToday": 613,
         "order": 7,
         "rank": 7,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-22",
+        "stars": 53482,
+        "forks": 7705,
+        "starsToday": 753,
+        "order": 1,
+        "rank": 1,
         "source": "github-trending-direct"
       }
     ],
@@ -64446,6 +64587,15 @@
         "order": 22,
         "rank": 11,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-22",
+        "stars": 78204,
+        "forks": 60266,
+        "starsToday": 137,
+        "order": 15,
+        "rank": 15,
+        "source": "github-trending-direct"
       }
     ],
     "zilliztech/claude-context": [
