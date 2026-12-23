@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "5974e87836b15fb39490c1b9e116c97cadefbb0dc6896005d6e9822a19a8cee7",
+  "sourceFingerprint": "d91b815a213f34fc3b60fdff427d13cd08fcb46375d86d40f3970cef3bd33de4",
   "description": "每个项目按日期升序排列的上榜观测序列，由全部日数据重建。",
   "projects": {
     "0x4m4/hexstrike-ai": [
@@ -195,6 +195,15 @@
         "starsToday": 442,
         "order": 11,
         "rank": 11,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 23735,
+        "forks": 2778,
+        "starsToday": 338,
+        "order": 12,
+        "rank": 12,
         "source": "github-trending-direct"
       }
     ],
@@ -3602,6 +3611,15 @@
         "order": 19,
         "rank": 9,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 59976,
+        "forks": 4652,
+        "starsToday": 63,
+        "order": 9,
+        "rank": 9,
+        "source": "github-trending-direct"
       }
     ],
     "alibaba/opensandbox": [
@@ -16005,6 +16023,15 @@
         "order": 14,
         "rank": 14,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 12117,
+        "forks": 1291,
+        "starsToday": 568,
+        "order": 3,
+        "rank": 3,
+        "source": "github-trending-direct"
       }
     ],
     "denoland/celld": [
@@ -18614,6 +18641,15 @@
         "order": 22,
         "rank": 18,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 128515,
+        "forks": 16715,
+        "starsToday": 321,
+        "order": 16,
+        "rank": 16,
+        "source": "github-trending-direct"
       }
     ],
     "earthtojake/text-to-cad": [
@@ -20453,6 +20489,15 @@
         "starsToday": 793,
         "order": 6,
         "rank": 6,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 13249,
+        "forks": 1005,
+        "starsToday": 802,
+        "order": 15,
+        "rank": 15,
         "source": "github-trending-direct"
       }
     ],
@@ -23660,6 +23705,15 @@
         "order": 8,
         "rank": 8,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 32406,
+        "forks": 3200,
+        "starsToday": 510,
+        "order": 8,
+        "rank": 8,
+        "source": "github-trending-direct"
       }
     ],
     "google-research/paper-orchestra": [
@@ -23980,6 +24034,15 @@
         "order": 3,
         "rank": 3,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 8187,
+        "forks": 736,
+        "starsToday": 2312,
+        "order": 2,
+        "rank": 2,
+        "source": "github-trending-direct"
       }
     ],
     "google/magika": [
@@ -24130,6 +24193,15 @@
         "order": 10,
         "rank": 1,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 26712,
+        "forks": 2231,
+        "starsToday": 117,
+        "order": 5,
+        "rank": 5,
+        "source": "github-trending-direct"
       }
     ],
     "googleapis/mcp-toolbox": [
@@ -24764,6 +24836,15 @@
         "order": 24,
         "rank": 6,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 100630,
+        "forks": 14733,
+        "starsToday": 417,
+        "order": 20,
+        "rank": 20,
+        "source": "github-trending-direct"
       }
     ],
     "hakanseven12/opencadstudio": [
@@ -26670,6 +26751,15 @@
         "order": 7,
         "rank": 7,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 42397,
+        "forks": 6749,
+        "starsToday": 838,
+        "order": 6,
+        "rank": 6,
+        "source": "github-trending-direct"
       }
     ],
     "hkuds/vimax": [
@@ -28456,6 +28546,15 @@
         "order": 20,
         "rank": 3,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 7444,
+        "forks": 355,
+        "starsToday": 127,
+        "order": 17,
+        "rank": 17,
+        "source": "github-trending-direct"
       }
     ],
     "jamiepine/voicebox": [
@@ -30439,6 +30538,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "kalil0321/reverse-api-engineer": [
+      {
+        "date": "2026-12-23",
+        "stars": 7768,
+        "forks": 784,
+        "starsToday": 324,
+        "order": 4,
+        "rank": 4,
+        "source": "github-trending-direct"
+      }
+    ],
     "kangarooking/cangjie-skill": [
       {
         "date": "2026-07-30",
@@ -31740,6 +31850,15 @@
         "starsToday": 1926,
         "order": 2,
         "rank": 2,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 10415,
+        "forks": 644,
+        "starsToday": 1949,
+        "order": 19,
+        "rank": 19,
         "source": "github-trending-direct"
       }
     ],
@@ -36042,6 +36161,15 @@
         "starsToday": 505,
         "order": 16,
         "rank": 16,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 13143,
+        "forks": 1398,
+        "starsToday": 920,
+        "order": 11,
+        "rank": 11,
         "source": "github-trending-direct"
       }
     ],
@@ -40497,6 +40625,15 @@
         "order": 7,
         "rank": 10,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 167298,
+        "forks": 17500,
+        "starsToday": 432,
+        "order": 14,
+        "rank": 14,
+        "source": "github-trending-direct"
       }
     ],
     "nibzard/awesome-agentic-patterns": [
@@ -41373,6 +41510,15 @@
         "order": 8,
         "rank": 8,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 12506,
+        "forks": 1877,
+        "starsToday": 1025,
+        "order": 7,
+        "rank": 7,
+        "source": "github-trending-direct"
       }
     ],
     "nvidia/model-optimizer": [
@@ -41402,6 +41548,17 @@
         "order": 13,
         "rank": 4,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "nvidia/noca": [
+      {
+        "date": "2026-12-23",
+        "stars": 8677,
+        "forks": 775,
+        "starsToday": 2518,
+        "order": 1,
+        "rank": 1,
+        "source": "github-trending-direct"
       }
     ],
     "nvidia/openshell": [
@@ -46113,6 +46270,15 @@
         "starsToday": 1134,
         "order": 4,
         "rank": 4,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-23",
+        "stars": 4965,
+        "forks": 774,
+        "starsToday": 1089,
+        "order": 10,
+        "rank": 10,
         "source": "github-trending-direct"
       }
     ],
@@ -59990,6 +60156,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "twbs/bootstrap": [
+      {
+        "date": "2026-12-23",
+        "stars": 175383,
+        "forks": 78581,
+        "starsToday": 22,
+        "order": 13,
+        "rank": 13,
+        "source": "github-trending-direct"
+      }
+    ],
     "twentyhq/twenty": [
       {
         "date": "2026-03-26",
@@ -61718,6 +61895,17 @@
         "order": 20,
         "rank": 3,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "vitejs/vite": [
+      {
+        "date": "2026-12-23",
+        "stars": 84777,
+        "forks": 9338,
+        "starsToday": 42,
+        "order": 18,
+        "rank": 18,
+        "source": "github-trending-direct"
       }
     ],
     "vllm-project/vllm": [
