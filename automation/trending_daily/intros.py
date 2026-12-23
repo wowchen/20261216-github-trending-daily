@@ -505,6 +505,9 @@ def _run_provider_request(
     }
     if provider.get("disableThinking", True):
         payload["thinking"] = {"type": "disabled"}
+    extra_body = provider.get("extraBody")
+    if isinstance(extra_body, dict):
+        payload.update(extra_body)
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
@@ -526,7 +529,13 @@ def _run_provider_request(
             content = message.get("content")
             if isinstance(content, list):
                 content = " ".join(str(part.get("text") or "") for part in content if isinstance(part, dict))
+            reasoning = message.get("reasoning")
             content = normalize_zh(content)
+            if not content and isinstance(reasoning, str) and reasoning.strip():
+                raise RuntimeError(
+                    "模型只返回了思考过程（在 reasoning 字段，content 为空）：该思考型模型需要通过 extraBody 关闭思考，"
+                    "例如 Ollama 用 {\"reasoning_effort\": \"none\"}"
+                )
             if provider.get("condenseMaxChars"):
                 content = condense_zh(content, int(provider.get("condenseMaxChars") or 170))
             if content:

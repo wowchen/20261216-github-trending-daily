@@ -264,7 +264,7 @@ class GenerateIntrosTests(unittest.TestCase):
             "model": "stub-primary",
             "apiKey": "primary-test-key",
             "fallbacks": [
-                {"name": "local", "baseUrl": "http://127.0.0.1:11434/v1", "model": "qwen2:7b", "apiKey": "ollama"},
+                {"name": "local", "baseUrl": "http://127.0.0.1:11434/v1", "model": "qwen3.5:4b", "apiKey": "ollama"},
             ],
         }
         with mock.patch.object(intros, "load_project_source", side_effect=self._fake_source), \
@@ -277,7 +277,7 @@ class GenerateIntrosTests(unittest.TestCase):
         self.assertEqual(len([url for url in called_urls if "primary.invalid" in url]), 1)
         self.assertEqual(len([url for url in called_urls if "127.0.0.1:11434" in url]), 2)
         doc = json.loads((self.root / "data" / "projects" / "intros.json").read_text(encoding="utf-8"))
-        self.assertEqual({entry["model"] for entry in doc["projects"].values()}, {"qwen2:7b"})
+        self.assertEqual({entry["model"] for entry in doc["projects"].values()}, {"qwen3.5:4b"})
         self.assertIn("笔记", doc["projects"]["demo/app"]["zh"])
         state = json.loads((self.root / ".state" / "intro-provider-state.json").read_text(encoding="utf-8"))
         parked = [item for key, item in state["providers"].items() if key.startswith("primary:stub-primary@primary.invalid")]
@@ -335,6 +335,61 @@ class GenerateIntrosTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         self.assertFalse((self.root / ".state" / "intro-provider-state.json").exists())
 
+    def _capturing_urlopen(self, payload_capturer, content):
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def read(self):
+                return json.dumps({"choices": [{"message": {"content": content}}]}, ensure_ascii=False).encode("utf-8")
+
+        def fake_urlopen(request, timeout=None):
+            payload_capturer.append(json.loads(request.data.decode("utf-8")))
+            return FakeResponse()
+
+        return fake_urlopen
+
+    def test_extra_body_fields_are_merged_into_the_request_payload(self):
+        captured = []
+        settings = {
+            "baseUrl": "https://primary.invalid/v1",
+            "model": "qwen3.5:4b",
+            "apiKey": "test-key",
+            "disableThinking": False,
+            "extraBody": {"reasoning_effort": "none"},
+        }
+        with mock.patch.object(intros, "load_project_source", side_effect=self._fake_source), \
+             mock.patch.object(intros.urllib.request, "urlopen", side_effect=self._capturing_urlopen(captured, "这是一个帮助普通人整理笔记的小工具，打开就能用。")):
+            summary = intros.generate_intros(self.root, settings=settings, workers=1, keys=["demo/cli"], cache_dir=self.tmp / "cache")
+        self.assertTrue(summary["ok"], summary)
+        payload = captured[0]
+        self.assertEqual(payload["model"], "qwen3.5:4b")
+        self.assertEqual(payload["reasoning_effort"], "none")
+        self.assertNotIn("thinking", payload)
+
+    def test_reasoning_only_reply_reports_the_missing_think_switch(self):
+        class ReasoningResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def read(self):
+                return json.dumps({"choices": [{"message": {"content": "", "reasoning": "思考过程……"}}]}, ensure_ascii=False).encode("utf-8")
+
+        settings = {"baseUrl": "https://primary.invalid/v1", "model": "think-model", "apiKey": "test-key"}
+        with mock.patch.object(intros, "load_project_source", side_effect=self._fake_source), \
+             mock.patch.object(intros.urllib.request, "urlopen", return_value=ReasoningResponse()), \
+             mock.patch.object(intros.time, "sleep", return_value=None):
+            summary = intros.generate_intros(self.root, settings=settings, workers=1, keys=["demo/cli"], cache_dir=self.tmp / "cache")
+        self.assertFalse(summary["ok"])
+        self.assertIn("extraBody", summary["failed"][0]["error"])
+        self.assertIn("reasoning_effort", summary["failed"][0]["error"])
+
 
 class DshBridgeSettingsTests(unittest.TestCase):
     def setUp(self):
@@ -347,7 +402,7 @@ class DshBridgeSettingsTests(unittest.TestCase):
             "baseUrl": "https://ark.example.invalid/api/coding/v3",
             "model": "old-cloud-model",
             "apiKey": "old-cloud-key",
-            "fallbacks": [{"name": "local", "baseUrl": "http://127.0.0.1:11434/v1", "model": "qwen2:7b", "apiKey": "ollama"}],
+            "fallbacks": [{"name": "local", "baseUrl": "http://127.0.0.1:11434/v1", "model": "qwen3.5:4b", "apiKey": "ollama"}],
         }
         (self.state / "intro-config.json").write_text(json.dumps(self.raw_config, ensure_ascii=False), encoding="utf-8")
         self.bridge_descriptor = {
@@ -386,7 +441,7 @@ class DshBridgeSettingsTests(unittest.TestCase):
         self.assertEqual(settings["model"], "workbuddy/deepseek-v4.1-flash")
         self.assertFalse(settings["disableThinking"])
         # The local fallback chain stays configured behind the bridge.
-        self.assertEqual(settings["fallbacks"][0]["model"], "qwen2:7b")
+        self.assertEqual(settings["fallbacks"][0]["model"], "qwen3.5:4b")
         request = opener.call_args[0][0]
         self.assertEqual(request.full_url, "http://127.0.0.1:18488/v1/healthz")
         self.assertEqual(request.get_header("Authorization"), "Bearer bridge-token-test")
