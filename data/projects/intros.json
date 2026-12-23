@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "note": "中文介绍是辅助阅读内容，不属于不可变榜单事实；按 owner/name 小写索引，由原始英文简介与 GitHub README 摘录综合生成，仅供理解项目，英文原简介仍完整保留在每日快照中。",
-  "generatedAt": "2026-12-22T05:06:19.812Z",
+  "generatedAt": "2026-12-23T00:04:31.218Z",
   "projects": {
     "0x4m4/hexstrike-ai": {
       "zh": "这是一个让 Claude、GPT 等 AI 助手直接调用 150 多种安全工具的平台，能自动完成渗透测试、漏洞发现和漏洞赏金任务。它适合做安全研究或授权的漏洞排查，但需要自己安装工具并配置 AI 客户端，有一定上手门槛。",
@@ -6405,6 +6405,19 @@
         "bytes": 147528
       }
     },
+    "kalil0321/reverse-api-engineer": {
+      "zh": "这个工具能自动分析任意网站实际用到的后台接口，并生成一个可以直接在程序里调用的代码包，省去手动抓包和拼接请求的麻烦。它既可以配合 Claude Code、Codex 等 AI 编程助手自动完成，也支持你手动浏览网站后生成 Python、JavaScript、Go 等多种语言的调用代码，适合想从网站快速取数据或做自动化、又不想折腾底层网络细节的开发者。",
+      "generatedAt": "2026-12-23T00:04:16.436Z",
+      "model": "workbuddy/deepseek-v4-pro",
+      "promptVersion": 1,
+      "descriptionSha256": "ba9a3d35f4c1e6015fd0ea5af72d8aa0e843a58b40816346c81e7aa184f816d9",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/kalil0321/reverse-api-engineer/blob/main/README.md",
+        "sha256": "98046bce1c8fc200a8a4216260055bb2a62a54bf2e00d800f94ee6b9b1a1328d",
+        "bytes": 20689
+      }
+    },
     "kangarooking/cangjie-skill": {
       "zh": "这个项目能把书、长视频、播客里的方法提炼成 AI 可以直接调用的“技能”，让你看完、听完后真正拿得出可用的方法，而不是让笔记和收藏吃灰。它适合想学以致用、又不想被长篇内容淹没的人，比如读书多却用不上、收藏视频从不回看的人。",
       "generatedAt": "2026-12-17T03:01:51.609Z",
@@ -8821,6 +8834,19 @@
         "url": "https://github.com/NVIDIA/Model-Optimizer#readme",
         "sha256": "1f17ff2d9de0f02b59d812aef33b231c15b50fc1ec77d5dd6f632551a8af0d10",
         "bytes": 20840
+      }
+    },
+    "nvidia/noca": {
+      "zh": "NOCA 是 NVIDIA 提供的一个实验性工具包，主要面向研究 AI 智能体（能自主操作电脑的 AI 程序）安全性的人。它能在一台隔离的电脑上自动完成桌面软件、浏览器和命令行终端里的任务，并允许研究者更换负责规划与执行的模型、查看工具审批和操作记录。适合想在受控环境中评估这类 AI 行为的人。",
+      "generatedAt": "2026-12-23T00:04:26.460Z",
+      "model": "workbuddy/deepseek-v4-pro",
+      "promptVersion": 1,
+      "descriptionSha256": "62ce4642091937cd9d1d5f22f9a99e9a82fcc7986a85e0a166d185a3c882a9f2",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/NVIDIA/NOCA/blob/main/README.md",
+        "sha256": "54de50b2ac6f99d74ea81736ddf4ea29ec033ec0270bfee628dd0b7198f1400d",
+        "bytes": 18189
       }
     },
     "nvidia/openshell": {
@@ -12271,6 +12297,19 @@
         "bytes": 15995
       }
     },
+    "twbs/bootstrap": {
+      "zh": "Bootstrap 是一个很流行的网页开发工具包，把按钮、导航栏、表单等常用样式和交互提前做好，你直接拿来用就能快速搭出页面。它特别强调适配手机和电脑等不同屏幕，优先保证在手机上看起来舒服，适合刚开始做网页的人使用。目前项目主分支正在开发第六版，第五版的文档和代码在另一个分支仍可查看。",
+      "generatedAt": "2026-12-23T00:04:18.207Z",
+      "model": "workbuddy/deepseek-v4-pro",
+      "promptVersion": 1,
+      "descriptionSha256": "b1df20ffb9911750d0c906e055aa36208fe7ab1682511f16b296fb9eb136604c",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/twbs/bootstrap/blob/main/README.md",
+        "sha256": "542af25bc0365d874f4e90bdf19c4393581db8937b04ffe0644a8f40fa992cba",
+        "bytes": 12682
+      }
+    },
     "twentyhq/twenty": {
       "zh": "Twenty 是一个开源的客户关系管理系统（CRM，就是帮公司记录和管理客户信息的工具），可以看作 Salesforce 的开放替代品，并且专门为 AI 场景做了设计。它面向技术团队，提供对象、视图、工作流和智能助手等基础模块，还能用代码扩展和定制，像管理代码一样管理自己的 CRM。适合想自己搭建、灵活调整客户管理系统的开发团队。",
       "generatedAt": "2026-12-17T03:06:11.887Z",
@@ -12750,6 +12789,19 @@
         "url": "https://github.com/vitali87/code-graph-rag#readme",
         "sha256": "9cffd3c1cc1aee5c32d804b2835d2372a7c4fd961897f1473b52566056dade20",
         "bytes": 13839
+      }
+    },
+    "vitejs/vite": {
+      "zh": "Vite 是一种面向现代网页项目的开发工具，最大优点是启动快、改代码后页面几乎立刻更新。它内置开发服务器，能让你边写代码边在浏览器里实时看到效果，也提供上线前的打包命令，把代码整理成加载更快、体积更小的静态文件。此外它支持插件扩展，并带有完整的类型提示，适合做网页开发的人使用。",
+      "generatedAt": "2026-12-23T00:04:31.217Z",
+      "model": "workbuddy/deepseek-v4-pro",
+      "promptVersion": 1,
+      "descriptionSha256": "8e2037ed4c7a3e94b93181c63d09c71a083bf694c4b3e718fa3a350aa808ea02",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/vitejs/vite/blob/main/README.md",
+        "sha256": "588718673f32a3691b8e75b93fb4c2f8e8bc9a6dc0bf61794ba7b6c006594111",
+        "bytes": 3416
       }
     },
     "vllm-project/vllm": {
