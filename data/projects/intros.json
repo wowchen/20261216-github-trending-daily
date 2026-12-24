@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "note": "中文介绍是辅助阅读内容，不属于不可变榜单事实；按 owner/name 小写索引，由原始英文简介与 GitHub README 摘录综合生成，仅供理解项目，英文原简介仍完整保留在每日快照中。",
-  "generatedAt": "2026-12-23T00:04:31.218Z",
+  "generatedAt": "2026-12-24T02:24:05.157Z",
   "projects": {
     "0x4m4/hexstrike-ai": {
       "zh": "这是一个让 Claude、GPT 等 AI 助手直接调用 150 多种安全工具的平台，能自动完成渗透测试、漏洞发现和漏洞赏金任务。它适合做安全研究或授权的漏洞排查，但需要自己安装工具并配置 AI 客户端，有一定上手门槛。",
@@ -1075,6 +1075,19 @@
         "url": "https://github.com/antoniaci/blackbird#readme",
         "sha256": "6ae21a5edb92a320c6559003cdfea64b5ff02609c6f312dfb502c4b38c553de9",
         "bytes": 3323
+      }
+    },
+    "apache/kafka": {
+      "zh": "Apache Kafka 是一个开源的分布式事件流平台。“分布式”指它由多台机器协同工作，“事件流”可以理解为让数据像流水一样持续不断地产生、传输和处理。成千上万的公司用它来搭建高性能的数据管道、做实时数据分析、打通不同系统之间的数据，以及支撑关键业务应用。它适合需要在系统之间高效、稳定地搬运大量数据的开发者团队。",
+      "generatedAt": "2026-12-24T02:23:51.034Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "b22960c62e991e26b98611660035a52663525cc866e0461e10189ea71979dedd",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/apache/kafka/blob/trunk/README.md",
+        "sha256": "5550c38ce0519656f04aab69250ae7cdff499040bcb67c95bfb34f1b0dfc7e9a",
+        "bytes": 14713
       }
     },
     "apache/maka": {
@@ -3303,6 +3316,19 @@
         "bytes": 4693
       }
     },
+    "dmlc/xgboost": {
+      "zh": "XGBoost 是一个流行的机器学习工具库，专注于“梯度提升”这类算法（简单说，就是通过不断叠加多棵决策树来一步步纠正预测误差的方法）。它的特点是速度快、准确度高，既能在自己的电脑上运行，也能部署到 Spark、Hadoop 等集群环境处理数十亿条数据，并支持 Python、R、Java 等多种编程语言。适合需要在表格类数据上做分类或预测的数据科学工作者和开发者使用。",
+      "generatedAt": "2026-12-24T02:23:52.497Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "f50b111ea5c9ccc6836b9513aa9de1b50c72c756059b5b771e9f5ebf8741bfde",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/dmlc/xgboost/blob/master/README.md",
+        "sha256": "e59e190ef0d17e289c86a2b8b76c623f86128d724300fecaec2a4c46075e2367",
+        "bytes": 4608
+      }
+    },
     "dmnote-app/dmnote": {
       "zh": "这是一个给游戏画面加键盘按键显示的小工具，最初为音乐游戏 DJMAX RESPECT V 设计，也能用在其他游戏里。它能实时显示按键、统计按键次数和每秒按键数，还能自定义外观，适合想直播或录游戏视频、展示手速的玩家。",
       "generatedAt": "2026-12-17T02:59:32.441Z",
@@ -3667,6 +3693,19 @@
         "bytes": 5147
       }
     },
+    "electron/electron": {
+      "zh": "Electron 是一个免费开源的开发工具，让人用网页技术（HTML、CSS 和 JavaScript，也就是平时写网页用的几种语言）来制作电脑上的桌面软件，而且一套代码就能同时在 Windows、macOS 和 Linux 三大系统上运行。它基于 Node.js（一种运行 JavaScript 的环境）和 Chromium（谷歌浏览器的核心），知名的代码编辑器 Visual Studio Code 就是用它做的。适合会网页开发、想给 Windows 或 Mac 做软件的人使用。",
+      "generatedAt": "2026-12-24T02:23:51.761Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "5d493a18f44bef9c8671a9295c60da45eb8e71de65ebd51bc90e2861f6300b07",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/electron/electron/blob/main/README.md",
+        "sha256": "cb788749d3f0d3991e9c17b0cbcd9fd15a8c9bd73e45874d0a936fdbd9d3745b",
+        "bytes": 4450
+      }
+    },
     "elementalsouls/claude-bughunter": {
       "zh": "这是一套给 Claude Code 用的“技能包”，装上之后，Claude 会从普通聊天助手变成懂行的漏洞挖掘和红队（模拟攻击）助手，能按你描述的目标自动调用对应技能，覆盖网页漏洞、企业身份与基础设施攻击等场景。它适合做漏洞赏金、Web 渗透测试的安全人员，且只针对可从公网访问的外部目标。",
       "generatedAt": "2026-12-17T02:59:49.473Z",
@@ -3732,6 +3771,19 @@
         "bytes": 16515
       }
     },
+    "eslint/eslint": {
+      "zh": "ESLint 是一个检查 JavaScript 代码的工具，能自动找出代码里的毛病（比如写法不当、容易出错的地方）并帮你修正。它像一位“代码审查员”，检查规则可以自由增删，你要用 JavaScript 写代码、尤其是初学者想养成好习惯时，它会很有用。",
+      "generatedAt": "2026-12-24T02:23:54.685Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "a344404bba27f554536ce8131b9e38a2cd37a26bc39cfc1294b1482525d4fec4",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/eslint/eslint/blob/main/README.md",
+        "sha256": "ac1aab86f4e3e12a32bf6a688079981a736969958415fea6fea00cef58536655",
+        "bytes": 20401
+      }
+    },
     "eternity4719/howtolivebetter": {
       "zh": "这是一份讲怎么把日子过得更划算的生活指南，收录了七百多条建议，涵盖防病长寿、急救、省钱理财、法律风险、医保社保、婚育育儿、创业合规和出国学技能等。每条都写明要花多少成本、能换回什么、证据有多可靠，只引用期刊论文和官方文件。适合想少踩坑、少花冤枉钱的普通人随手翻阅，挑几条用就行，不必全做。",
       "generatedAt": "2026-12-17T02:59:52.582Z",
@@ -3769,6 +3821,19 @@
         "url": "https://github.com/ethanplusai/sellbird#readme",
         "sha256": "23a60a1f41b0392505d41ee16948d85ae1c687623ee6e8ea5739291a4e52c23f",
         "bytes": 17720
+      }
+    },
+    "evanw/esbuild": {
+      "zh": "esbuild 是一个打包工具（就是把网页项目里成百上千个零散的代码文件合并成少数几个文件的程序），主打一个字：快，速度比传统工具高出十倍甚至一百倍。它自带对 JavaScript、CSS、TypeScript、JSX 的支持，还能顺手做代码压缩等常见优化，适合写网页的开发者在发布网站前使用。",
+      "generatedAt": "2026-12-24T02:23:56.169Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "c73a60f98688279369c910491273c429d10219301944cfa393c88fb185b1ea0b",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/evanw/esbuild/blob/main/README.md",
+        "sha256": "d9233b2fb0eb5c20dd5371d0ec627bfeacede26cb5781cb19e645798ea21c585",
+        "bytes": 2104
       }
     },
     "ever-co/ever-gauzy": {
@@ -4640,6 +4705,19 @@
         "url": "https://github.com/gofr-dev/gofr#readme",
         "sha256": "b58da0c98ccff9964f08256a1948e659b6f783ccc2222a908bcaf3b508c8ad82",
         "bytes": 7870
+      }
+    },
+    "gohugoio/hugo": {
+      "zh": "Hugo 是一个用 Go 语言编写的“静态网站生成器”——你写好文字和图片，它帮你自动生成可直接上网的网页，速度快到几秒就能建好整个站点。适合想搭博客、作品集、文档或公司官网的个人和团队，即使不熟悉编程也能上手，还内置了改完内容立刻预览、多语言支持等实用功能。",
+      "generatedAt": "2026-12-24T02:23:56.577Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "e5de4d6aad8af226e392f0cc68666fb3e707fa0e41b89593bac5f7d77b56f5a1",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/gohugoio/hugo/blob/master/README.md",
+        "sha256": "60967e0abdcdd24e8c1b2273d2b12ecd2f644b6a11db112e80239404f8073f73",
+        "bytes": 7652
       }
     },
     "golang/go": {
@@ -8238,6 +8316,19 @@
         "bytes": 50790
       }
     },
+    "mlflow/mlflow": {
+      "zh": "MLflow 是一个开源的 AI 工程平台，能帮你开发、调试、评测和监控 AI 应用，比如聊天机器人（大语言模型应用）和智能体（能自动完成任务的 AI 程序），也支持传统机器学习模型的训练和部署。它好比 AI 项目的“记录本加质检员”：可以追踪程序运行的每一步细节（称为“追踪”）、自动打分测试效果、管理提示词（就是你写给 AI 的指令）的不同版本，还能统一管理各类模型接口和控制花费。无论个人还是团队都能用，可以装在自己电脑或公司服务器上，不绑定任何厂商。",
+      "generatedAt": "2026-12-24T02:24:00.246Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "d2baddda7e69879c8e15dc56773b14abc52bf1c8cc4aa2a35ba3558a7dd41812",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/mlflow/mlflow/blob/master/README.md",
+        "sha256": "718bae6db750d8a4ddaf61f67021d7f3b9b21f08ef801dd836d66d848b486793",
+        "bytes": 33566
+      }
+    },
     "mnfst/manifest": {
       "zh": "这是一个开源的 AI 模型网关，把各家 API 密钥、订阅服务和本地模型统一接到一个兼容 OpenAI 的接口上，每次提问自动分给合适的模型，还能记录花费、设置限额，并在请求失败时切换到备用模型。它适合想摆脱单一厂商绑定、控制 AI 使用成本的个人开发者和智能体用户。",
       "generatedAt": "2026-12-17T03:03:11.200Z",
@@ -8303,6 +8394,19 @@
         "bytes": 26207
       }
     },
+    "mongodb/mongo": {
+      "zh": "MongoDB 是一个开源数据库，就像一个存放和查询数据的大仓库，特点是数据不是按传统表格存储，而是以灵活的“文档”形式组织。它包含数据库服务程序（mongod）和分片路由器（mongos，用于把数据分散到多台机器上管理），还配套提供命令行工具和图形化管理界面。它适合开发者给自己的网站或应用存储数据，大多数常见编程语言都有对应的连接工具，个人可以免费使用。",
+      "generatedAt": "2026-12-24T02:24:00.536Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "46358be89903204e68a7d8d897de5407e82d059b11d7e9a7aec0b453fd67a2bb",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/mongodb/mongo/blob/master/README.md",
+        "sha256": "324fe9796f02f44479e9ac1898a23109c38577c22cb7443139bda25a2e5f653e",
+        "bytes": 2258
+      }
+    },
     "moonshine-ai/moonshine": {
       "zh": "这是一个开源的语音 AI 工具包，帮开发者做出能实时对话的语音应用：把说话转成文字、听懂意图，再把文字读出来。它全部在设备本地运行，不用账号和密钥，速度快也保护隐私，适合做语音助手或语音界面的开发者。",
       "generatedAt": "2026-12-17T03:03:16.349Z",
@@ -8353,6 +8457,19 @@
         "url": "https://github.com/morluto/rea#readme",
         "sha256": "d55c16ac15f80966c5e4d1d04529d772e38e62ec4755bd68f66e4734aab77937",
         "bytes": 13836
+      }
+    },
+    "mrdoob/three.js": {
+      "zh": "three.js 是一个用 JavaScript 编写的 3D 库（也就是让网页能显示立体三维画面的工具包），目标是好用、轻量，且在各种浏览器里都能运行。你只需几行代码就能在网页里搭出场景、放上一个会旋转的立方体之类的东西，适合想在网页上做三维展示或动画的开发者。",
+      "generatedAt": "2026-12-24T02:24:01.038Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "7523c91fc62f531863df444503cfcc933aad192f32a1f3fa5bf91331a808e5d3",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/mrdoob/three.js/blob/dev/README.md",
+        "sha256": "d553d824625a07d7690de93af6f8daf13d6aaed42700929d7ce4e725fa5ef10d",
+        "bytes": 2969
       }
     },
     "msitarzewski/agency-agents": {
@@ -10147,6 +10264,19 @@
         "url": "https://github.com/putyy/res-downloader#readme",
         "sha256": "6c86f5098a389390779467d27038f2951587e510744237e4485acc5dd657e3c4",
         "bytes": 4536
+      }
+    },
+    "pydantic/pydantic": {
+      "zh": "Pydantic 是一个 Python 工具库，用来检查数据是否符合你规定的格式，比如某个字段必须是文字、某个数字必须在一定范围内，数据不对就自动报错。你只需用 Python 自带的类型标注（就是写在变量后面的类型说明）来描述数据长什么样，它就能帮你自动完成检查。它适合写程序时需要处理外部数据（如表单、接口返回内容）的 Python 开发者，速度快、好用，而且提示快捷、和常见开发工具兼容良好。",
+      "generatedAt": "2026-12-24T02:24:05.132Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "ce404ee070b9b25a1cf89e8540cc8a01072d2cb2aaa07b75a1bb4d3f741ede21",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/pydantic/pydantic/blob/main/README.md",
+        "sha256": "e25dddc4aeaf6be0b2150d1c4e2b905b2466d811d3f2c6b3923d897c9f6f399e",
+        "bytes": 3562
       }
     },
     "pytest-dev/pytest": {
