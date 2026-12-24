@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "site": "GitHub 每日热榜",
   "timezone": "Asia/Shanghai",
-  "sourceFingerprint": "d91b815a213f34fc3b60fdff427d13cd08fcb46375d86d40f3970cef3bd33de4",
+  "sourceFingerprint": "eed3eff80246e559d1c8302e12a8a7649847ec7889f43d5487889950cb647fc5",
   "firstDate": "2026-03-17",
-  "lastDate": "2026-12-23",
-  "totalDays": 282,
-  "totalProjects": 1043,
-  "totalObservations": 6975,
+  "lastDate": "2026-12-24",
+  "totalDays": 283,
+  "totalProjects": 1053,
+  "totalObservations": 6998,
   "sourceCounts": {
-    "github-trending-direct": 7,
+    "github-trending-direct": 8,
     "awesome-trending-repos": 275
   },
   "sources": [
@@ -27,16 +27,16 @@
     }
   ],
   "aggregate": {
-    "totalProjects": 1043,
-    "starsLatestTotal": 36972108,
-    "latestDate": "2026-12-23",
-    "latestListCount": 20,
-    "latestNewProjects": 4,
-    "latestUpdatedProjects": 16,
-    "latestUnchangedProjects": 1023,
-    "latestUpdatedNetDelta": 35114,
-    "latestStarsTodayTotal": 14734,
-    "latestDailyStarsTotal": 940300,
+    "totalProjects": 1053,
+    "starsLatestTotal": 37549751,
+    "latestDate": "2026-12-24",
+    "latestListCount": 23,
+    "latestNewProjects": 10,
+    "latestUpdatedProjects": 13,
+    "latestUnchangedProjects": 1030,
+    "latestUpdatedNetDelta": 19979,
+    "latestStarsTodayTotal": 7233,
+    "latestDailyStarsTotal": 1723453,
     "latestLanguageCount": 7,
     "note": "全部工程按 owner/name 小写去重；Star 为最近一次上榜观测值，不是实时 Star。"
   },
@@ -3706,6 +3706,19 @@
       "fetchedAt": "2026-12-23T00:02:49.978Z",
       "archivedAt": "2026-12-23T00:02:49.993Z",
       "contentHash": "d4515289b217ab604ae13256b8e3a0c656421000d9a6fa7fac8891154be3c0d6"
+    },
+    {
+      "date": "2026-12-24",
+      "count": 23,
+      "starsTotal": 1723453,
+      "starsTodayTotal": 7233,
+      "languageCount": 7,
+      "newProjects": 10,
+      "updatedProjects": 13,
+      "source": "github-trending-direct",
+      "fetchedAt": "2026-12-24T00:40:44.446Z",
+      "archivedAt": "2026-12-24T00:40:44.466Z",
+      "contentHash": "6648677c8ed1384bb016269bfe015a4c2e7d36dc820b2b8b24b1b6d3b9acaa83"
     }
   ]
 }

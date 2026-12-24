@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "d91b815a213f34fc3b60fdff427d13cd08fcb46375d86d40f3970cef3bd33de4",
+  "sourceFingerprint": "eed3eff80246e559d1c8302e12a8a7649847ec7889f43d5487889950cb647fc5",
   "description": "每个项目按日期升序排列的上榜观测序列，由全部日数据重建。",
   "projects": {
     "0x4m4/hexstrike-ai": [
@@ -3620,6 +3620,15 @@
         "order": 9,
         "rank": 9,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-24",
+        "stars": 60364,
+        "forks": 4678,
+        "starsToday": 414,
+        "order": 21,
+        "rank": 21,
+        "source": "github-trending-direct"
       }
     ],
     "alibaba/opensandbox": [
@@ -6946,6 +6955,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "apache/kafka": [
+      {
+        "date": "2026-12-24",
+        "stars": 34443,
+        "forks": 15790,
+        "starsToday": 17,
+        "order": 3,
+        "rank": 3,
+        "source": "github-trending-direct"
+      }
+    ],
     "apache/maka": [
       {
         "date": "2026-08-21",
@@ -7116,6 +7136,15 @@
         "order": 17,
         "rank": 6,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-24",
+        "stars": 59211,
+        "forks": 5940,
+        "starsToday": 34,
+        "order": 20,
+        "rank": 20,
+        "source": "github-trending-direct"
       }
     ],
     "aprilnea/openlogi": [
@@ -17325,6 +17354,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "dmlc/xgboost": [
+      {
+        "date": "2026-12-24",
+        "stars": 29157,
+        "forks": 9045,
+        "starsToday": 5,
+        "order": 7,
+        "rank": 7,
+        "source": "github-trending-direct"
+      }
+    ],
     "dmnote-app/dmnote": [
       {
         "date": "2026-10-09",
@@ -18650,6 +18690,15 @@
         "order": 16,
         "rank": 16,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-24",
+        "stars": 128967,
+        "forks": 16761,
+        "starsToday": 526,
+        "order": 19,
+        "rank": 19,
+        "source": "github-trending-direct"
       }
     ],
     "earthtojake/text-to-cad": [
@@ -18864,6 +18913,17 @@
         "order": 15,
         "rank": 3,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "electron/electron": [
+      {
+        "date": "2026-12-24",
+        "stars": 124506,
+        "forks": 18019,
+        "starsToday": 17,
+        "order": 10,
+        "rank": 10,
+        "source": "github-trending-direct"
       }
     ],
     "elementalsouls/claude-bughunter": [
@@ -19146,6 +19206,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "eslint/eslint": [
+      {
+        "date": "2026-12-24",
+        "stars": 27773,
+        "forks": 5239,
+        "starsToday": 4,
+        "order": 11,
+        "rank": 11,
+        "source": "github-trending-direct"
+      }
+    ],
     "eternity4719/howtolivebetter": [
       {
         "date": "2026-11-14",
@@ -19213,6 +19284,17 @@
         "order": 18,
         "rank": 11,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "evanw/esbuild": [
+      {
+        "date": "2026-12-24",
+        "stars": 40310,
+        "forks": 1446,
+        "starsToday": 4,
+        "order": 23,
+        "rank": 23,
+        "source": "github-trending-direct"
       }
     ],
     "ever-co/ever-gauzy": [
@@ -23282,6 +23364,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "gohugoio/hugo": [
+      {
+        "date": "2026-12-24",
+        "stars": 90858,
+        "forks": 8493,
+        "starsToday": 14,
+        "order": 13,
+        "rank": 13,
+        "source": "github-trending-direct"
+      }
+    ],
     "golang/go": [
       {
         "date": "2026-07-11",
@@ -23318,6 +23411,15 @@
         "order": 25,
         "rank": 3,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-24",
+        "stars": 138391,
+        "forks": 19617,
+        "starsToday": 45,
+        "order": 6,
+        "rank": 6,
+        "source": "github-trending-direct"
       }
     ],
     "google-ai-edge/litert": [
@@ -30547,6 +30649,15 @@
         "order": 4,
         "rank": 4,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-24",
+        "stars": 8602,
+        "forks": 854,
+        "starsToday": 851,
+        "order": 17,
+        "rank": 17,
+        "source": "github-trending-direct"
       }
     ],
     "kangarooking/cangjie-skill": [
@@ -30718,6 +30829,15 @@
         "order": 20,
         "rank": 4,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-24",
+        "stars": 38574,
+        "forks": 9415,
+        "starsToday": 23,
+        "order": 16,
+        "rank": 16,
+        "source": "github-trending-direct"
       }
     ],
     "keygraphhq/shannon": [
@@ -37786,6 +37906,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "mlflow/mlflow": [
+      {
+        "date": "2026-12-24",
+        "stars": 29436,
+        "forks": 6797,
+        "starsToday": 14,
+        "order": 1,
+        "rank": 1,
+        "source": "github-trending-direct"
+      }
+    ],
     "mnfst/manifest": [
       {
         "date": "2026-04-21",
@@ -37947,6 +38078,17 @@
         "order": 15,
         "rank": 5,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "mongodb/mongo": [
+      {
+        "date": "2026-12-24",
+        "stars": 28777,
+        "forks": 5879,
+        "starsToday": 7,
+        "order": 15,
+        "rank": 15,
+        "source": "github-trending-direct"
       }
     ],
     "moonshine-ai/moonshine": [
@@ -38117,6 +38259,17 @@
         "order": 1,
         "rank": 14,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "mrdoob/three.js": [
+      {
+        "date": "2026-12-24",
+        "stars": 122276,
+        "forks": 37465,
+        "starsToday": 150,
+        "order": 22,
+        "rank": 22,
+        "source": "github-trending-direct"
       }
     ],
     "msitarzewski/agency-agents": [
@@ -40072,6 +40225,15 @@
         "order": 25,
         "rank": 4,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-24",
+        "stars": 215126,
+        "forks": 61965,
+        "starsToday": 139,
+        "order": 9,
+        "rank": 9,
+        "source": "github-trending-direct"
       }
     ],
     "nab138/iloader": [
@@ -40631,6 +40793,15 @@
         "stars": 167298,
         "forks": 17500,
         "starsToday": 432,
+        "order": 14,
+        "rank": 14,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-24",
+        "stars": 168530,
+        "forks": 17601,
+        "starsToday": 1249,
         "order": 14,
         "rank": 14,
         "source": "github-trending-direct"
@@ -41558,6 +41729,15 @@
         "starsToday": 2518,
         "order": 1,
         "rank": 1,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-24",
+        "stars": 11161,
+        "forks": 924,
+        "starsToday": 2957,
+        "order": 18,
+        "rank": 18,
         "source": "github-trending-direct"
       }
     ],
@@ -49753,6 +49933,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "pydantic/pydantic": [
+      {
+        "date": "2026-12-24",
+        "stars": 30128,
+        "forks": 3400,
+        "starsToday": 34,
+        "order": 2,
+        "rank": 2,
+        "source": "github-trending-direct"
+      }
+    ],
     "pytest-dev/pytest": [
       {
         "date": "2026-06-16",
@@ -52589,6 +52780,15 @@
         "order": 25,
         "rank": 3,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-24",
+        "stars": 110046,
+        "forks": 14180,
+        "starsToday": 649,
+        "order": 12,
+        "rank": 12,
+        "source": "github-trending-direct"
       }
     ],
     "ryancodrai/turbovec": [
@@ -54727,6 +54927,15 @@
         "order": 12,
         "rank": 14,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-24",
+        "stars": 37181,
+        "forks": 1262,
+        "starsToday": 1,
+        "order": 4,
+        "rank": 4,
+        "source": "github-trending-direct"
       }
     ],
     "soxoj/maigret": [
@@ -56040,6 +56249,15 @@
         "order": 18,
         "rank": 2,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-24",
+        "stars": 90224,
+        "forks": 5466,
+        "starsToday": 24,
+        "order": 5,
+        "rank": 5,
+        "source": "github-trending-direct"
       }
     ],
     "swc-project/swc": [
@@ -61926,6 +62144,15 @@
         "order": 16,
         "rank": 5,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-24",
+        "stars": 99412,
+        "forks": 26712,
+        "starsToday": 55,
+        "order": 8,
+        "rank": 8,
+        "source": "github-trending-direct"
       }
     ],
     "vllm-project/vllm-ascend": [
