@@ -6,6 +6,13 @@
   "description": "每天，看见开源世界正在流行什么。",
   "items": [
     {
+      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-25/",
+      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-25/",
+      "title": "2026年12月25日 · GitHub 热榜日报",
+      "summary": "上榜 18 个项目，当日新增 Star 合计 11,934；新发现 4 个，再次上榜并更新 14 个。领涨：stablyai/orca、nvidia/noca、nextlevelbuilder/ui-ux-pro-max-skill。",
+      "date_published": "2026-12-25T08:00:00+08:00"
+    },
+    {
       "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-24/",
       "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-12-24/",
       "title": "2026年12月24日 · GitHub 热榜日报",
@@ -417,13 +424,6 @@
       "title": "2026年10月27日 · GitHub 热榜日报",
       "summary": "上榜 25 个项目，当日新增 Star 合计 19,380；新发现 3 个，再次上榜并更新 22 个。领涨：debpalash/voicestudio、cloudflare/security-audit-skill、pbakaus/impeccable。",
       "date_published": "2026-10-27T08:00:00+08:00"
-    },
-    {
-      "id": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-26/",
-      "url": "https://wowchen.github.io/20261216-github-trending-daily/d/2026-10-26/",
-      "title": "2026年10月26日 · GitHub 热榜日报",
-      "summary": "上榜 25 个项目，当日新增 Star 合计 14,924；新发现 4 个，再次上榜并更新 21 个。领涨：cloudflare/security-audit-skill、debpalash/voicestudio、experientiallabs/experiential。",
-      "date_published": "2026-10-26T08:00:00+08:00"
     }
   ]
 }

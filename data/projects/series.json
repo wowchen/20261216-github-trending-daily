@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "eed3eff80246e559d1c8302e12a8a7649847ec7889f43d5487889950cb647fc5",
+  "sourceFingerprint": "7cf31af1428c7097b7e4eea431203c197902a71b0e7ecfce102366f2bad84b94",
   "description": "每个项目按日期升序排列的上榜观测序列，由全部日数据重建。",
   "projects": {
     "0x4m4/hexstrike-ai": [
@@ -3629,6 +3629,15 @@
         "order": 21,
         "rank": 21,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 60740,
+        "forks": 4697,
+        "starsToday": 440,
+        "order": 10,
+        "rank": 10,
+        "source": "github-trending-direct"
       }
     ],
     "alibaba/opensandbox": [
@@ -6554,6 +6563,15 @@
         "order": 21,
         "rank": 5,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 8268,
+        "forks": 747,
+        "starsToday": 429,
+        "order": 15,
+        "rank": 15,
+        "source": "github-trending-direct"
       }
     ],
     "anthropics/skills": [
@@ -6880,6 +6898,15 @@
         "order": 5,
         "rank": 6,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 211705,
+        "forks": 24690,
+        "starsToday": 417,
+        "order": 13,
+        "rank": 13,
+        "source": "github-trending-direct"
       }
     ],
     "antinomyhq/forgecode": [
@@ -8501,6 +8528,15 @@
         "order": 22,
         "rank": 3,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 65734,
+        "forks": 14375,
+        "starsToday": 80,
+        "order": 11,
+        "rank": 11,
+        "source": "github-trending-direct"
       }
     ],
     "bethington/ghidra-mcp": [
@@ -18699,6 +18735,15 @@
         "order": 19,
         "rank": 19,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 129298,
+        "forks": 16801,
+        "starsToday": 424,
+        "order": 5,
+        "rank": 5,
+        "source": "github-trending-direct"
       }
     ],
     "earthtojake/text-to-cad": [
@@ -19759,6 +19804,15 @@
         "order": 20,
         "rank": 3,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 180926,
+        "forks": 22917,
+        "starsToday": 146,
+        "order": 8,
+        "rank": 8,
+        "source": "github-trending-direct"
       }
     ],
     "facebook/astryx": [
@@ -20580,6 +20634,15 @@
         "starsToday": 802,
         "order": 15,
         "rank": 15,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 14030,
+        "forks": 1046,
+        "starsToday": 378,
+        "order": 12,
+        "rank": 12,
         "source": "github-trending-direct"
       }
     ],
@@ -23520,6 +23583,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "google-gemini/demolab": [
+      {
+        "date": "2026-12-25",
+        "stars": 9208,
+        "forks": 584,
+        "starsToday": 550,
+        "order": 2,
+        "rank": 2,
+        "source": "github-trending-direct"
+      }
+    ],
     "google-gemini/gemini-cli": [
       {
         "date": "2026-10-26",
@@ -24304,6 +24378,15 @@
         "order": 5,
         "rank": 5,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 27321,
+        "forks": 2267,
+        "starsToday": 265,
+        "order": 3,
+        "rank": 3,
+        "source": "github-trending-direct"
       }
     ],
     "googleapis/mcp-toolbox": [
@@ -24946,6 +25029,15 @@
         "starsToday": 417,
         "order": 20,
         "rank": 20,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 101743,
+        "forks": 14834,
+        "starsToday": 447,
+        "order": 9,
+        "rank": 9,
         "source": "github-trending-direct"
       }
     ],
@@ -30657,6 +30749,15 @@
         "starsToday": 851,
         "order": 17,
         "rank": 17,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 9651,
+        "forks": 908,
+        "starsToday": 851,
+        "order": 7,
+        "rank": 7,
         "source": "github-trending-direct"
       }
     ],
@@ -40805,6 +40906,15 @@
         "order": 14,
         "rank": 14,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 169616,
+        "forks": 17685,
+        "starsToday": 1267,
+        "order": 1,
+        "rank": 1,
+        "source": "github-trending-direct"
       }
     ],
     "nibzard/awesome-agentic-patterns": [
@@ -41738,6 +41848,15 @@
         "starsToday": 2957,
         "order": 18,
         "rank": 18,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 12013,
+        "forks": 1002,
+        "starsToday": 1654,
+        "order": 4,
+        "rank": 4,
         "source": "github-trending-direct"
       }
     ],
@@ -48985,6 +49104,15 @@
         "order": 6,
         "rank": 17,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 110668,
+        "forks": 18313,
+        "starsToday": 1050,
+        "order": 14,
+        "rank": 14,
+        "source": "github-trending-direct"
       }
     ],
     "pkuflyingpig/cs-self-learning": [
@@ -49931,6 +50059,17 @@
         "order": 23,
         "rank": 9,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "pydantic/monty": [
+      {
+        "date": "2026-12-25",
+        "stars": 9802,
+        "forks": 580,
+        "starsToday": 124,
+        "order": 16,
+        "rank": 16,
+        "source": "github-trending-direct"
       }
     ],
     "pydantic/pydantic": [
@@ -55515,6 +55654,15 @@
         "order": 1,
         "rank": 16,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-25",
+        "stars": 210349,
+        "forks": 13655,
+        "starsToday": 3015,
+        "order": 6,
+        "rank": 6,
+        "source": "github-trending-direct"
       }
     ],
     "stanford-oval/storm": [
@@ -58644,6 +58792,17 @@
         "order": 11,
         "rank": 10,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "thysrael/horizon": [
+      {
+        "date": "2026-12-25",
+        "stars": 16769,
+        "forks": 2446,
+        "starsToday": 360,
+        "order": 17,
+        "rank": 17,
+        "source": "github-trending-direct"
       }
     ],
     "tiagozip/cap": [
@@ -63237,6 +63396,17 @@
         "order": 16,
         "rank": 8,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "x119/openihu": [
+      {
+        "date": "2026-12-25",
+        "stars": 204,
+        "forks": 50,
+        "starsToday": 37,
+        "order": 18,
+        "rank": 18,
+        "source": "github-trending-direct"
       }
     ],
     "xandemon/developer-icons": [
