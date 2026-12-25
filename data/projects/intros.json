@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "note": "中文介绍是辅助阅读内容，不属于不可变榜单事实；按 owner/name 小写索引，由原始英文简介与 GitHub README 摘录综合生成，仅供理解项目，英文原简介仍完整保留在每日快照中。",
-  "generatedAt": "2026-12-24T02:24:05.157Z",
+  "generatedAt": "2026-12-25T02:24:27.538Z",
   "projects": {
     "0x4m4/hexstrike-ai": {
       "zh": "这是一个让 Claude、GPT 等 AI 助手直接调用 150 多种安全工具的平台，能自动完成渗透测试、漏洞发现和漏洞赏金任务。它适合做安全研究或授权的漏洞排查，但需要自己安装工具并配置 AI 客户端，有一定上手门槛。",
@@ -1645,16 +1645,16 @@
       }
     },
     "berriai/litellm": {
-      "zh": "LiteLLM 是一个开源的大模型统一接口，让你用 OpenAI 的格式调用 OpenAI、Anthropic、Gemini、Bedrock 等上百家模型服务，不用为每家单独学一套写法。它既能作为 Python 库直接写进代码，也能部署成团队共用的网关服务，自带密钥管理、费用统计、限流防护和负载均衡。适合需要同时接入多家模型服务的开发者和团队。",
-      "generatedAt": "2026-12-17T02:58:44.465Z",
-      "model": "deepseek-v4-1-flash-economy-261017",
+      "zh": "LiteLLM 是一个开源的 AI 网关——相当于给各种大模型服务（如 OpenAI、Anthropic、谷歌等一百多家）配一个统一入口，你只需用 OpenAI 的调用格式就能访问任何一家，不用为每家改代码。它既能当 Python 工具库直接集成到程序里，也能部署成团队共用的代理服务，还自带费用统计、负载均衡（把请求分摊到多个模型上）和访问控制。适合需要在多个大模型之间切换或管理的开发者和团队。",
+      "generatedAt": "2026-12-25T02:24:21.679Z",
+      "model": "workbuddy/glm-5.3-flash",
       "promptVersion": 1,
-      "descriptionSha256": "882595407a8f802b6708e37c4a06e8b63c8d7e67219ee480d5c4f334c53e6f1c",
+      "descriptionSha256": "9fd714a526c2f1b0a603d80c31339e33d4d1a1b1e9841ed96cb332e661f5bb3d",
       "readme": {
-        "path": "README",
-        "url": "https://github.com/BerriAI/litellm#readme",
-        "sha256": "c3ce07f4ab35e2656a9abfc6e5a573ee29086cec38885544d97b9a85b9576ca7",
-        "bytes": 41870
+        "path": "README.md",
+        "url": "https://github.com/BerriAI/litellm/blob/main/README.md",
+        "sha256": "2d67c505892ea9ed6724d983e9c527ca2eb9ba376bb0b4fafaa63b731c007007",
+        "bytes": 42056
       }
     },
     "bethington/ghidra-mcp": {
@@ -4783,6 +4783,19 @@
         "url": "https://github.com/google-deepmind/weathernext#readme",
         "sha256": "9f0879fac17bda69b021bb8239241e488b91943d7c813c8727253ff9847853b1",
         "bytes": 14076
+      }
+    },
+    "google-gemini/demolab": {
+      "zh": "这是谷歌 Gemini 团队开源的一套“技能包”：技能（Skills）就是给 AI 编程助手用的现成指南，让它在做设计、写网页时不用每次都重复交代要求。里面有做深度调研、设计网站界面、制作滚动视差网页等几种技能，适合想用 AI 助手更快做出漂亮应用和演示的开发者。",
+      "generatedAt": "2026-12-25T02:24:21.333Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "b33f1dc9a7a84f7b115ba158b264f3ef6d42f26fbdfb682629935079d0b8c95c",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/google-gemini/demolab/blob/main/README.md",
+        "sha256": "b10170d0bbe815d85f8158351f1425973cd14c9e0da1daf552f5d9cbcb2c022b",
+        "bytes": 5452
       }
     },
     "google-gemini/gemini-cli": {
@@ -10266,6 +10279,19 @@
         "bytes": 4536
       }
     },
+    "pydantic/monty": {
+      "zh": "Monty 是一个用 Rust 编写的安全 Python 沙箱（即隔离运行代码的环境），专门用来执行 AI 生成的 Python 代码。它不用笨重的容器方案，从池中启动一个新沙箱不到 1 毫秒，远快于传统沙箱服务的约 1.5 秒。沙箱里的代码默认访问不了文件系统、环境变量和网络，只能通过你主动传入的函数和挂载与外部交互，适合让 AI 智能体安全地跑代码的开发者使用。",
+      "generatedAt": "2026-12-25T02:24:20.653Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "a9b185e8101f245a8bf32dab67ae1ddaf99cd5030706e2292aaae440cee0b19b",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/pydantic/monty/blob/main/README.md",
+        "sha256": "c1684627cd73ed7fb8d6e637d49964c441260696b663d9d9c7ba15e2a21ccad5",
+        "bytes": 5170
+      }
+    },
     "pydantic/pydantic": {
       "zh": "Pydantic 是一个 Python 工具库，用来检查数据是否符合你规定的格式，比如某个字段必须是文字、某个数字必须在一定范围内，数据不对就自动报错。你只需用 Python 自带的类型标注（就是写在变量后面的类型说明）来描述数据长什么样，它就能帮你自动完成检查。它适合写程序时需要处理外部数据（如表单、接口返回内容）的 Python 开发者，速度快、好用，而且提示快捷、和常见开发工具兼容良好。",
       "generatedAt": "2026-12-24T02:24:05.132Z",
@@ -12081,6 +12107,19 @@
         "bytes": 9953
       }
     },
+    "thysrael/horizon": {
+      "zh": "Horizon 是一个用 AI 帮你“看新闻”的工具：它把 RSS、Hacker News、Reddit、Telegram、X、GitHub 等多个渠道的消息自动收集起来，用你定好的标准打分、去掉重复内容，再生成一份中英双语、带背景和讨论的每日简报，可以推送到邮箱、微信、GitHub Pages 等地方。适合想省时间、又被各种信息源淹没的人——你可以按自己关心的领域（比如科技、财经）定制筛选规则，让每天只看到真正值得读的内容。",
+      "generatedAt": "2026-12-25T02:24:26.672Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "08909ddfe0e2522b221aba60163d93816901450c3451b2c5db491fb97dfc734d",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/Thysrael/Horizon/blob/main/README.md",
+        "sha256": "e658d4ec4215373fb96d17bd367bcaa0b6ce06b14d54b481fc80b36c2aff2c55",
+        "bytes": 25970
+      }
+    },
     "tiagozip/cap": {
       "zh": "这是一个注重隐私、可以自己搭建的验证码工具，用来挡住机器人、爬虫和垃圾请求。它不靠让用户点图片，而是让浏览器在后台悄悄完成一些计算小任务，还能设置成防止 AI 程序大量占用资源。它体积很小、默认不依赖其他组件，适合想保护网站又不想把用户数据交给第三方的人。",
       "generatedAt": "2026-12-17T03:05:57.062Z",
@@ -13205,6 +13244,19 @@
         "url": "https://github.com/WorldFlowAI/everything-claude-code#readme",
         "sha256": "5efe944f7718da3c18585bd34273d51019aa05f408fcc41226767991aac49ddc",
         "bytes": 12871
+      }
+    },
+    "x119/openihu": {
+      "zh": "OpenIHU 是一个社区项目，帮沃尔沃车主接管车机系统（Sensus，即车里那块控制导航和娱乐的中控屏）。沃尔沃官方停用了一些老车型的联网应用，这个社区就自己动手开发替代应用，还做出了全屏 CarPlay（苹果手机投屏到车机）等功能。它提供开发工具和教程，欢迎有编程能力或 Volvo 车的车主参与，但改动车机有风险，需谨慎使用。",
+      "generatedAt": "2026-12-25T02:24:26.197Z",
+      "model": "workbuddy/glm-5.3-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "efeed052c82bc0f8e2e11c29a6a4e7237bf1d92e481fbf8e544bc4c52450eefb",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/x119/OpenIHU/blob/main/README.md",
+        "sha256": "d45e8902398273fe5615b976b27fbc9e24588b510bf664326608f53061578b2a",
+        "bytes": 2415
       }
     },
     "xandemon/developer-icons": {
