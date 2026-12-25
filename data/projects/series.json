@@ -1,8 +1,19 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "7cf31af1428c7097b7e4eea431203c197902a71b0e7ecfce102366f2bad84b94",
+  "sourceFingerprint": "fef7d7782af675811b7fb97cf5c60d3476fd1a9b48eb9190e0899f22fdf4dc7c",
   "description": "每个项目按日期升序排列的上榜观测序列，由全部日数据重建。",
   "projects": {
+    "0x0funky/agent-sprite-forge": [
+      {
+        "date": "2026-12-26",
+        "stars": 7302,
+        "forks": 727,
+        "starsToday": 127,
+        "order": 13,
+        "rank": 13,
+        "source": "github-trending-direct"
+      }
+    ],
     "0x4m4/hexstrike-ai": [
       {
         "date": "2026-12-19",
@@ -3637,6 +3648,15 @@
         "starsToday": 440,
         "order": 10,
         "rank": 10,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-26",
+        "stars": 61174,
+        "forks": 4734,
+        "starsToday": 455,
+        "order": 3,
+        "rank": 3,
         "source": "github-trending-direct"
       }
     ],
@@ -7384,6 +7404,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "armanlife/arman-vpn-client": [
+      {
+        "date": "2026-12-26",
+        "stars": 2334,
+        "forks": 151,
+        "starsToday": 396,
+        "order": 10,
+        "rank": 10,
+        "source": "github-trending-direct"
+      }
+    ],
     "arnasdon/wacrm": [
       {
         "date": "2026-12-07",
@@ -8536,6 +8567,15 @@
         "starsToday": 80,
         "order": 11,
         "rank": 11,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-26",
+        "stars": 65992,
+        "forks": 14414,
+        "starsToday": 267,
+        "order": 12,
+        "rank": 12,
         "source": "github-trending-direct"
       }
     ],
@@ -11438,6 +11478,28 @@
         "order": 24,
         "rank": 6,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "ccch1mneyyy/dsh-go": [
+      {
+        "date": "2026-12-26",
+        "stars": 77243,
+        "forks": 3206,
+        "starsToday": 2386,
+        "order": 1,
+        "rank": 1,
+        "source": "github-trending-direct"
+      }
+    ],
+    "ccch1mneyyy/dsh-tui": [
+      {
+        "date": "2026-12-26",
+        "stars": 9592,
+        "forks": 465,
+        "starsToday": 55,
+        "order": 8,
+        "rank": 8,
+        "source": "github-trending-direct"
       }
     ],
     "chaitanyagiri/munder-difflin": [
@@ -22063,6 +22125,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "gamer92000/echo-dot-assist": [
+      {
+        "date": "2026-12-26",
+        "stars": 3630,
+        "forks": 333,
+        "starsToday": 293,
+        "order": 7,
+        "rank": 7,
+        "source": "github-trending-direct"
+      }
+    ],
     "garrytan/gbrain": [
       {
         "date": "2026-11-11",
@@ -23589,6 +23662,15 @@
         "stars": 9208,
         "forks": 584,
         "starsToday": 550,
+        "order": 2,
+        "rank": 2,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-26",
+        "stars": 9997,
+        "forks": 628,
+        "starsToday": 882,
         "order": 2,
         "rank": 2,
         "source": "github-trending-direct"
@@ -30758,6 +30840,15 @@
         "starsToday": 851,
         "order": 7,
         "rank": 7,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-26",
+        "stars": 11150,
+        "forks": 1038,
+        "starsToday": 1522,
+        "order": 6,
+        "rank": 6,
         "source": "github-trending-direct"
       }
     ],
@@ -38016,6 +38107,15 @@
         "order": 1,
         "rank": 1,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-26",
+        "stars": 30217,
+        "forks": 6839,
+        "starsToday": 95,
+        "order": 4,
+        "rank": 4,
+        "source": "github-trending-direct"
       }
     ],
     "mnfst/manifest": [
@@ -40914,6 +41014,15 @@
         "starsToday": 1267,
         "order": 1,
         "rank": 1,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-26",
+        "stars": 171411,
+        "forks": 17841,
+        "starsToday": 1963,
+        "order": 5,
+        "rank": 5,
         "source": "github-trending-direct"
       }
     ],
@@ -49113,6 +49222,15 @@
         "order": 14,
         "rank": 14,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-26",
+        "stars": 111907,
+        "forks": 18457,
+        "starsToday": 1283,
+        "order": 14,
+        "rank": 14,
+        "source": "github-trending-direct"
       }
     ],
     "pkuflyingpig/cs-self-learning": [
@@ -50069,6 +50187,15 @@
         "starsToday": 124,
         "order": 16,
         "rank": 16,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-26",
+        "stars": 10121,
+        "forks": 598,
+        "starsToday": 281,
+        "order": 9,
+        "rank": 9,
         "source": "github-trending-direct"
       }
     ],
@@ -58680,6 +58807,15 @@
         "order": 5,
         "rank": 3,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-26",
+        "stars": 25739,
+        "forks": 1693,
+        "starsToday": 301,
+        "order": 11,
+        "rank": 11,
+        "source": "github-trending-direct"
       }
     ],
     "thu-maic/openmaic": [
