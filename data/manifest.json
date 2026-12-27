@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "site": "GitHub 每日热榜",
   "timezone": "Asia/Shanghai",
-  "sourceFingerprint": "fef7d7782af675811b7fb97cf5c60d3476fd1a9b48eb9190e0899f22fdf4dc7c",
+  "sourceFingerprint": "1e4abfeaab0a6036f438ab917a7a8bc85c17717f22142bf10f2f57ccf002d9ed",
   "firstDate": "2026-03-17",
-  "lastDate": "2026-12-26",
-  "totalDays": 285,
-  "totalProjects": 1062,
-  "totalObservations": 7030,
+  "lastDate": "2026-12-27",
+  "totalDays": 286,
+  "totalProjects": 1067,
+  "totalObservations": 7045,
   "sourceCounts": {
-    "github-trending-direct": 10,
+    "github-trending-direct": 11,
     "awesome-trending-repos": 275
   },
   "sources": [
@@ -27,17 +27,17 @@
     }
   ],
   "aggregate": {
-    "totalProjects": 1062,
-    "starsLatestTotal": 37804409,
-    "latestDate": "2026-12-26",
-    "latestListCount": 14,
+    "totalProjects": 1067,
+    "starsLatestTotal": 37885596,
+    "latestDate": "2026-12-27",
+    "latestListCount": 15,
     "latestNewProjects": 5,
-    "latestUpdatedProjects": 9,
-    "latestUnchangedProjects": 1048,
-    "latestUpdatedNetDelta": 11008,
-    "latestStarsTodayTotal": 10306,
-    "latestDailyStarsTotal": 597809,
-    "latestLanguageCount": 7,
+    "latestUpdatedProjects": 10,
+    "latestUnchangedProjects": 1052,
+    "latestUpdatedNetDelta": 34539,
+    "latestStarsTodayTotal": 9356,
+    "latestDailyStarsTotal": 493894,
+    "latestLanguageCount": 5,
     "note": "全部工程按 owner/name 小写去重；Star 为最近一次上榜观测值，不是实时 Star。"
   },
   "dates": [
@@ -3745,6 +3745,19 @@
       "fetchedAt": "2026-12-25T17:30:03.124Z",
       "archivedAt": "2026-12-25T17:30:03.136Z",
       "contentHash": "92272f120110abc368e40d8df06da34e99ea6a35c27391a5c1abcc3f9c28e8cd"
+    },
+    {
+      "date": "2026-12-27",
+      "count": 15,
+      "starsTotal": 493894,
+      "starsTodayTotal": 9356,
+      "languageCount": 5,
+      "newProjects": 5,
+      "updatedProjects": 10,
+      "source": "github-trending-direct",
+      "fetchedAt": "2026-12-27T03:02:19.009Z",
+      "archivedAt": "2026-12-27T03:02:19.023Z",
+      "contentHash": "9042803be83a76fe0ea72f00aebbf1a26f1b5bab4a24231263b6b7aac39f7c5c"
     }
   ]
 }

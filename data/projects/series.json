@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "fef7d7782af675811b7fb97cf5c60d3476fd1a9b48eb9190e0899f22fdf4dc7c",
+  "sourceFingerprint": "1e4abfeaab0a6036f438ab917a7a8bc85c17717f22142bf10f2f57ccf002d9ed",
   "description": "每个项目按日期升序排列的上榜观测序列，由全部日数据重建。",
   "projects": {
     "0x0funky/agent-sprite-forge": [
@@ -11,6 +11,15 @@
         "starsToday": 127,
         "order": 13,
         "rank": 13,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-27",
+        "stars": 8116,
+        "forks": 772,
+        "starsToday": 512,
+        "order": 2,
+        "rank": 2,
         "source": "github-trending-direct"
       }
     ],
@@ -2769,6 +2778,15 @@
         "order": 22,
         "rank": 10,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-27",
+        "stars": 9334,
+        "forks": 1421,
+        "starsToday": 157,
+        "order": 15,
+        "rank": 15,
+        "source": "github-trending-direct"
       }
     ],
     "agent-substrate/substrate": [
@@ -3657,6 +3675,15 @@
         "starsToday": 455,
         "order": 3,
         "rank": 3,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-27",
+        "stars": 61941,
+        "forks": 4797,
+        "starsToday": 433,
+        "order": 8,
+        "rank": 8,
         "source": "github-trending-direct"
       }
     ],
@@ -6074,6 +6101,17 @@
         "order": 22,
         "rank": 6,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "anthropics/claude-code-action": [
+      {
+        "date": "2026-12-27",
+        "stars": 11041,
+        "forks": 2422,
+        "starsToday": 253,
+        "order": 6,
+        "rank": 6,
+        "source": "github-trending-direct"
       }
     ],
     "anthropics/claude-plugins-community": [
@@ -22096,6 +22134,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "future-agi/future-agi": [
+      {
+        "date": "2026-12-27",
+        "stars": 6529,
+        "forks": 804,
+        "starsToday": 906,
+        "order": 10,
+        "rank": 10,
+        "source": "github-trending-direct"
+      }
+    ],
     "galilai-group/stable-worldmodel": [
       {
         "date": "2026-05-30",
@@ -23674,6 +23723,15 @@
         "order": 2,
         "rank": 2,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-27",
+        "stars": 10822,
+        "forks": 666,
+        "starsToday": 740,
+        "order": 9,
+        "rank": 9,
+        "source": "github-trending-direct"
       }
     ],
     "google-gemini/gemini-cli": [
@@ -24339,6 +24397,17 @@
         "order": 8,
         "rank": 6,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "google/or-tools": [
+      {
+        "date": "2026-12-27",
+        "stars": 15383,
+        "forks": 2687,
+        "starsToday": 207,
+        "order": 4,
+        "rank": 4,
+        "source": "github-trending-direct"
       }
     ],
     "google/osv-scanner": [
@@ -30850,6 +30919,15 @@
         "order": 6,
         "rank": 6,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-27",
+        "stars": 13034,
+        "forks": 1195,
+        "starsToday": 1380,
+        "order": 5,
+        "rank": 5,
+        "source": "github-trending-direct"
       }
     ],
     "kangarooking/cangjie-skill": [
@@ -36635,6 +36713,15 @@
         "order": 13,
         "rank": 8,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-27",
+        "stars": 37869,
+        "forks": 2873,
+        "starsToday": 183,
+        "order": 12,
+        "rank": 12,
+        "source": "github-trending-direct"
       }
     ],
     "mg-chao/snow-apps": [
@@ -41023,6 +41110,15 @@
         "starsToday": 1963,
         "order": 5,
         "rank": 5,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-27",
+        "stars": 173097,
+        "forks": 17960,
+        "starsToday": 1299,
+        "order": 3,
+        "rank": 3,
         "source": "github-trending-direct"
       }
     ],
@@ -46464,6 +46560,15 @@
         "order": 8,
         "rank": 5,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-27",
+        "stars": 86418,
+        "forks": 7070,
+        "starsToday": 71,
+        "order": 14,
+        "rank": 14,
+        "source": "github-trending-direct"
       }
     ],
     "opendataloader-project/opendataloader-pdf": [
@@ -53057,6 +53162,17 @@
         "source": "github-trending-direct"
       }
     ],
+    "rxinnotrstar/rxinns-video-museum": [
+      {
+        "date": "2026-12-27",
+        "stars": 6360,
+        "forks": 391,
+        "starsToday": 930,
+        "order": 13,
+        "rank": 13,
+        "source": "github-trending-direct"
+      }
+    ],
     "ryancodrai/turbovec": [
       {
         "date": "2026-06-08",
@@ -53654,6 +53770,17 @@
         "order": 12,
         "rank": 8,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "sergebulaev/linkedin-skills": [
+      {
+        "date": "2026-12-27",
+        "stars": 7335,
+        "forks": 1122,
+        "starsToday": 71,
+        "order": 11,
+        "rank": 11,
+        "source": "github-trending-direct"
       }
     ],
     "serhii-londar/open-source-mac-os-apps": [
@@ -58816,6 +58943,15 @@
         "order": 11,
         "rank": 11,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-27",
+        "stars": 26877,
+        "forks": 1753,
+        "starsToday": 938,
+        "order": 7,
+        "rank": 7,
+        "source": "github-trending-direct"
       }
     ],
     "thu-maic/openmaic": [
@@ -58938,6 +59074,15 @@
         "starsToday": 360,
         "order": 17,
         "rank": 17,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-27",
+        "stars": 19738,
+        "forks": 2722,
+        "starsToday": 1276,
+        "order": 1,
+        "rank": 1,
         "source": "github-trending-direct"
       }
     ],
