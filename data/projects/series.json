@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceFingerprint": "1e4abfeaab0a6036f438ab917a7a8bc85c17717f22142bf10f2f57ccf002d9ed",
+  "sourceFingerprint": "46910aef39ac43ecebcf440c3b8b1e82e98f45e292423f37c1694a5f4e033cb6",
   "description": "每个项目按日期升序排列的上榜观测序列，由全部日数据重建。",
   "projects": {
     "0x0funky/agent-sprite-forge": [
@@ -18,6 +18,15 @@
         "stars": 8116,
         "forks": 772,
         "starsToday": 512,
+        "order": 2,
+        "rank": 2,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-28",
+        "stars": 9589,
+        "forks": 859,
+        "starsToday": 770,
         "order": 2,
         "rank": 2,
         "source": "github-trending-direct"
@@ -2786,6 +2795,15 @@
         "starsToday": 157,
         "order": 15,
         "rank": 15,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-28",
+        "stars": 9645,
+        "forks": 1456,
+        "starsToday": 200,
+        "order": 11,
+        "rank": 11,
         "source": "github-trending-direct"
       }
     ],
@@ -23732,6 +23750,15 @@
         "order": 9,
         "rank": 9,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-28",
+        "stars": 11478,
+        "forks": 708,
+        "starsToday": 504,
+        "order": 7,
+        "rank": 7,
+        "source": "github-trending-direct"
       }
     ],
     "google-gemini/gemini-cli": [
@@ -24407,6 +24434,15 @@
         "starsToday": 207,
         "order": 4,
         "rank": 4,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-28",
+        "stars": 16157,
+        "forks": 2769,
+        "starsToday": 649,
+        "order": 5,
+        "rank": 5,
         "source": "github-trending-direct"
       }
     ],
@@ -26245,6 +26281,17 @@
         "starsToday": 2126,
         "order": 3,
         "rank": 3,
+        "source": "github-trending-direct"
+      }
+    ],
+    "heyputer/everything": [
+      {
+        "date": "2026-12-28",
+        "stars": 15272,
+        "forks": 1531,
+        "starsToday": 1529,
+        "order": 10,
+        "rank": 10,
         "source": "github-trending-direct"
       }
     ],
@@ -33588,6 +33635,17 @@
         "order": 16,
         "rank": 2,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "lusor-ai/lusor": [
+      {
+        "date": "2026-12-28",
+        "stars": 2007,
+        "forks": 259,
+        "starsToday": 58,
+        "order": 12,
+        "rank": 12,
+        "source": "github-trending-direct"
       }
     ],
     "m-abozaid/esp32-c3-adblock": [
@@ -42329,6 +42387,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "nvidia/warp": [
+      {
+        "date": "2026-12-28",
+        "stars": 8233,
+        "forks": 845,
+        "starsToday": 230,
+        "order": 13,
+        "rank": 13,
+        "source": "github-trending-direct"
+      }
+    ],
     "nvlabs/eagle": [
       {
         "date": "2026-05-30",
@@ -45952,6 +46021,17 @@
         "source": "awesome-trending-repos"
       }
     ],
+    "openai/whisper": [
+      {
+        "date": "2026-12-28",
+        "stars": 116524,
+        "forks": 14130,
+        "starsToday": 204,
+        "order": 8,
+        "rank": 8,
+        "source": "github-trending-direct"
+      }
+    ],
     "openbao/openbao": [
       {
         "date": "2026-09-27",
@@ -46568,6 +46648,15 @@
         "starsToday": 71,
         "order": 14,
         "rank": 14,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-28",
+        "stars": 87557,
+        "forks": 7125,
+        "starsToday": 963,
+        "order": 6,
+        "rank": 6,
         "source": "github-trending-direct"
       }
     ],
@@ -47881,6 +47970,15 @@
         "order": 9,
         "rank": 14,
         "source": "awesome-trending-repos"
+      },
+      {
+        "date": "2026-12-28",
+        "stars": 127487,
+        "forks": 11541,
+        "starsToday": 1913,
+        "order": 3,
+        "rank": 3,
+        "source": "github-trending-direct"
       }
     ],
     "paperclipai/paperclip": [
@@ -53781,6 +53879,15 @@
         "order": 11,
         "rank": 11,
         "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-28",
+        "stars": 8318,
+        "forks": 1165,
+        "starsToday": 675,
+        "order": 4,
+        "rank": 4,
+        "source": "github-trending-direct"
       }
     ],
     "serhii-londar/open-source-mac-os-apps": [
@@ -59081,6 +59188,15 @@
         "stars": 19738,
         "forks": 2722,
         "starsToday": 1276,
+        "order": 1,
+        "rank": 1,
+        "source": "github-trending-direct"
+      },
+      {
+        "date": "2026-12-28",
+        "stars": 21690,
+        "forks": 2889,
+        "starsToday": 1579,
         "order": 1,
         "rank": 1,
         "source": "github-trending-direct"
@@ -64618,6 +64734,17 @@
         "order": 24,
         "rank": 1,
         "source": "awesome-trending-repos"
+      }
+    ],
+    "yushui2022/moltskin-browser": [
+      {
+        "date": "2026-12-28",
+        "stars": 1415,
+        "forks": 256,
+        "starsToday": 227,
+        "order": 9,
+        "rank": 9,
+        "source": "github-trending-direct"
       }
     ],
     "yusufkaraaslan/skill_seekers": [
