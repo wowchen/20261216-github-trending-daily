@@ -16,7 +16,7 @@ import { registerHostChannel } from './rpc.js';
 import { createLlmBridge } from './llm-bridge.js';
 
 const PLUGIN_NAME = '@local/dsh-github-trending-daily';
-const PLUGIN_VERSION = '1.0.2';
+const PLUGIN_VERSION = '1.0.3';
 const CHANNEL = '/github-trending-daily';
 const CLIENT_REASONS = new Set(['window-active', 'window-visible', 'network-online']);
 

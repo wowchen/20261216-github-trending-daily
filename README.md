@@ -143,12 +143,12 @@ Git 仓库既是代码与网页，也是两台机器的唯一同步介质。两�
 
 工程内的 [plugin/](plugin/README.md) 是可直接安装的本地 bundle `@local/dsh-github-trending-daily`，Host 与 Client 在同一个包里：
 
-- **Host**：插件激活后后台启动一次同步；每 30 秒比较墙钟与单调时钟，发现休眠恢复后的时间跳变（≥15 秒）触发；监听注销时清理定时器/子进程并移除 RPC。通过 `ctx.connection.rpc` 暴露 `trigger` / `status`，不监听端口、不创建会话；默认不调用模型，只有本机 `.state/intro-config.json` 启用中文介绍自动补全时才在发布后调用兼容 OpenAI 的模型接口。
+- **Host**：插件激活后后台启动一次同步；每 30 秒比较墙钟与单调时钟，发现休眠恢复后的时间跳变（≥15 秒）触发；监听注销时清理定时器/子进程并移除触发通道。通过 `ctx.connection.rpc`（不可用时降级为需要认证的 `webServer` 路由）暴露 `trigger` / `status`，不监听端口、不创建会话；默认不调用模型，只有中文介绍补全启用时才在发布后调用当前 DSH 模型或兼容 OpenAI 的模型接口。
 - **Client**：在 DSH 的 Web/Desktop 渲染进程中监听 `focus`、`visibilitychange`、`online`、`pageshow`，650 ms 去抖后调用认证的 `ctx.connection.rpc.call('/github-trending-daily','trigger',{reason})`；使用宿主自身连接，绝不硬编码 localhost 端口或读写其他插件 DOM。不注册任何可见 slot，不改 DSH 界面布局。
 - **调度**：启动、系统唤醒可立即触发；窗口/可见性/网络触发共享 3 分钟冷却，且冷却只锚定最近一次**成功**运行——失败的运行不会压制 `network-online` 或切回窗口的恢复尝试。运行中到达的焦点/可见性/网络触发直接丢弃（不排队）；运行中的唤醒等非焦点触发合并为一个待执行任务。延迟的启动检查若发现已有一轮成功同步或正在运行，不会再排一次。
 - 运行状态写入 `.state/plugin-status.json`（忽略提交），同步日志写 `.logs/automation.log`。插件只调用本仓库 `automation/run.py`，不读取任何令牌。
 
-已在 macOS 本机 DSH `0.3.0-rc.3` 的 `desktop` profile 中以本地目录方式安装。插件管理器要求本地插件目录保持在此工程位置；不要把 `plugin/` 单独复制到别处后还期待自动定位到本仓库（可用配置 `repoPath` 覆盖）。
+已在 macOS 本机 DSH `0.3.0-rc.3` 与 `0.4.0-rc.1` 的 `desktop` profile 中以本地目录方式安装。当前 `engines.dsh` 为 `^0.3.0-rc.3 || ^0.4.0-rc.1`；DSH 升级后若版本范围未覆盖运行时，插件管理器会以 `incompatible-version` 跳过整个 bundle。插件管理器要求本地插件目录保持在此工程位置；不要把 `plugin/` 单独复制到别处后还期待自动定位到本仓库（可用配置 `repoPath` 覆盖）。
 
 ### macOS 已部署步骤（可复现）
 
@@ -283,7 +283,7 @@ Node 测试共 24 项：Host 调度器的单任务/合并/焦点冷却/失败后
 | 推送被拒/认证失败 | 在本机终端确认 `git -C 仓库路径 push --dry-run origin main` 或 `git fetch` 凭据可用；Windows 重新登录 Git Credential Manager；macOS 使用钥匙串 |
 | `git fetch`/`push` 超时、连接被重置 | Git for Windows 默认不读取系统代理。若本机需要代理才能访问 GitHub，可只为本仓库设置：`git config --local http.proxy http://127.0.0.1:<你的代理端口>`；本次 Windows 部署已按实际代理配置。用 `git config --local --get http.proxy` 查看 |
 | 页面数字没立刻变 | 检查 `.state/plugin-status.json` 的 `lastRun`；GitHub Pages 部署通常几十秒到数分钟；本地强刷或直接看 `data/views/home.json` / `data/manifest.json` 的日期；若 `verify` 提示视图不一致，运行 `python automation\run.py aggregate --json` 重建 |
-| 插件没加载 / 热榜一整天没更新 | 先看 DSH 插件列表里 `@local/dsh-github-trending-daily` 的 `fiberPhase`：若为 `failed` 且诊断是 `connection: RPC channels require a WebServer`，说明 DSH 已升级到 `0.3.0-rc.4` 而插件仍是旧版 `connection.rpc.handle()` 注册方式；拉取最新 `plugin/`（含 `plugin/rpc.js` 的 WebServer 降级通道）后重新加载插件，确认 `fiberPhase: active`、`.state/plugin-status.json` 的 `lastRun` 已更新。另确认 install 的是当前仓库 `plugin/` 本地目录；Windows 上 Git 代理、Python 路径问题见上两行 |
+| 插件没加载 / 热榜一整天没更新 | 先看 DSH 插件列表里是否有 `@local/dsh-github-trending-daily`。若缺失且 bundle 列表报 `error.code: "incompatible-version"`，说明 `engines.dsh` 未覆盖升级后的 DSH；拉取覆盖当前运行时的最新 `plugin/` 并重新加载。若存在但 `fiberPhase: "failed"` 且诊断是 `connection: RPC channels require a WebServer`，说明还是旧版 `connection.rpc.handle()` 注册方式，需含 `plugin/rpc.js` 的 WebServer 降级通道。重新加载后确认 `fiberPhase: "active"`、`.state/plugin-status.json` 的 `lastRun` 已更新。另确认安装的是当前仓库 `plugin/` 本地目录；Windows 上 Git 代理、Python 路径问题见上两行 |
 | 项目只显示英文简介 | 运行 `python automation\run.py verify --json` 查看缺失中文介绍的工程；设置 `INTRO_API_KEY` 后执行 `python automation\run.py intros --json`（或启用本机 `.state/intro-config.json` 自动补全），再刷新页面 |
 | 中文介绍自动补全失败 | 模型接口或密钥无效时仅记录 warning，不影响榜单同步；检查 `.state/intro-config.json` 的 `baseUrl`/`model`/`apiKey` 与 `.logs/automation.log`。未启用则该功能默认关闭 |
 | 打开不是深色 / 切换后没保存 | 新访客默认深色；检查浏览器是否禁用了 localStorage，或在控制台查看 `document.documentElement.dataset.theme`。要恢复默认深色，可清除键 `trending-daily-theme` 的本地存储 |

@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-github-trending-daily",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "description": "Syncs GitHub Trending snapshots on DSH lifecycle events and maintains a local Chinese dashboard.",
@@ -23,7 +23,7 @@
     "README.md"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.3"
+    "dsh": "^0.3.0-rc.3 || ^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {

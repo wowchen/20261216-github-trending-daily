@@ -44,7 +44,7 @@ Host 启动 `automation/run.py sync --trigger <reason> --json`，以 `.state/plu
 - 手动执行同一入口：`python3 automation/run.py sync --trigger manual --json`。
 - 测试：`python3 -m unittest discover -s automation/tests -t .` 与 `node --test plugin/test/*.test.mjs`。
 
-依赖：DSH `0.3.0-rc.3` 及以上（已在 `0.3.0-rc.4` 实测）的 `connection.rpc`、`webServer` 与 Client 模块加载器；系统 Git、Python 3.9+（只用标准库）；首次运行需本机已配置可推送的 Git 凭据。插件不读取、不保存任何令牌。
+依赖：DSH `0.3.0-rc.3` 或 `0.4.x`（已在 `0.3.0-rc.4` 与 `0.4.0-rc.1` 实测）的 `connection.rpc`、`webServer` 与 Client 模块加载器；系统 Git、Python 3.9+（只用标准库）；首次运行需本机已配置可推送的 Git 凭据。插件不读取、不保存任何令牌。`engines.dsh` 必须覆盖当前 DSH 版本；DSH `0.4.0-rc.1` 会以 `incompatible-version` 直接跳过只声明 `^0.3.0-rc.3` 的整个 bundle，此时插件不会出现在活跃插件列表，也不会触发任何同步。
 
 **Host 通道注册与降级（`plugin/rpc.js`）**：Host 声明 `inject: ['connection', 'webServer']`。在 `0.3.0-rc.3` 上通过 `connection.rpc.handle()` 注册 Client 触发频道 `/github-trending-daily`；`0.3.0-rc.4` 起从 Host 插件调用 `connection.rpc.handle()` 会抛出 `connection: RPC channels require a WebServer`（Connection 服务的自身上下文看不到 WebServer），该异常在旧代码里会让整个插件 fiber 变成 `failed`，启动/唤醒同步与中文介绍补全一起停摆。现在按顺序尝试：
 
