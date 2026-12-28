@@ -1,8 +1,21 @@
 {
   "schemaVersion": 1,
   "note": "中文介绍是辅助阅读内容，不属于不可变榜单事实；按 owner/name 小写索引，由原始英文简介与 GitHub README 摘录综合生成，仅供理解项目，英文原简介仍完整保留在每日快照中。",
-  "generatedAt": "2026-12-25T02:24:27.538Z",
+  "generatedAt": "2026-12-28T07:37:18.818Z",
   "projects": {
+    "0x0funky/agent-sprite-forge": {
+      "zh": "这是一套给 AI 编程助手用的技能，能把一句需求变成 2D 游戏美术：角色、动作、地图，甚至能在浏览器里直接玩的完整小游戏。适合用 Claude Code、Codex、Grok 等工具做游戏、但不想自己逐帧画图的人；装好后用一份已有的 AI 订阅即可，API 密钥不是必须的。",
+      "generatedAt": "2026-12-28T07:36:50.357Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "84f7476c5e56ef3ace5eeaa8471612d52718b8062fd9ec136487768aacdc958f",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/0x0funky/agent-sprite-forge#readme",
+        "sha256": "8997c693d5a6c7a9cf75d28e850a94908ed766ddbe275ed4f5837463f0fc539b",
+        "bytes": 15368
+      }
+    },
     "0x4m4/hexstrike-ai": {
       "zh": "这是一个让 Claude、GPT 等 AI 助手直接调用 150 多种安全工具的平台，能自动完成渗透测试、漏洞发现和漏洞赏金任务。它适合做安全研究或授权的漏洞排查，但需要自己安装工具并配置 AI 客户端，有一定上手门槛。",
       "generatedAt": "2026-12-21T04:23:37.932Z",
@@ -908,6 +921,19 @@
         "bytes": 2867
       }
     },
+    "anthropics/claude-code-action": {
+      "zh": "这是一个能接入 GitHub 的自动化助手：在代码提交请求或问题讨论中 @ 它，它就能回答问题、审查代码改动、指出可改进之处，还能动手完成小修复、重构甚至简单的新功能。它运行在你自己的 GitHub 环境里，适合想给团队日常协作加个“随叫随到”编程助手的开发者。",
+      "generatedAt": "2026-12-28T07:36:49.129Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/anthropics/claude-code-action#readme",
+        "sha256": "a381c47399445c97480d025a406f485644fdd5f4f7ffd880be0567ac2f7b4640",
+        "bytes": 4896
+      }
+    },
     "anthropics/claude-plugins-community": {
       "zh": "这是 Claude Cowork 和 Claude Code 的社区插件市场，里面列出的插件都经过自动安全扫描和审核，用户可以按需安装来扩展功能。不过这个仓库已标记为弃用，之后会归档删除，插件请改到 claude.ai/plugins 安装。它主要适合想给 Claude 增加功能的普通用户和开发者。",
       "generatedAt": "2026-12-17T02:58:24.951Z",
@@ -1231,6 +1257,19 @@
         "url": "https://github.com/arjun988/blender-skills#readme",
         "sha256": "c53c11f519841990b87eb8b7f6814e93fcd6b8229f182ce32b98119ec3a24107",
         "bytes": 10525
+      }
+    },
+    "armanlife/arman-vpn-client": {
+      "zh": "这是一个免费开源的 VPN（虚拟专用网络，能把上网流量加密后从别的服务器转发出去）客户端，并非 Mozilla 官方产品，但用你的 Mozilla 账号登录就能使用，并可选择不同国家的 Mozilla 服务器。它支持安卓、Windows、macOS 和 Linux，界面简单，每月提供 50GB 免费流量，安卓电视也能用遥控器操作。适合想省事、不愿自己折腾配置的普通用户。",
+      "generatedAt": "2026-12-28T07:36:53.652Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "8e83ac4525335574e159b4c20d4fa6bccc60ce8c496aece4503d380b60f9a13e",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/armanlife/arman-vpn-client#readme",
+        "sha256": "b07cf34e8f130a3c2ca297465eafcbc45aed18199813bb8ba01e737279593542",
+        "bytes": 14153
       }
     },
     "arnasdon/wacrm": {
@@ -2201,6 +2240,32 @@
         "url": "https://github.com/cathrynlavery/diagram-design#readme",
         "sha256": "162014f522aea7eeecc4eb98e11efb84358b36c1469dcb98c1285135900e5e10",
         "bytes": 68247
+      }
+    },
+    "ccch1mneyyy/dsh-go": {
+      "zh": "这是一个免费开源的社区客户端，能把 DeepSeek Harness、Claude Code、Codex 等多种 AI 编程助手整合进同一个应用。它支持安卓、iOS、鸿蒙和电脑端，既能在手机上本地运行，也能远程连接和控制电脑，还能用语音对话、安装插件。适合想在手机或不同设备上随时调用 AI 编程助手的人。",
+      "generatedAt": "2026-12-28T07:36:53.125Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "3ea893e6c43e589b580a9856b1ac6814d7c8d77d00c5934bd53f95dffa2c7679",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/ccch1mneyyy/dsh-Go#readme",
+        "sha256": "9a178b3771c9816b4abce84b1b671282caa0e9030123d91a4273d87c56a60f0f",
+        "bytes": 14834
+      }
+    },
+    "ccch1mneyyy/dsh-tui": {
+      "zh": "这是一个 DSH 官方首推的命令行窗口界面插件，操作更直观，运行流畅、占用低，还有可爱的像素鲸鱼和鼠标交互。它支持用 npm（Node 的软件包工具）一键安装，适合已经在用 DSH、希望在命令行里更顺手工作的人。",
+      "generatedAt": "2026-12-28T07:37:00.591Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "5aa5087311e79e87d139b090ca5992ed5774909324a17db8ea362daa058a6ff3",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/ccch1mneyyy/dsh-TUI#readme",
+        "sha256": "9cb31ed6bd50c25c9093a886179c645a7300facedf8ad5495c437ff69349199a",
+        "bytes": 15783
       }
     },
     "chaitanyagiri/munder-difflin": {
@@ -4369,6 +4434,19 @@
         "bytes": 4321
       }
     },
+    "future-agi/future-agi": {
+      "zh": "Future AGI 是一个开源、可自己部署的平台，专门给 AI 应用（尤其是能自己分几步完成任务的“智能体”）做检查和改进。它会把智能体每次运行的过程一步步记录下来，判断回答是对是错、为什么错，还能模拟真实用户来测试，并帮你修好再上线。适合正在开发 AI 应用、想把效果做稳的团队和个人。",
+      "generatedAt": "2026-12-28T07:36:57.001Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "7886f4845471697c22eccbfcd204cae893eb5ae9ebc8ff8fcd06ae4680557dbc",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/future-agi/future-agi#readme",
+        "sha256": "b4b5cd757aef51c2a3aab5d6851d31478a79ac864528f46086913a91827882e7",
+        "bytes": 37493
+      }
+    },
     "galilai-group/stable-worldmodel": {
       "zh": "这是一个帮研究“世界模型”的人做实验的平台。世界模型可以理解为让 AI 先在脑中预演动作后果的模型。它把收集数据、训练模型、用模型预测控制来评估这三步统一到一套接口里，并内置多种标准环境和参考实现，适合做深度学习研究的同学用来复现和对比实验。",
       "generatedAt": "2026-12-17T03:00:17.887Z",
@@ -4380,6 +4458,19 @@
         "url": "https://github.com/galilai-group/stable-worldmodel#readme",
         "sha256": "91b67fa5a1d68d6e3936bc478c14f588c52a8abce8341a36cfe5908bf768ad15",
         "bytes": 16488
+      }
+    },
+    "gamer92000/echo-dot-assist": {
+      "zh": "这个项目能把部分旧款亚马逊 Echo 音箱改造成 Home Assistant 的本地语音终端，保留原有麦克风和唤醒词，用小程序替代 Alexa，让语音控制、多房间音乐和蓝牙音箱都在家里完成，不走亚马逊云端。适合已有 Home Assistant 和闲置 Echo、愿意动手解锁设备的人，安装有变砖风险。",
+      "generatedAt": "2026-12-28T07:37:04.027Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "0ca0594b69092304e2d2a74b920b8a17acf479a5de92c809f9df30ed374eb918",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/Gamer92000/echo-dot-assist#readme",
+        "sha256": "fc57366634b3d26022e6c43f3435a4c2a664c05cd5104434774039cce6c9ea8c",
+        "bytes": 23543
       }
     },
     "garrytan/gbrain": {
@@ -4967,6 +5058,19 @@
         "bytes": 12822
       }
     },
+    "google/or-tools": {
+      "zh": "这是谷歌开源的优化工具箱，用来帮程序在众多可行方案里挑出最合适的一种，比如规划送货路线、装箱、排班这类实际问题。它内置多种求解算法，用 C++ 编写，同时提供 Python、Java 和 C# 接口方便调用，适合做调度和物流规划、需要反复求最优安排的开发者和学习者。",
+      "generatedAt": "2026-12-28T07:37:04.161Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "79d626c1b2c0d9f02ed2064e7024fe89e80a418498a421367ec3b50c0fc4c2cd",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/google/or-tools#readme",
+        "sha256": "6bafeb347989b71c5f6e7ede39579ed5cce6828337bfb348e89cbcb342d6b664",
+        "bytes": 5902
+      }
+    },
     "google/osv-scanner": {
       "zh": "OSV-Scanner 是谷歌推出的开源漏洞扫描工具，用来检查项目依赖里有没有已知的安全漏洞。它支持多种编程语言和包管理器，也能扫描容器镜像和 Linux 系统软件包，还能给出升级建议。适合开发者和运维人员在上线前排查风险。",
       "generatedAt": "2026-12-17T03:00:43.082Z",
@@ -5329,6 +5433,19 @@
         "url": "https://github.com/heygen-com/hyperframes#readme",
         "sha256": "c09cb08baad3af7cdfa4a3757beb9d66f6163a6ee16e73b9602f1afb84438dba",
         "bytes": 39011
+      }
+    },
+    "heyputer/everything": {
+      "zh": "这是一个把常见付费软件重新做一遍并免费开源的项目：表格、文档、演示、聊天、邮件、修图剪视频、画图，甚至 CAD、客户管理和财务记账，都有对应的开源替代品，全部放在同一个代码仓库里。它适合想找免费替代方案的个人和小团队，开发者也可以拿源码试用或二次开发。",
+      "generatedAt": "2026-12-28T07:37:08.172Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "af025627d5a52e0fa453b7ee9d5e39870af59b310c4fe0cbfba3690483add586",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/HeyPuter/everything#readme",
+        "sha256": "d3cae2214003db2cd99660ffb8b1668dbfe092145db5e485905052719781ac51",
+        "bytes": 27648
       }
     },
     "hicccc77/weflow": {
@@ -7419,6 +7536,19 @@
         "bytes": 31954
       }
     },
+    "lusor-ai/lusor": {
+      "zh": "Lusor 能让 AI 助手直接操作真实的 iPhone 和安卓手机：既可接入 Claude、ChatGPT、Cursor 等工具，也可用命令行在自己的手机或云端手机上自动打开应用、读取页面并执行操作。流程固定时靠脚本，界面变化时交给 AI 判断，适合做手机应用测试、信息采集和重复操作自动化的人。",
+      "generatedAt": "2026-12-28T07:37:06.803Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "98b1b71ec14bad3887a3eba75ad6d1a76bbd487e26187566ef8ea95fe4cc7393",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/lusor-ai/lusor#readme",
+        "sha256": "371692a0c5559724f98e00df7f79f6f68f65dbeabec7f1eae45232a8047ce083",
+        "bytes": 40620
+      }
+    },
     "m-abozaid/esp32-c3-adblock": {
       "zh": "这是一个能在两美元左右的 ESP32-C3 小芯片上运行的 DNS 广告拦截器，思路类似 Pi-hole，但不需要额外内存，把几十万个域名压缩成短哈希存进闪存里快速比对。它适合想用极低成本给家里网络去广告、又愿意动手折腾开发板的人。",
       "generatedAt": "2026-12-17T03:02:31.435Z",
@@ -9057,6 +9187,19 @@
         "bytes": 79595
       }
     },
+    "nvidia/warp": {
+      "zh": "NVIDIA Warp 是一个 Python 框架，能让普通 Python 函数自动编译成可在显卡上高效运行的代码，用来做物理模拟、机器人仿真和机器学习。它还自带一批物理与几何处理的现成工具，并支持把模拟结果接入 PyTorch 等机器学习框架。适合想用 Python 做高性能计算的模拟和 AI 研究者。",
+      "generatedAt": "2026-12-28T07:37:08.582Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "58fc54ca23a7d4f2780b55ed7d55d9eee6bccdbd5b30cc07219eb86591e5a63b",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/NVIDIA/warp#readme",
+        "sha256": "49c93c9432489ac802568854e98e1b2ed4b634e6dbbe618e2d88228e89375a56",
+        "bytes": 25249
+      }
+    },
     "nvlabs/eagle": {
       "zh": "这是英伟达推出的一系列视觉语言模型，简单说就是能同时看懂图片和文字、并给出回答的 AI 模型，主打用数据策略提升多模态理解和长文本推理能力。它适合想研究或试用前沿多模态模型的研究者和开发者，项目还衍生出快速视觉规划、通用目标定位等工具。",
       "generatedAt": "2026-12-17T03:03:44.274Z",
@@ -9380,6 +9523,19 @@
         "url": "https://github.com/openai/tart#readme",
         "sha256": "4702b7b83d52207ba4ef307b11bad8a00be7d1b1ae457dbe0a0d057a0a92fd80",
         "bytes": 2874
+      }
+    },
+    "openai/whisper": {
+      "zh": "Whisper 是 OpenAI 开源的语音识别工具，能把录音转成文字，支持多种语言，还能判断说的是哪种语言、把非英语语音翻译成英语。它提供从速度快到准确度高的多种大小模型，可安装后通过命令或 Python 使用，适合需要批量转写音频或开发语音应用的普通用户和开发者。",
+      "generatedAt": "2026-12-28T07:37:11.524Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "702965c53aa1274a0c9ca7c905a8e9fec790b752bb0c5d8ead1b9f9ff60b841e",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/openai/whisper#readme",
+        "sha256": "38c180c2a8d8ba628a3e131ad42bf06c8a51bb681efb30fbe28d5a0f4b65f288",
+        "bytes": 8246
       }
     },
     "openbao/openbao": {
@@ -10846,6 +11002,19 @@
         "bytes": 76910
       }
     },
+    "rxinnotrstar/rxinns-video-museum": {
+      "zh": "这是一个建在 GitHub 上的视频博物馆，专门收集那些曾在网上火过、后来却很难再找到的失传视频，比如一些成了梗的片段。仓库提醒，怕惊吓或有光敏性癫痫、心脏病的人不要点开里面的视频。它适合想找回早年网络流行记忆的网友，文件多以压缩包存放，国内访问可能不太方便。",
+      "generatedAt": "2026-12-28T07:37:12.977Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "4d222874c73eafb7478a1717679444bf744a1e6d35a684a40b6336ceffb51409",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/RxinnotRstar/Rxinns-video-museum#readme",
+        "sha256": "0da9b75147f2ecb70d7edddcb4d13e1a369f0007d47691c72dd73c112d77098c",
+        "bytes": 2486
+      }
+    },
     "ryancodrai/turbovec": {
       "zh": "turbovec 是一个用 Rust 编写、同时提供 Python 接口的向量索引库，专门用来快速查找相似的向量数据。它把向量压缩到每维 2 或 4 位存储，内存占用比原始浮点数据小 7 到 15 倍，搜索速度比常用工具 FAISS 快 2 到 4 倍，而且不需要训练或重建索引，增删向量都很方便。适合做本地检索、RAG 等需要离线运行且数据量在几十万到百万级的场景；如果数据量达到上亿级或需要精确结果，就不太合适。",
       "generatedAt": "2026-12-17T03:05:00.405Z",
@@ -11052,6 +11221,19 @@
         "url": "https://github.com/semantica-agi/semantica#readme",
         "sha256": "9d81cf33e7a615dd30ad656e4e594254a35d435fd18509e912a201d1d928de95",
         "bytes": 83271
+      }
+    },
+    "sergebulaev/linkedin-skills": {
+      "zh": "这是一套给 Claude Code 和 Codex 用的领英（LinkedIn）写作工具包，包含 12 个技能，能在命令行里帮你起草帖子、评论和回复，并按照你的语气去掉明显的 AI 味。每份内容都会先给你看草稿，你确认后才发布，全程不用写代码，适合想稳定更新领英的创作者和做企业客户营销的人。",
+      "generatedAt": "2026-12-28T07:37:16.226Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "3f91201faa49fe21b109589feb87fee0531c62884666a3c4a42fe1e17aeeaccf",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/sergebulaev/linkedin-skills#readme",
+        "sha256": "2a87b70f744affe20fdb2dbf064a6e53cad55dc0821360aecdffd71170787d52",
+        "bytes": 33155
       }
     },
     "serhii-londar/open-source-mac-os-apps": {
@@ -12108,16 +12290,16 @@
       }
     },
     "thysrael/horizon": {
-      "zh": "Horizon 是一个用 AI 帮你“看新闻”的工具：它把 RSS、Hacker News、Reddit、Telegram、X、GitHub 等多个渠道的消息自动收集起来，用你定好的标准打分、去掉重复内容，再生成一份中英双语、带背景和讨论的每日简报，可以推送到邮箱、微信、GitHub Pages 等地方。适合想省时间、又被各种信息源淹没的人——你可以按自己关心的领域（比如科技、财经）定制筛选规则，让每天只看到真正值得读的内容。",
-      "generatedAt": "2026-12-25T02:24:26.672Z",
-      "model": "workbuddy/glm-5.3-flash",
+      "zh": "Horizon 是一个个人 AI 新闻雷达。它能从 RSS、Hacker News、Reddit、GitHub 等来源自动收集新闻，先按你设定的标准打分筛选、去掉重复内容，再生成每天的中英文简报，并推送到邮箱或微信。适合信息太多、只想看到真正值得读内容的人。",
+      "generatedAt": "2026-12-28T07:37:15.607Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
       "promptVersion": 1,
-      "descriptionSha256": "08909ddfe0e2522b221aba60163d93816901450c3451b2c5db491fb97dfc734d",
+      "descriptionSha256": "fed457ea91e85b387a774ed3add55e362234cd1d5a1e60af946a72dba47176b0",
       "readme": {
         "path": "README.md",
-        "url": "https://github.com/Thysrael/Horizon/blob/main/README.md",
-        "sha256": "e658d4ec4215373fb96d17bd367bcaa0b6ce06b14d54b481fc80b36c2aff2c55",
-        "bytes": 25970
+        "url": "https://github.com/Thysrael/Horizon#readme",
+        "sha256": "7b3b16b8b11b40265c777f0f7de6ef7eac7bb75fe972b87574b602d3c47beb5a",
+        "bytes": 27385
       }
     },
     "tiagozip/cap": {
@@ -13447,6 +13629,19 @@
         "url": "https://github.com/yuliskov/SmartTube#readme",
         "sha256": "fe223b6055c177a09bf4f704c59ef1b5966ae813026b654befe9a6c05f23981a",
         "bytes": 31916
+      }
+    },
+    "yushui2022/moltskin-browser": {
+      "zh": "Moltskin 是一款免费开源的浏览器，内核改自 Chromium，每个窗口都各自独立的一套“身份”，包括硬件信息、Cookie、代理服务器，并在界面和系统信息上模拟不同环境，从而避免多个账号被网站识别为同一人。它适合需要同时打理多个账号的人，也适合让 AI 助手（如 Claude、Codex）自动操作浏览器的人。所有数据都存在本地，不需要注册云端账号。",
+      "generatedAt": "2026-12-28T07:37:18.817Z",
+      "model": "workbuddy/deepseek-v4.1-flash",
+      "promptVersion": 1,
+      "descriptionSha256": "1382a597a22c75ce58cccdd8e4ed5ad8f0fdf2308a3d90b679802fcfc3e8cdee",
+      "readme": {
+        "path": "README.md",
+        "url": "https://github.com/yushui2022/Moltskin-Browser#readme",
+        "sha256": "f80b3e0856aa6c84eb534157f158d9f02f7473aaa903aad402df6e3631f2794f",
+        "bytes": 15036
       }
     },
     "yusufkaraaslan/skill_seekers": {
