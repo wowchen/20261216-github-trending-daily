@@ -26,7 +26,7 @@
    - 静态 `p/`、`d/` 页面不需要 `app.js`，无 JS 也可读，并带 JSON-LD、轨迹 SVG 与相对链接。
 
 4. **可选分支：发布后中文介绍**
-   - 只有本机忽略提交的 `.state/intro-config.json` 启用时才运行。`_publish_intro_enrichment` 在榜单已提交并推送（或拉到对端结果）之后调用 `auto_fill_intros`，限制 `maxPerRun`，只补缺失、简介哈希变化或超过 `refreshAfterDays`（默认 90 天）的条目。
+   - DSH 模型桥健康时默认自动开启（显式设置本机忽略提交的 `.state/intro-config.json` 为 `enabled: false` 可关闭）；没有桥的独立 CLI 仍要求该文件启用。`_publish_intro_enrichment` 在榜单已提交并推送（或拉到对端结果）之后调用 `auto_fill_intros`，默认每轮最多 20 条、2 并发，只补缺失、简介哈希变化或超过 `refreshAfterDays`（默认 90 天）的条目；主通道失败时尝试配置的回退和自动探测到的本地 Ollama。
    - README 优先走 GitHub API（可配 `GITHUB_TOKEN`）并有 raw 回退；清洗徽章、图片、HTML、代码块后截到 5200 字符，与原英文简介一起送入兼容 OpenAI Chat Completions 的接口；输出规范化并校验 12–800 字符，登记 `zh`、模型、时间、`descriptionSha256` 与 README 路径 / URL / SHA-256。
    - 结果写 `data/projects/intros.json`，再刷新页面视图与静态产物并作为独立提交推送；失败或冲突只记 warning、回滚本次介绍文件，不阻塞榜单，页面回退英文原简介。
 

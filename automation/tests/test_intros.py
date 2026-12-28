@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import json
+import logging
 import shutil
 import sys
 import tempfile
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "automation"))
 sys.path.insert(0, str(Path(__file__).parent))
 
-from trending_daily import intros  # noqa: E402
+from trending_daily import intros, sync as sync_mod  # noqa: E402
 from trending_daily.util import sha256_text  # noqa: E402
 
 
@@ -88,6 +89,12 @@ class PromptAndNormalizeTests(unittest.TestCase):
         self.assertLessEqual(len(condensed), 70)
         self.assertTrue(condensed.endswith("。"), condensed)
         self.assertEqual(intros.condense_zh("简短的一句话。", limit=70), "简短的一句话。")
+
+    def test_local_ollama_model_uses_the_exact_installed_tag(self):
+        mac_tags = ["qwen3.5:9b-mlx-32k", "qwen3.5:4b-mlx-128k", "qwen3.5:4b-mlx-32k", "qwen3.5:4b-mlx"]
+        self.assertEqual(intros._pick_local_ollama_model(mac_tags), "qwen3.5:4b-mlx-32k")
+        self.assertEqual(intros._pick_local_ollama_model(["qwen3.5:4b-mlx-32k", "qwen3.5:4b"]), "qwen3.5:4b")
+        self.assertEqual(intros._pick_local_ollama_model(["qwen3.5:9b-mlx", "gemma4:12b-mlx"]), "")
 
 
 class RegistryValidationTests(unittest.TestCase):
@@ -202,20 +209,45 @@ class GenerateIntrosTests(unittest.TestCase):
 
     def test_local_auto_config_gates_auto_fill(self):
         state = self.root / ".state"
-        state.mkdir()
+        state.mkdir(exist_ok=True)
+        with mock.patch.object(intros, "discover_local_ollama_fallback", return_value=None):
+            missing = intros.auto_fill_intros(self.root, self.projects)
+        self.assertFalse(missing["enabled"])
+        self.assertEqual(missing["remaining"], 2)
+        self.assertEqual(missing["disabledReason"], "config-missing")
         (state / "intro-config.json").write_text(json.dumps({"enabled": False}), encoding="utf-8")
         self.assertIsNone(intros.auto_intro_settings(self.root))
         with mock.patch.object(intros, "generate_intros", side_effect=AssertionError("disabled")):
-            self.assertEqual(intros.auto_fill_intros(self.root, self.projects)["enabled"], False)
+            disabled = intros.auto_fill_intros(self.root, self.projects)
+        self.assertFalse(disabled["enabled"])
+        self.assertEqual(disabled["remaining"], 2)
+        self.assertEqual(disabled["disabledReason"], "config-disabled")
         (state / "intro-config.json").write_text(json.dumps({"enabled": True, "apiKey": "test-key", "maxPerRun": 1}), encoding="utf-8")
-        settings = intros.auto_intro_settings(self.root)
+        with mock.patch.object(intros, "discover_local_ollama_fallback", return_value=None):
+            settings = intros.auto_intro_settings(self.root)
         self.assertIsNotNone(settings)
         with mock.patch.object(intros, "generate_intros", return_value={"ok": True, "generated": 1, "remaining": 1, "failed": [], "total": 1}) as mocked:
-            summary = intros.auto_fill_intros(self.root, self.projects)
+            with mock.patch.object(intros, "discover_local_ollama_fallback", return_value=None):
+                summary = intros.auto_fill_intros(self.root, self.projects)
         self.assertTrue(summary["enabled"])
         self.assertEqual(mocked.call_args.kwargs["limit"], 1)
         self.assertTrue(mocked.call_args.kwargs["refresh_stale"])
         self.assertEqual(mocked.call_args.kwargs["max_age_days"], 90)
+
+    def test_disabled_auto_fill_is_visible_in_sync_result_instead_of_silent_zero(self):
+        (self.root / ".state").mkdir()
+        result = {"warnings": []}
+        log = logging.getLogger("trending_daily.tests.disabled-intros")
+        log.addHandler(logging.NullHandler())
+        log.propagate = False
+        with mock.patch.object(intros, "discover_local_ollama_fallback", return_value=None):
+            changed = sync_mod._auto_enrich_intros(self.root, self.projects, result, log)
+        self.assertFalse(changed)
+        self.assertEqual(result["intros"]["enabled"], False)
+        self.assertEqual(result["intros"]["remaining"], 2)
+        self.assertEqual(result["intros"]["reason"], "config-missing")
+        self.assertEqual(len(result["warnings"]), 1)
+        self.assertIn("2 个项目缺中文介绍", result["warnings"][0])
 
     def test_missing_api_key_is_reported_per_project(self):
         with mock.patch.object(intros, "load_project_source", side_effect=self._fake_source), \
@@ -397,6 +429,7 @@ class DshBridgeSettingsTests(unittest.TestCase):
         self.root = self.tmp / "repo"
         self.state = self.root / ".state"
         self.state.mkdir(parents=True)
+        self.projects = [{"key": "demo/app", "owner": "demo", "name": "app", "description": "A small test project."}]
         self.raw_config = {
             "enabled": True,
             "baseUrl": "https://ark.example.invalid/api/coding/v3",
@@ -442,7 +475,7 @@ class DshBridgeSettingsTests(unittest.TestCase):
         self.assertFalse(settings["disableThinking"])
         # The local fallback chain stays configured behind the bridge.
         self.assertEqual(settings["fallbacks"][0]["model"], "qwen3.5:4b")
-        request = opener.call_args[0][0]
+        request = next(call.args[0] for call in opener.call_args_list if call.args[0].full_url.endswith("/v1/healthz"))
         self.assertEqual(request.full_url, "http://127.0.0.1:18488/v1/healthz")
         self.assertEqual(request.get_header("Authorization"), "Bearer bridge-token-test")
 
@@ -451,6 +484,51 @@ class DshBridgeSettingsTests(unittest.TestCase):
         with mock.patch.object(intros.urllib.request, "urlopen", return_value=self._Response(health)):
             settings = intros.auto_intro_settings(self.root)
         self.assertEqual(settings["model"], "workbuddy/glm-5-3-flash-260828")
+
+    def test_live_dsh_bridge_auto_enables_and_discovers_the_local_ollama_tag(self):
+        (self.state / "intro-config.json").unlink()
+        health = {"ok": True, "service": "dsh-github-trending-daily", "provider": "workbuddy", "model": "deepseek-v4.1-flash"}
+
+        def routed_urlopen(request, timeout=None):
+            if request.full_url.endswith("/api/tags"):
+                return self._Response({"models": [{"name": "qwen3.5:4b-mlx-128k"}, {"name": "qwen3.5:4b-mlx-32k"}]})
+            return self._Response(health)
+
+        with mock.patch.object(intros.urllib.request, "urlopen", side_effect=routed_urlopen):
+            settings = intros.auto_intro_settings(self.root)
+        self.assertIsNotNone(settings)
+        self.assertTrue(settings["enabled"])
+        self.assertEqual(settings["model"], "workbuddy/deepseek-v4.1-flash")
+        self.assertEqual(settings["fallbacks"][0]["name"], "local-ollama")
+        self.assertEqual(settings["fallbacks"][0]["model"], "qwen3.5:4b-mlx-32k")
+        self.assertEqual(settings["fallbacks"][0]["extraBody"], {"reasoning_effort": "none"})
+        with mock.patch.object(intros.urllib.request, "urlopen", side_effect=routed_urlopen), \
+             mock.patch.object(intros, "generate_intros", return_value={"ok": True, "generated": 1, "remaining": 0, "failed": [], "total": 1}) as mocked:
+            intros.auto_fill_intros(self.root, self.projects)
+        self.assertEqual(mocked.call_args.kwargs["limit"], 20, "backlog up to 20 items is handled in one trigger")
+        self.assertEqual(mocked.call_args.kwargs["workers"], 2)
+
+    def test_explicit_local_disable_still_opts_out_when_bridge_is_available(self):
+        (self.state / "intro-config.json").write_text(json.dumps({"enabled": False}), encoding="utf-8")
+        with mock.patch.object(intros.urllib.request, "urlopen", side_effect=AssertionError("explicit opt-out must not call models")):
+            self.assertIsNone(intros.auto_intro_settings(self.root))
+            summary = intros.auto_fill_intros(self.root, self.projects)
+        self.assertFalse(summary["enabled"])
+        self.assertEqual(summary["disabledReason"], "config-disabled")
+        self.assertEqual(summary["remaining"], 1)
+
+    def test_local_only_fallback_remains_usable_without_bridge_or_cloud_key(self):
+        (self.state / "intro-llm-bridge.json").unlink()
+        raw = {
+            "enabled": True,
+            "fallbacks": [{"name": "local-only", "baseUrl": "http://127.0.0.1:11434/v1", "model": "qwen3.5:4b", "apiKey": "ollama"}],
+        }
+        (self.state / "intro-config.json").write_text(json.dumps(raw), encoding="utf-8")
+        with mock.patch.object(intros, "discover_local_ollama_fallback", return_value=None):
+            settings = intros.auto_intro_settings(self.root)
+        self.assertIsNotNone(settings)
+        self.assertEqual(settings["fallbacks"][0]["name"], "local-only")
+        self.assertNotIn("apiKey", settings)
 
     def test_stale_or_unreachable_bridge_falls_back_to_configured_provider(self):
         with mock.patch.object(intros.urllib.request, "urlopen", side_effect=urllib.error.URLError("connection refused")):
@@ -463,7 +541,12 @@ class DshBridgeSettingsTests(unittest.TestCase):
     def test_non_loopback_bridge_descriptor_is_rejected_without_probing(self):
         self.bridge_descriptor["baseUrl"] = "http://192.168.1.20:18488/v1"
         (self.state / "intro-llm-bridge.json").write_text(json.dumps(self.bridge_descriptor), encoding="utf-8")
-        with mock.patch.object(intros.urllib.request, "urlopen", side_effect=AssertionError("must not probe non-loopback bridge")):
+        def guarded_urlopen(request, timeout=None):
+            if request.full_url.startswith("http://127.0.0.1:11434/"):
+                return self._Response({"models": []})
+            raise AssertionError("must not probe non-loopback bridge")
+
+        with mock.patch.object(intros.urllib.request, "urlopen", side_effect=guarded_urlopen):
             settings = intros.auto_intro_settings(self.root)
         self.assertEqual(settings["model"], "old-cloud-model")
 

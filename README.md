@@ -61,11 +61,11 @@ $env:INTRO_API_KEY = "<你的密钥，不要写进仓库>"
 python automation\run.py intros --workers 6 --json
 ```
 
-- **自动补全**：在本机创建一个不提交的 `.state/intro-config.json`（`enabled: true`、`baseUrl`、`model`、`apiKey` 或 `apiKeyEnv` 指向的环境变量名）。中文介绍补全发生在**榜单数据先提交并推送之后**：先发布当日事实与页面视图，再补 `maxPerRun` 条中文介绍并追加一个独立提交；因此模型限流、超时或不可用不会阻塞当日榜单上线。未启用或模型不可用时，网页自动回退英文原简介。
+- **自动补全（两台机器统一）**：在 DSH 中只要本机模型桥健康，同步脚本默认自动补全，**不需要每台机器手工创建开关文件**；本地 `.state/intro-config.json` 只用于显式关闭（`enabled: false`）或覆盖参数。没有 DSH 的独立 CLI 仍可创建该文件并设置 `enabled: true`、主通道凭证或仅配置可用回退。补全发生在**榜单数据先提交并推送之后**：自动模式默认每次最多补 20 条、2 并发，只补缺失或过期的工程并追加独立提交，模型限流、超时或不可用不会阻塞当日榜单上线。状态摘要记录 `intros.enabled/generated/remaining/reason`；未启用且仍有缺口时会写入 warning，不再把缺口数误报成 0。
 - **过期刷新**：`descriptionSha256` 与当前英文简介不一致，或介绍生成时间超过 `refreshAfterDays`（默认 90 天）时，自动补全会重新抓取 README 并重生成；也可手动执行 `python automation\run.py intros --refresh-stale --max-age-days 90 --json`（`--refresh` 为全量重建）。
 - README 获取优先使用 GitHub API，可设置 `GITHUB_TOKEN` 提高限额；仓库没有 README 或已不可访问时只依据原始英文简介生成，并记录为没有可用 README。`verify` 会检查已收录工程的介绍覆盖率和格式。
-- **优先使用 DSH 正在运行的 LLM**：Host 插件 [plugin/llm-bridge.js](plugin/llm-bridge.js) 启动一个只绑定 `127.0.0.1` 随机端口、带每进程随机 Bearer 令牌的 OpenAI 兼容桥（描述文件为不提交的 `.state/intro-llm-bridge.json`）。每次翻译请求都实时读取 DSH 的 `agentDefaultModel.currentSelection()` 并通过 `llm.stream` 调用当前选中的供应方/模型（例如 `workbuddy/deepseek-v4.1-flash`），自动关闭思考（不支持时退回模型默认）；因此**在 DSH 里切换模型后下一次翻译立即生效**，不需要单独的火山方舟 API Key。Python 管线先用带令牌的 `/v1/healthz` 探测桥是否存活，存活就以它为主通道（介绍条目的 `model` 记录实际返回的 `供应方/模型`）；DSH 未运行或桥文件过期时自动忽略并继续用下面的配置通道。插件卸载时会关闭桥并删除描述文件。
-- **模型配额用尽时的本地回退**：`intro-config.json` 可加 `fallbacks` 数组，按顺序尝试其它 OpenAI 兼容通道（当前本机兜底是 Ollama 的 `qwen3.5:4b`：`{"name": "local-ollama", "baseUrl": "http://127.0.0.1:11434/v1", "model": "qwen3.5:4b", "apiKey": "ollama", "timeoutSeconds": 300, "maxTokens": 320, "disableThinking": false, "extraBody": {"reasoning_effort": "none"}, "maxPromptChars": 2200, "condenseMaxChars": 170, "promptSuffix": "请只输出一段约100字的中文正文，不要标题、列表或加粗。"}`）。主通道返回配额用尽（如 `HTTP 429 AccountQuotaExceeded`，会读取报错中的重置时间）或 `401/403` 时，把该通道指纹与暂停截止时间写入不提交的 `.state/intro-provider-state.json`，同一轮其余项目及后续触发都直接跳过它，不再在每个项目上重复退避重试；普通限流 `AccountRateLimitExceeded` 仍按退避重试。回退通道只认自己显式配置的 `apiKey`/`apiKeyEnv`，不会复用主通道密钥；`extraBody` 里的任意字段会合并进请求体（Ollama 的 qwen3.5 等思考型模型必须传 `{"reasoning_effort": "none"}` 跳过思考，否则 token 全被思考耗尽且正文为空）；`maxPromptChars` 缩短 README 摘录，`promptSuffix` 追加更严格的指令，`condenseMaxChars` 在返回后去掉 Markdown/标题并只保留前面的完整句子。介绍记录里的 `model` 写实际生成它的模型。
+- **优先使用 DSH 正在运行的 LLM**：Host 插件 [plugin/llm-bridge.js](plugin/llm-bridge.js) 启动一个只绑定 `127.0.0.1` 随机端口、带每进程随机 Bearer 令牌的 OpenAI 兼容桥（描述文件为不提交的 `.state/intro-llm-bridge.json`）。每次翻译请求都实时读取 DSH 的 `agentDefaultModel.currentSelection()` 并通过 `llm.stream` 调用当前选中的供应方/模型（例如 `workbuddy/deepseek-v4.1-flash`），自动关闭思考（不支持时退回模型默认）；因此**在 DSH 里切换模型后下一次翻译立即生效**。Python 先用带令牌的 `/v1/healthz` 探测桥是否存活；桥健康时既作为主通道，也作为两台机器自动补全的默认开关（介绍条目的 `model` 记录实际返回的 `供应方/模型`）。DSH 未运行或桥文件过期时忽略桥，继续用本地配置的独立通道/回退。插件卸载时会关闭桥并删除描述文件。
+- **模型配额用尽时的本地回退**：`intro-config.json` 可加 `fallbacks` 数组；此外自动补全会探测 Ollama 的 `/api/tags`，只在服务可达且已安装 `qwen3.5:4b*` 时选精确标签并追加本地回退（优先 `qwen3.5:4b`，其次 `qwen3.5:4b-mlx-32k` 等；macOS 实测可用的是 `qwen3.5:4b-mlx-32k`，直接请求不存在的 `qwen3.5:4b` 会返回 404）。自动回退使用 `reasoning_effort: none`、`maxPromptChars: 2200`、`maxTokens: 320`、`timeoutSeconds: 300` 和 170 字压缩，设置 `autoLocalFallback: false` 可关闭探测。主通道返回配额用尽（如 `HTTP 429 AccountQuotaExceeded`/中文“额度不足”“积分不足”，会读取重置时间）或 `401/403` 时，把该通道指纹与暂停截止时间写入不提交的 `.state/intro-provider-state.json`，同一轮其余项目及后续触发都跳过它；普通限流 `AccountRateLimitExceeded` 仍按退避重试。任何主通道错误都会继续尝试后续回退，回退通道只认自己显式配置的 `apiKey`/`apiKeyEnv`；`extraBody` 合并进请求体。介绍记录的 `model` 写实际生成它的模型。
 
 ## 数据口径（先看这一节）
 
@@ -239,7 +239,7 @@ python3 automation/run.py doctor --json                  # 环境体检（含中
 └── README.md
 ```
 
-单个日文件同时记录顶层的 `source / fetchedAt / archivedAt / collectedBy / selection / provenance / contentHash`。直采文件注明 URL 与触发来源；归档文件注明上游提交 SHA 与具体路径。`.cache/`、`.state/`、`.logs/` 是本机运行缓存与状态，绝不提交（`.state/intro-config.json` 是可选的自动中文介绍补全配置，可能含本机模型密钥，只留在本机）。
+单个日文件同时记录顶层的 `source / fetchedAt / archivedAt / collectedBy / selection / provenance / contentHash`。直采文件注明 URL 与触发来源；归档文件注明上游提交 SHA 与具体路径。`.cache/`、`.state/`、`.logs/` 是本机运行缓存与状态，绝不提交（`.state/intro-config.json` 仅是可选的本地覆盖/显式关闭文件，可能含本机模型密钥，只留在本机；DSH 模型桥健康时自动补全默认开启）。
 
 ### 原始事实示例
 
@@ -284,8 +284,8 @@ Node 测试共 24 项：Host 调度器的单任务/合并/焦点冷却/失败后
 | `git fetch`/`push` 超时、连接被重置 | Git for Windows 默认不读取系统代理。若本机需要代理才能访问 GitHub，可只为本仓库设置：`git config --local http.proxy http://127.0.0.1:<你的代理端口>`；本次 Windows 部署已按实际代理配置。用 `git config --local --get http.proxy` 查看 |
 | 页面数字没立刻变 | 检查 `.state/plugin-status.json` 的 `lastRun`；GitHub Pages 部署通常几十秒到数分钟；本地强刷或直接看 `data/views/home.json` / `data/manifest.json` 的日期；若 `verify` 提示视图不一致，运行 `python automation\run.py aggregate --json` 重建 |
 | 插件没加载 / 热榜一整天没更新 | 先看 DSH 插件列表里是否有 `@local/dsh-github-trending-daily`。若缺失且 bundle 列表报 `error.code: "incompatible-version"`，说明 `engines.dsh` 未覆盖升级后的 DSH；拉取覆盖当前运行时的最新 `plugin/` 并重新加载。若存在但 `fiberPhase: "failed"` 且诊断是 `connection: RPC channels require a WebServer`，说明还是旧版 `connection.rpc.handle()` 注册方式，需含 `plugin/rpc.js` 的 WebServer 降级通道。重新加载后确认 `fiberPhase: "active"`、`.state/plugin-status.json` 的 `lastRun` 已更新。另确认安装的是当前仓库 `plugin/` 本地目录；Windows 上 Git 代理、Python 路径问题见上两行 |
-| 项目只显示英文简介 | 运行 `python automation\run.py verify --json` 查看缺失中文介绍的工程；设置 `INTRO_API_KEY` 后执行 `python automation\run.py intros --json`（或启用本机 `.state/intro-config.json` 自动补全），再刷新页面 |
-| 中文介绍自动补全失败 | 模型接口或密钥无效时仅记录 warning，不影响榜单同步；检查 `.state/intro-config.json` 的 `baseUrl`/`model`/`apiKey` 与 `.logs/automation.log`。未启用则该功能默认关闭 |
+| 项目只显示英文简介 | 运行 `python automation\run.py verify --json` 查看缺失工程；DSH 模型桥健康时自动补全默认开启。检查 `.state/plugin-status.json` 的 `intros` 与 `.logs/automation.log` 的 warning；若本机 `.state/intro-config.json` 写了 `enabled: false` 请删除或改为 true。独立 CLI 仍可用 `INTRO_API_KEY` 执行 `python automation\run.py intros --json` |
+| 中文介绍自动补全失败 | 模型接口、额度或密钥错误会记 warning，不影响榜单；主通道失败会依次尝试显式 fallbacks 和自动发现的本地 Ollama。确认 `.logs/automation.log` 的失败项目与 provider 错误，运行 `ollama list` 核对精确模型标签（macOS 常为 `qwen3.5:4b-mlx-32k`，不是 `qwen3.5:4b`）；`.state/intro-provider-state.json` 记录被暂停的额度/鉴权通道 |
 | 打开不是深色 / 切换后没保存 | 新访客默认深色；检查浏览器是否禁用了 localStorage，或在控制台查看 `document.documentElement.dataset.theme`。要恢复默认深色，可清除键 `trending-daily-theme` 的本地存储 |
 
 ## 技术架构图

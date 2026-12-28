@@ -36,10 +36,17 @@ MAX_ZH_CHARS = 800
 # and every following trigger goes straight to the next configured provider.
 PROVIDER_STATE_REL = ".state/intro-provider-state.json"
 DSH_LLM_BRIDGE_REL = ".state/intro-llm-bridge.json"
+AUTO_INTRO_CONFIG_REL = ".state/intro-config.json"
+DEFAULT_OLLAMA_BASE_URL = "http://127.0.0.1:11434/v1"
+DEFAULT_OLLAMA_TAGS_URL = "http://127.0.0.1:11434/api/tags"
+DEFAULT_OLLAMA_MODEL = "qwen3.5:4b"
 DEFAULT_QUOTA_COOLDOWN_SECONDS = 6 * 3600
 DEFAULT_AUTH_COOLDOWN_SECONDS = 24 * 3600
 _RESET_RE = re.compile(r"reset at (\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})\s*([+-]\d{4})")
-_QUOTA_MARKERS = ("quota", "insufficient_balance", "insufficient balance", "billing", "balance")
+_QUOTA_MARKERS = (
+    "quota", "insufficient_balance", "insufficient balance", "billing", "balance",
+    "额度", "配额", "余额不足", "积分不足", "欠费",
+)
 _PROVIDER_STATE_LOCK = threading.Lock()
 _LAST_USED = threading.local()
 
@@ -914,24 +921,125 @@ def generate_intros(
     }
 
 
-def auto_intro_settings(repo_root: Path) -> Optional[Dict[str, Any]]:
-    """Read local-only auto-enrichment config from ignored .state/intro-config.json."""
-    path = Path(repo_root) / ".state" / "intro-config.json"
-    if not path.is_file():
+def _pick_local_ollama_model(names: List[str]) -> str:
+    """Pick the installed qwen3.5:4b tag on macOS (MLX) and Windows (plain Ollama)."""
+    installed = sorted({str(name or "").strip() for name in names if str(name or "").strip()})
+    for preferred in (DEFAULT_OLLAMA_MODEL, "qwen3.5:4b-mlx-32k", "qwen3.5:4b-mlx"):
+        if preferred in installed:
+            return preferred
+    family = [name for name in installed if name.startswith(DEFAULT_OLLAMA_MODEL + "-")]
+    if not family:
+        return ""
+    # Prefer a bounded 32k variant over the 128k/262k variants: README prompts are small,
+    # while the larger contexts reserve several extra GiB when a local fallback is invoked.
+    family.sort(key=lambda name: (0 if name.endswith("-32k") else 1, len(name), name))
+    return family[0]
+
+
+def discover_local_ollama_fallback() -> Optional[Dict[str, Any]]:
+    """Return a safe local fallback only when Ollama is reachable and has a qwen3.5:4b tag."""
+    try:
+        request = urllib.request.Request(
+            DEFAULT_OLLAMA_TAGS_URL,
+            headers={"Accept": "application/json"},
+            method="GET",
+        )
+        with urllib.request.urlopen(request, timeout=1.0) as response:
+            status = getattr(response, "status", None)
+            if status is None and hasattr(response, "getcode"):
+                status = response.getcode()
+            if status != 200:
+                return None
+            payload = json.loads(response.read().decode("utf-8", errors="replace"))
+    except Exception:
         return None
+    models = payload.get("models") if isinstance(payload, dict) else None
+    names = [str(item.get("name") or item.get("model") or "") for item in (models or []) if isinstance(item, dict)]
+    model = _pick_local_ollama_model(names)
+    if not model:
+        return None
+    return {
+        "name": "local-ollama",
+        "baseUrl": DEFAULT_OLLAMA_BASE_URL,
+        "model": model,
+        "apiKey": "ollama",
+        "timeoutSeconds": 300,
+        "maxTokens": 320,
+        "disableThinking": False,
+        "extraBody": {"reasoning_effort": "none"},
+        "maxPromptChars": 2200,
+        "condenseMaxChars": 170,
+        "promptSuffix": "请只输出一段约100字的中文正文，不要标题、列表或加粗。",
+    }
+
+
+def _merge_auto_fallbacks(settings: Dict[str, Any]) -> None:
+    """Keep configured fallbacks and append the exact locally installed Ollama tag if needed."""
+    raw = settings.get("fallbacks")
+    fallbacks = [dict(item) for item in raw if isinstance(item, dict)] if isinstance(raw, list) else []
+    if settings.get("autoLocalFallback") is not False:
+        discovered = discover_local_ollama_fallback()
+        if discovered is not None:
+            def signature(item: Dict[str, Any]) -> Tuple[str, str]:
+                return (str(item.get("baseUrl") or "").rstrip("/").lower(), str(item.get("model") or ""))
+            if signature(discovered) not in {signature(item) for item in fallbacks}:
+                fallbacks.append(discovered)
+    if fallbacks:
+        settings["fallbacks"] = fallbacks
+
+
+def auto_intro_disabled_reason(repo_root: Path) -> str:
+    """Explain why the automatic intro step is inactive, for status and warnings."""
+    path = Path(repo_root) / AUTO_INTRO_CONFIG_REL
+    if not path.is_file():
+        return "config-missing"
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
-        return None
-    if not isinstance(raw, dict) or not raw.get("enabled"):
-        return None
-    settings = dict(raw)
+        return "config-invalid"
+    if not isinstance(raw, dict):
+        return "config-invalid"
+    if not raw.get("enabled"):
+        return "config-disabled"
+    return "no-model-channel"
+
+
+def auto_intro_settings(repo_root: Path) -> Optional[Dict[str, Any]]:
+    """Resolve the shared automatic-intro policy.
+
+    Inside DSH a healthy model bridge is the explicit opt-in: both macOS and Windows
+    auto-fill missing intros without a machine-local switch file. A local config can
+    turn this off with ``enabled: false`` or override settings. Outside DSH, the
+    existing local config with credentials (or a reachable local fallback) is required.
+    """
+    path = Path(repo_root) / AUTO_INTRO_CONFIG_REL
+    raw: Optional[Dict[str, Any]] = None
+    if path.is_file():
+        try:
+            parsed = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+        if not isinstance(parsed, dict):
+            return None
+        raw = parsed
+        if "enabled" in raw and not raw.get("enabled"):
+            return None
     bridge = dsh_llm_bridge_settings(repo_root)
+    if bridge is None and (raw is None or not raw.get("enabled")):
+        return None
+    settings = dict(raw or {})
+    if raw is None:
+        settings["enabled"] = True
+    _merge_auto_fallbacks(settings)
     if bridge is not None:
         # Prefer the model currently selected in DSH; its login/endpoint stays inside DSH.
         settings.update(bridge)
         return settings
-    if not resolve_api_key(settings):
+    has_fallback = any(
+        isinstance(item, dict) and bool(resolve_api_key(item, allow_shared_env=False))
+        for item in settings.get("fallbacks") or []
+    )
+    if not resolve_api_key(settings) and not has_fallback:
         return None
     settings.setdefault("baseUrl", DEFAULT_BASE_URL)
     settings.setdefault("model", DEFAULT_MODEL)
@@ -946,17 +1054,25 @@ def auto_fill_intros(
     logger: Optional[Any] = None,
 ) -> Dict[str, Any]:
     """Optionally generate intros for missing projects; returns {'enabled': False} when disabled."""
+    projects = projects or []
+    missing_before = len(missing_project_keys(load_intro_registry(repo_root), projects))
     settings = auto_intro_settings(repo_root)
     if settings is None:
-        return {"enabled": False, "generated": 0, "remaining": 0, "failed": []}
-    max_per_run = int(settings.get("maxPerRun") or 12)
+        return {
+            "enabled": False,
+            "generated": 0,
+            "remaining": missing_before,
+            "failed": [],
+            "disabledReason": auto_intro_disabled_reason(repo_root),
+        }
+    max_per_run = int(settings.get("maxPerRun") or 20)
     effective_limit = max_per_run if limit is None else min(int(limit), max_per_run)
     try:
         summary = generate_intros(
             repo_root,
             projects=projects,
             settings=settings,
-            workers=int(settings.get("workers") or 4),
+            workers=int(settings.get("workers") or 2),
             limit=effective_limit,
             refresh=False,
             refresh_stale=True,
@@ -974,4 +1090,10 @@ def auto_fill_intros(
                 logger.warning("自动补全中文介绍失败（不影响榜单同步）：%s", message)
             except Exception:
                 pass
-        return {"enabled": True, "generated": 0, "remaining": 0, "failed": [{"key": "*", "error": message}], "error": message}
+        return {
+            "enabled": True,
+            "generated": 0,
+            "remaining": missing_before,
+            "failed": [{"key": "*", "error": message}],
+            "error": message,
+        }

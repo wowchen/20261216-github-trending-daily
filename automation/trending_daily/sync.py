@@ -347,7 +347,25 @@ def _auto_enrich_intros(repo_root: Path, projects: List[Dict[str, Any]], result:
         "enabled": bool(summary.get("enabled")),
         "generated": int(summary.get("generated") or 0),
         "remaining": int(summary.get("remaining") or 0),
+        "attempted": int(summary.get("attempted") or 0),
     }
+    if not summary.get("enabled"):
+        reason = str(summary.get("disabledReason") or "config-disabled")
+        result["intros"]["reason"] = reason
+        remaining = int(summary.get("remaining") or 0)
+        if remaining > 0:
+            labels = {
+                "config-missing": "未找到本机 .state/intro-config.json，且 DSH 模型桥不可用",
+                "config-disabled": "本机 .state/intro-config.json 中 enabled 不为 true",
+                "config-invalid": "本机 .state/intro-config.json 无法解析",
+                "no-model-channel": "没有可用的 DSH 模型桥、主模型凭证或本地回退模型",
+            }
+            message = "自动补全中文介绍未启用（%s），仍有 %d 个项目缺中文介绍" % (
+                labels.get(reason, reason),
+                remaining,
+            )
+            result["warnings"].append(message)
+            log.warning(message)
     failed = summary.get("failed") or []
     if failed:
         first = failed[0].get("error") if isinstance(failed[0], dict) else str(failed[0])
